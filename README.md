@@ -563,7 +563,7 @@ Zdjęcie `location-church-*` (karta kościoła na stronie głównej i podstronie
 
 Pliki `location-church-*` są utworami zależnymi i również podlegają licencji CC BY-SA 4.0. Atrybucja jest widoczna na karcie lokalizacji jako plakietka `photoNote` („Fot. Marcin Ziółkowski · CC BY-SA 4.0”). Jeśli podmienisz zdjęcie na własne, ustaw `photoNote: null`.
 
-Ikony SVG (w `src/app/shared/components/icon/icon.ts`), favicony, ikony PWA oraz dekoracyjne gałązki z kwiatami (motyw inspirowany akwarelowymi zaproszeniami) zostały narysowane specjalnie na potrzeby tego projektu.
+Ikony SVG (w `src/app/shared/components/icon/icon.ts`), favicony, ikony PWA oraz dekoracyjne gałązki oliwne zostały narysowane specjalnie na potrzeby tego projektu.
 
 ### Fonty
 
