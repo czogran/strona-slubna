@@ -1,0 +1,43 @@
+<section id="lokalizacje" class="home-locations grain" aria-label="Lokalizacje wesela">
+  <div class="container">
+    <div class="home-locations__head">
+      <app-section-title
+        [eyebrow]="intro.eyebrow"
+        [title]="intro.title"
+        [accent]="intro.accent"
+        [lead]="intro.lead"
+      />
+      <a class="text-link home-locations__all" routerLink="/lokalizacje">
+        Wszystkie lokalizacje
+        <app-icon name="arrow-right" [size]="15" />
+      </a>
+    </div>
+
+    <div class="home-locations__cards">
+      @for (location of locations; track location.id; let i = $index) {
+        <app-location-card
+          appReveal
+          [appRevealDelay]="i * 110"
+          [location]="location"
+          [index]="i + 1"
+          (showOnMap)="showOnMap($event)"
+        />
+      }
+    </div>
+
+    <div class="home-locations__map" appReveal>
+      <div class="home-locations__map-head">
+        <div>
+          <span class="eyebrow">Mapa dnia</span>
+          <h3 class="home-locations__map-title">Zaplanujcie <em>dojazd</em></h3>
+        </div>
+        <p class="home-locations__map-lead">
+          Wybierzcie zakładkę, aby zobaczyć wybrane miejsce na mapie, lub skorzystajcie z przycisku
+          nawigacji.
+        </p>
+      </div>
+
+      <app-wedding-map [locations]="locations" idPrefix="mapa-glowna" />
+    </div>
+  </div>
+</section>

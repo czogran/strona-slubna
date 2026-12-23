@@ -1,0 +1,205 @@
+:host {
+  display: block;
+}
+
+.alcohols-page {
+  position: relative;
+  padding: var(--section) 0 calc(var(--section) * 0.85);
+  background:
+    radial-gradient(circle at 4% 6%, rgba(176, 141, 91, 0.13), transparent 32%),
+    radial-gradient(circle at 96% 96%, rgba(124, 130, 101, 0.12), transparent 34%), var(--ivory);
+}
+
+.alcohols-page__intro {
+  margin-bottom: clamp(36px, 5vw, 56px);
+}
+
+.alcohols-grid {
+  display: grid;
+  gap: clamp(18px, 2.4vw, 26px);
+}
+
+.alcohol-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: clamp(24px, 3vw, 32px);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+  transition:
+    transform 0.45s var(--ease),
+    box-shadow 0.45s var(--ease),
+    border-color 0.45s var(--ease);
+}
+
+.alcohol-card::before {
+  content: '';
+  position: absolute;
+  top: -46px;
+  right: -46px;
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(176, 141, 91, 0.16), transparent 68%);
+  pointer-events: none;
+}
+
+.alcohol-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(176, 141, 91, 0.45);
+  box-shadow: var(--shadow-card);
+}
+
+.alcohol-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.alcohol-card__icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid rgba(176, 141, 91, 0.4);
+  border-radius: 50%;
+  background: rgba(234, 225, 212, 0.42);
+  color: var(--gold-ink);
+  transition:
+    background-color 0.4s var(--ease),
+    color 0.4s var(--ease),
+    border-color 0.4s var(--ease);
+}
+
+.alcohol-card:hover .alcohol-card__icon {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: var(--gold-soft);
+}
+
+.alcohol-card__index {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-style: italic;
+  color: var(--sand-deep);
+  line-height: 1;
+}
+
+.alcohol-card__name {
+  font-size: clamp(1.5rem, 2.2vw, 1.85rem);
+  font-weight: 600;
+  line-height: 1.14;
+}
+
+.alcohol-card__note {
+  font-size: 0.88rem;
+  font-style: italic;
+  line-height: 1.65;
+  color: var(--stone);
+}
+
+.alcohol-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  margin-top: 10px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.alcohol-empty {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.84rem;
+  line-height: 1.6;
+  color: var(--stone);
+}
+
+.alcohol-empty app-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--gold-ink);
+}
+
+.alcohol-items {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.alcohol-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.alcohol-item__image {
+  flex-shrink: 0;
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.alcohol-item__name {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.alcohol-item__desc {
+  margin-top: 3px;
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: var(--stone);
+}
+
+.alcohols-page__foot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: clamp(36px, 5vw, 52px);
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-style: italic;
+  color: var(--stone);
+}
+
+.alcohols-page__foot app-icon {
+  flex-shrink: 0;
+  color: var(--gold-ink);
+}
+
+@media (min-width: 640px) {
+  .alcohols-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .alcohols-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* Nieparzysta liczba kart — ostatnia karta na środku, żeby siatka była zbalansowana. */
+  .alcohol-card:last-child:nth-child(3n + 1) {
+    grid-column: 2;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .alcohol-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 9px);
+  }
+}

@@ -1,0 +1,75 @@
+<app-page-hero [config]="page.hero" />
+
+<section class="alcohols-page grain" aria-label="Alkohole na weselu">
+  <div class="container">
+    <div class="alcohols-page__intro" appReveal>
+      <app-section-title
+        [eyebrow]="page.intro.eyebrow"
+        [title]="page.intro.title"
+        [accent]="page.intro.accent"
+        [lead]="page.intro.lead"
+        size="lg"
+      />
+    </div>
+
+    <div class="alcohols-grid">
+      @for (category of categories; track category.id; let i = $index) {
+        <article class="alcohol-card" appReveal [appRevealDelay]="(i % 3) * 90">
+          <header class="alcohol-card__head">
+            <span class="alcohol-card__icon" aria-hidden="true">
+              <app-icon [name]="category.icon" [size]="24" />
+            </span>
+            <span class="alcohol-card__index" aria-hidden="true">
+              {{ i + 1 < 10 ? '0' + (i + 1) : i + 1 }}
+            </span>
+          </header>
+
+          <h2 class="alcohol-card__name">{{ category.name }}</h2>
+          @if (category.note) {
+            <p class="alcohol-card__note">{{ category.note }}</p>
+          }
+
+          <div class="alcohol-card__body">
+            @if (category.items.length > 0) {
+              <ul class="alcohol-items">
+                @for (item of category.items; track item.name) {
+                  <li class="alcohol-item">
+                    @if (item.image) {
+                      <img
+                        class="alcohol-item__image"
+                        [src]="item.image.src"
+                        [attr.srcset]="item.image.srcset"
+                        [attr.sizes]="item.image.sizes"
+                        [attr.width]="item.image.width"
+                        [attr.height]="item.image.height"
+                        [attr.alt]="item.image.alt"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    }
+                    <div class="alcohol-item__text">
+                      <h3 class="alcohol-item__name">{{ item.name }}</h3>
+                      @if (item.description) {
+                        <p class="alcohol-item__desc">{{ item.description }}</p>
+                      }
+                    </div>
+                  </li>
+                }
+              </ul>
+            } @else {
+              <p class="alcohol-empty">
+                <app-icon name="sparkles" [size]="16" />
+                <span>{{ page.emptyMessage }}</span>
+              </p>
+            }
+          </div>
+        </article>
+      }
+    </div>
+
+    <p class="alcohols-page__foot" appReveal>
+      <app-icon name="heart" [size]="15" />
+      {{ page.footNote }}
+    </p>
+  </div>
+</section>

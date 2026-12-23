@@ -1,0 +1,88 @@
+<section id="album" class="album theme-dark on-dark grain" aria-label="Wspólny album zdjęć">
+  <div class="album__glow" aria-hidden="true"></div>
+  <div class="album__sprig" aria-hidden="true">
+    <app-botanical-sprig variant="branch" [size]="320" />
+  </div>
+
+  <div class="container album__grid">
+    <div class="album__content" appReveal>
+      <app-section-title
+        [eyebrow]="album.eyebrow"
+        [title]="album.title"
+        [accent]="album.accent"
+        [lead]="album.lead"
+        size="lg"
+        [dark]="true"
+        icon="camera"
+      />
+
+      <p class="album__body">{{ album.body }}</p>
+
+      <div class="album__cta">
+        <a
+          class="btn btn--gold album__button"
+          [href]="album.url"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <app-icon name="camera" [size]="17" />
+          {{ album.buttonLabel }}
+          <app-icon name="external" [size]="15" />
+          <span class="sr-only">(otworzy się w nowej karcie)</span>
+        </a>
+        <p class="album__note">
+          <app-icon name="arrow-up-right" [size]="14" />
+          {{ album.note }}
+        </p>
+      </div>
+
+      <ul class="album__hints" aria-label="Co można dodać do albumu">
+        <li>
+          <app-icon name="camera" [size]="17" />
+          <span>Zdjęcia z wesela</span>
+        </li>
+        <li>
+          <app-icon name="sparkles" [size]="17" />
+          <span>Filmiki i krótkie relacje</span>
+        </li>
+        <li>
+          <app-icon name="heart" [size]="17" />
+          <span>Chwile, które chcecie nam pokazać</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="album__media" appReveal [appRevealDelay]="140">
+      <figure class="album__main">
+        <img
+          [src]="album.image.src"
+          [attr.srcset]="album.image.srcset"
+          [attr.sizes]="album.image.sizes"
+          [attr.width]="album.image.width"
+          [attr.height]="album.image.height"
+          [attr.alt]="album.image.alt"
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+
+      <figure class="album__secondary">
+        <img
+          [src]="album.secondaryImage.src"
+          [attr.srcset]="album.secondaryImage.srcset"
+          [attr.sizes]="album.secondaryImage.sizes"
+          [attr.width]="album.secondaryImage.width"
+          [attr.height]="album.secondaryImage.height"
+          [attr.alt]="album.secondaryImage.alt"
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+
+      <div class="album__badge" aria-hidden="true">
+        <app-icon name="heart" [size]="16" />
+        <span>Wspólne<br />chwile</span>
+      </div>
+    </div>
+  </div>
+</section>

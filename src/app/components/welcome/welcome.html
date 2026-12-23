@@ -1,0 +1,63 @@
+<section id="powitanie" class="welcome grain" aria-label="Powitanie">
+  <div class="container welcome__grid">
+    <div class="welcome__content" appReveal>
+      <app-section-title
+        [eyebrow]="welcome.eyebrow"
+        [title]="welcome.title"
+        [accent]="welcome.accent"
+        [lead]="welcome.lead"
+        size="lg"
+      />
+
+      <div class="welcome__copy">
+        @for (paragraph of welcome.paragraphs; track paragraph) {
+          <p>{{ paragraph }}</p>
+        }
+      </div>
+
+      <div class="welcome__signature">
+        <app-botanical-sprig variant="divider" [size]="150" />
+        <p>
+          <span>{{ welcome.signature[0] }}</span>
+          <em>{{ welcome.signature[1] }}</em>
+        </p>
+      </div>
+    </div>
+
+    <div class="welcome__media" appReveal [appRevealDelay]="120">
+      <div class="welcome__arch">
+        <img
+          [src]="welcome.image.src"
+          [attr.srcset]="welcome.image.srcset"
+          [attr.sizes]="welcome.image.sizes"
+          [attr.width]="welcome.image.width"
+          [attr.height]="welcome.image.height"
+          [attr.alt]="welcome.image.alt"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+
+      <figure class="welcome__detail">
+        <img
+          [src]="welcome.detailImage.src"
+          [attr.srcset]="welcome.detailImage.srcset"
+          [attr.sizes]="welcome.detailImage.sizes"
+          [attr.width]="welcome.detailImage.width"
+          [attr.height]="welcome.detailImage.height"
+          [attr.alt]="welcome.detailImage.alt"
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+
+      <span class="welcome__seal" aria-hidden="true">
+        <span>A<i>&amp;</i>P</span>
+      </span>
+
+      <div class="welcome__decor" aria-hidden="true">
+        <app-botanical-sprig variant="branch" [size]="170" />
+      </div>
+    </div>
+  </div>
+</section>

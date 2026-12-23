@@ -1,0 +1,67 @@
+<footer class="site-footer theme-dark grain">
+  <div class="site-footer__sprig" aria-hidden="true">
+    <app-botanical-sprig variant="branch" [size]="190" />
+  </div>
+
+  <div class="container">
+    <div class="site-footer__top">
+      <div class="site-footer__intro">
+        <span class="eyebrow">Do zobaczenia</span>
+        <p class="site-footer__names">Ania <em>&amp;</em> Paweł</p>
+        <p class="site-footer__date">
+          <app-icon name="calendar" [size]="16" />
+          {{ weddingDate }}
+        </p>
+        <p class="site-footer__lead">
+          Dziękujemy, że będziecie z nami w tym wyjątkowym dniu. Wszystkie najważniejsze informacje
+          znajdziecie na tej stronie — wracajcie tu przed weselem.
+        </p>
+      </div>
+
+      <nav class="site-footer__nav" aria-label="Nawigacja w stopce">
+        <span class="site-footer__heading">Na stronie</span>
+        <ul>
+          @for (item of navItems; track item.path) {
+            <li>
+              <a
+                [routerLink]="item.path"
+                routerLinkActive="is-active"
+                [routerLinkActiveOptions]="{ exact: item.path === '/' }"
+              >
+                <span>{{ item.index }}</span>
+                {{ item.label }}
+              </a>
+            </li>
+          }
+        </ul>
+      </nav>
+
+      <div class="site-footer__info">
+        <span class="site-footer__heading">W skrócie</span>
+        <ul>
+          <li>
+            <app-icon name="pin" [size]="17" />
+            <span>{{ config.wedding.city }} i okolice</span>
+          </li>
+          <li>
+            <app-icon name="camera" [size]="17" />
+            <span>Wspólny album zdjęć z wesela</span>
+          </li>
+          <li>
+            <app-icon name="heart" [size]="17" />
+            <span>Strona przygotowana z miłością</span>
+          </li>
+        </ul>
+        <a class="site-footer__top-link" href="#top">
+          Wróć na górę
+          <app-icon name="arrow-up" [size]="16" />
+        </a>
+      </div>
+    </div>
+
+    <div class="site-footer__bottom">
+      <p>© {{ year }} {{ config.couple.firstName }} &amp; {{ config.couple.secondName }}</p>
+      <p class="site-footer__credit">Bierzemy ślub · {{ config.wedding.city }}</p>
+    </div>
+  </div>
+</footer>

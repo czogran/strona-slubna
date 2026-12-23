@@ -1,0 +1,105 @@
+<header
+  class="site-header"
+  [class.site-header--solid]="solid()"
+  [class.site-header--menu-open]="menuOpen()"
+>
+  <div class="container site-header__bar">
+    <a
+      class="brand"
+      routerLink="/"
+      aria-label="Ania i Paweł — strona główna"
+      (click)="closeMenu(false)"
+    >
+      <span class="brand__seal" aria-hidden="true">
+        <span class="brand__initials">A<i>&amp;</i>P</span>
+      </span>
+      <span class="brand__text" aria-hidden="true">
+        <span class="brand__names">Ania <i>&amp;</i> Paweł</span>
+        <span class="brand__sub">Bierzemy ślub</span>
+      </span>
+    </a>
+
+    <nav class="site-nav" aria-label="Nawigacja główna">
+      @for (item of navItems; track item.path) {
+        <a
+          class="site-nav__link"
+          [routerLink]="item.path"
+          routerLinkActive="is-active"
+          [routerLinkActiveOptions]="{ exact: item.path === '/' }"
+          ariaCurrentWhenActive="page"
+        >
+          {{ item.label }}
+        </a>
+      }
+    </nav>
+
+    <div class="site-header__actions">
+      <a class="btn btn--sm site-header__cta" routerLink="/plan-wesela">
+        Plan dnia
+        <app-icon name="arrow-right" [size]="15" />
+      </a>
+
+      <button
+        #toggleButton
+        type="button"
+        class="nav-toggle"
+        [class.nav-toggle--open]="menuOpen()"
+        aria-controls="mobile-menu"
+        [attr.aria-expanded]="menuOpen()"
+        [attr.aria-label]="menuOpen() ? 'Zamknij menu' : 'Otwórz menu'"
+        (click)="toggleMenu()"
+      >
+        <span class="nav-toggle__lines" aria-hidden="true">
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+    </div>
+  </div>
+</header>
+
+@if (menuOpen()) {
+  <div
+    #drawer
+    id="mobile-menu"
+    class="mobile-menu"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Menu nawigacji"
+  >
+    <div class="mobile-menu__backdrop" aria-hidden="true" (click)="closeMenu()"></div>
+
+    <div class="mobile-menu__panel">
+      <div class="mobile-menu__top">
+        <span class="mobile-menu__date">
+          <app-icon name="calendar" [size]="16" />
+          {{ weddingDate }}
+        </span>
+        <app-icon class="mobile-menu__sprig" name="heart" [size]="16" />
+      </div>
+
+      <nav class="mobile-nav" aria-label="Nawigacja mobilna">
+        @for (item of navItems; track item.path; let i = $index) {
+          <a
+            class="mobile-nav__link"
+            [routerLink]="item.path"
+            routerLinkActive="is-active"
+            [routerLinkActiveOptions]="{ exact: item.path === '/' }"
+            ariaCurrentWhenActive="page"
+            [style.--i]="i"
+            (click)="closeMenu(false)"
+          >
+            <span class="mobile-nav__index">{{ item.index }}</span>
+            <span class="mobile-nav__label">{{ item.label }}</span>
+            <app-icon name="arrow-up-right" [size]="20" />
+          </a>
+        }
+      </nav>
+
+      <div class="mobile-menu__foot">
+        <p class="mobile-menu__signature">Z miłością,<br /><em>Ania i Paweł</em></p>
+        <p class="mobile-menu__note">{{ config.hero.eyebrow }} · {{ config.wedding.city }}</p>
+      </div>
+    </div>
+  </div>
+}

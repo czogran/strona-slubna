@@ -1,0 +1,97 @@
+@if (active(); as loc) {
+  <div class="wedding-map" [id]="idPrefix()">
+    <div class="wedding-map__tabs-wrap">
+      <div
+        class="wedding-map__tabs"
+        role="tablist"
+        aria-label="Wybierz lokalizację na mapie"
+        (keydown)="onTabKeydown($event)"
+      >
+        @for (item of locations(); track item.id; let i = $index) {
+          <button
+            type="button"
+            role="tab"
+            class="wedding-map__tab"
+            [id]="tabId(item.id)"
+            [class.is-active]="item.id === loc.id"
+            [attr.aria-selected]="item.id === loc.id"
+            [attr.aria-controls]="panelId(item.id)"
+            [attr.tabindex]="item.id === loc.id ? 0 : -1"
+            (click)="select(item.id, false)"
+          >
+            <span class="wedding-map__tab-index" aria-hidden="true">{{ i + 1 }}</span>
+            <span class="wedding-map__tab-label">{{ item.shortName }}</span>
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="wedding-map__body">
+      <div class="wedding-map__stage">
+        <iframe
+          [src]="mapUrl()"
+          [title]="mapTitle()"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen
+        ></iframe>
+        <span class="wedding-map__pin">
+          <app-icon name="pin" [size]="15" />
+          {{ loc.shortName }}
+        </span>
+      </div>
+
+      <div
+        class="wedding-map__panel"
+        role="tabpanel"
+        [id]="panelId(loc.id)"
+        [attr.aria-labelledby]="tabId(loc.id)"
+      >
+        <span class="eyebrow">{{ loc.eyebrow }}</span>
+        <h3 class="wedding-map__name">{{ loc.name }}</h3>
+
+        <ul class="wedding-map__facts">
+          <li [class.is-missing]="addressMissing()">
+            <span class="wedding-map__fact-icon"><app-icon name="pin" [size]="17" /></span>
+            <div>
+              <span class="wedding-map__fact-label">Adres</span>
+              <span class="wedding-map__fact-value">{{ addressText() }}</span>
+            </div>
+          </li>
+          @if (timeText()) {
+            <li [class.is-missing]="timeMissing()">
+              <span class="wedding-map__fact-icon"><app-icon name="clock" [size]="17" /></span>
+              <div>
+                <span class="wedding-map__fact-label">Kiedy</span>
+                <span class="wedding-map__fact-value">{{ timeText() }}</span>
+              </div>
+            </li>
+          }
+        </ul>
+
+        @if (detailsText()) {
+          <p class="wedding-map__details" [class.is-missing]="detailsMissing()">
+            {{ detailsText() }}
+          </p>
+        }
+
+        <div class="wedding-map__actions">
+          <a
+            class="btn btn--gold btn--sm wedding-map__nav"
+            [href]="directionsUrl()"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <app-icon name="navigation" [size]="15" />
+            {{ loc.ctaLabel }}
+            <span class="sr-only">(otworzy się w nowej karcie)</span>
+          </a>
+          <p class="wedding-map__hint">
+            <app-icon name="map" [size]="15" />
+            Mapa otworzy się w nowej karcie z trasą do wybranego miejsca.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+}

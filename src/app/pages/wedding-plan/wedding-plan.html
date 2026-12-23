@@ -1,0 +1,42 @@
+<app-page-hero [config]="page.hero" />
+
+<section class="plan grain" aria-label="Harmonogram dnia ślubu">
+  <div class="container">
+    <div class="plan__intro">
+      <app-section-title
+        appReveal
+        [eyebrow]="page.intro.eyebrow"
+        [title]="page.intro.title"
+        [accent]="page.intro.accent"
+        [lead]="page.intro.lead"
+        align="center"
+      />
+
+      <div class="plan__meta" appReveal [appRevealDelay]="100">
+        <span class="plan__meta-item">
+          <app-icon name="calendar" [size]="16" />
+          {{ weddingDate }}
+        </span>
+        <span class="plan__meta-sep" aria-hidden="true"></span>
+        <span class="plan__meta-item">
+          <app-icon name="pin" [size]="16" />
+          {{ city }}
+        </span>
+        <span class="plan__meta-sep" aria-hidden="true"></span>
+        <span class="plan__meta-item">
+          <app-icon name="sparkles" [size]="16" />
+          {{ schedule.length }} punktów programu
+        </span>
+      </div>
+    </div>
+
+    <app-timeline [events]="schedule" />
+
+    <div class="plan__outro" appReveal>
+      <div class="plan__outro-sprig" aria-hidden="true">
+        <app-botanical-sprig variant="divider" [size]="190" />
+      </div>
+      <p class="plan__outro-text">{{ page.outro }}</p>
+    </div>
+  </div>
+</section>

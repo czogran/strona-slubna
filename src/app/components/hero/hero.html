@@ -1,0 +1,68 @@
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__media">
+    <picture>
+      <source
+        media="(max-width: 767px)"
+        [attr.srcset]="config.hero.imageMobile.srcset"
+        [attr.sizes]="config.hero.imageMobile.sizes"
+      />
+      <img
+        [src]="config.hero.image.src"
+        [attr.srcset]="config.hero.image.srcset"
+        [attr.sizes]="config.hero.image.sizes"
+        [attr.width]="config.hero.image.width"
+        [attr.height]="config.hero.image.height"
+        [attr.alt]="config.hero.image.alt"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </picture>
+  </div>
+  <div class="hero__veil" aria-hidden="true"></div>
+  <div class="hero__frame" aria-hidden="true"></div>
+
+  <div class="container hero__content">
+    <div class="hero__decor" aria-hidden="true">
+      <app-botanical-sprig variant="arch" [size]="150" />
+    </div>
+
+    <span class="hero__eyebrow">{{ config.hero.eyebrow }}</span>
+
+    <h1
+      id="hero-title"
+      class="hero__names"
+      [attr.aria-label]="config.couple.firstName + ' i ' + config.couple.secondName"
+    >
+      <span class="hero__name" aria-hidden="true">{{ config.couple.firstName }}</span>
+      <span class="hero__amp" aria-hidden="true">&amp;</span>
+      <span class="hero__name" aria-hidden="true">{{ config.couple.secondName }}</span>
+    </h1>
+
+    <p class="hero__meta">
+      <span class="hero__meta-item">
+        <app-icon name="calendar" [size]="16" />
+        {{ weddingDate }}
+      </span>
+      <span class="hero__meta-dot" aria-hidden="true"></span>
+      <span class="hero__meta-item">
+        <app-icon name="pin" [size]="16" />
+        {{ config.wedding.city }}
+      </span>
+    </p>
+
+    <div class="hero__actions">
+      <a class="btn btn--light hero__cta" routerLink="/plan-wesela">
+        {{ config.hero.ctaLabel }}
+        <app-icon name="arrow-right" [size]="16" />
+      </a>
+      <a class="btn btn--ghost-light hero__cta-secondary" routerLink="/lokalizacje">
+        Lokalizacje
+      </a>
+    </div>
+  </div>
+
+  <a class="hero__scroll" href="#powitanie" [attr.aria-label]="config.hero.scrollLabel">
+    <span>{{ config.hero.scrollLabel }}</span>
+    <span class="hero__scroll-line" aria-hidden="true"></span>
+  </a>
+</section>

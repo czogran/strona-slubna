@@ -1,0 +1,74 @@
+<article class="loc-card" [class.loc-card--wide]="wide()" [class.loc-card--flip]="flip()">
+  <figure class="loc-card__media">
+    <img
+      [src]="location().image.src"
+      [attr.srcset]="location().image.srcset"
+      [attr.sizes]="location().image.sizes"
+      [attr.width]="location().image.width"
+      [attr.height]="location().image.height"
+      [attr.alt]="location().image.alt"
+      [style.object-position]="location().image.position || '50% 50%'"
+      loading="lazy"
+      decoding="async"
+    />
+    @if (location().photoNote) {
+      <figcaption class="loc-card__photo-note">{{ location().photoNote }}</figcaption>
+    }
+  </figure>
+
+  <div class="loc-card__body">
+    <div class="loc-card__head">
+      <span class="eyebrow">{{ location().eyebrow }}</span>
+      <span class="loc-card__index" aria-hidden="true">{{
+        index() < 10 ? '0' + index() : index()
+      }}</span>
+    </div>
+
+    <h3 class="loc-card__name">{{ location().name }}</h3>
+
+    <ul class="loc-card__facts">
+      <li [class.is-missing]="addressMissing()">
+        <app-icon name="pin" [size]="18" />
+        <span>{{ addressText() }}</span>
+      </li>
+      @if (timeText()) {
+        <li [class.is-missing]="timeMissing()">
+          <app-icon name="clock" [size]="18" />
+          <span>{{ timeText() }}</span>
+        </li>
+      }
+    </ul>
+
+    @if (detailsText()) {
+      <p class="loc-card__details" [class.is-missing]="detailsMissing()">{{ detailsText() }}</p>
+    }
+
+    <div class="loc-card__map">
+      <iframe
+        [src]="mapUrl()"
+        [title]="mapTitle()"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen
+      ></iframe>
+    </div>
+
+    <div class="loc-card__actions">
+      <a
+        class="btn btn--gold btn--sm loc-card__nav"
+        [href]="directionsUrl()"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <app-icon name="navigation" [size]="15" />
+        {{ location().ctaLabel }}
+        <span class="sr-only">(otworzy się w nowej karcie)</span>
+      </a>
+      <button type="button" class="btn btn--ghost btn--sm loc-card__show" (click)="onShowOnMap()">
+        <app-icon name="map" [size]="15" />
+        Pokaż na mapie
+        <span class="sr-only">— {{ location().shortName }}</span>
+      </button>
+    </div>
+  </div>
+</article>

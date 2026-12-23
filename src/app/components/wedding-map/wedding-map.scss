@@ -1,0 +1,259 @@
+:host {
+  display: block;
+}
+
+.wedding-map {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+  box-shadow: var(--shadow-soft);
+  scroll-margin-top: calc(var(--header-height) + 24px);
+}
+
+.wedding-map__tabs-wrap {
+  border-bottom: 1px solid var(--line);
+  background: rgba(234, 225, 212, 0.36);
+}
+
+.wedding-map__tabs {
+  display: flex;
+  gap: 6px;
+  padding: 12px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+
+.wedding-map__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 0 auto;
+  justify-content: center;
+  min-height: 46px;
+  padding: 10px 18px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--stone);
+  transition:
+    background-color 0.3s var(--ease),
+    color 0.3s var(--ease),
+    border-color 0.3s var(--ease);
+}
+
+.wedding-map__tab:hover {
+  color: var(--espresso);
+  border-color: var(--line-strong);
+}
+
+.wedding-map__tab.is-active {
+  background: var(--forest);
+  color: var(--paper);
+  border-color: var(--forest);
+}
+
+.wedding-map__tab-index {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1;
+  opacity: 0.65;
+}
+
+.wedding-map__tab.is-active .wedding-map__tab-index {
+  color: var(--gold-soft);
+  opacity: 1;
+}
+
+.wedding-map__body {
+  display: grid;
+}
+
+.wedding-map__stage {
+  position: relative;
+  order: 1;
+  min-height: 320px;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(176, 141, 91, 0.18), transparent 50%), var(--sand);
+}
+
+.wedding-map__stage iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  filter: saturate(0.88) contrast(0.97);
+}
+
+.wedding-map__pin {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: calc(100% - 28px);
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(252, 249, 244, 0.94);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 24px -14px rgba(43, 39, 34, 0.5);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--espresso);
+  pointer-events: none;
+}
+
+.wedding-map__pin app-icon {
+  color: var(--gold-ink);
+}
+
+.wedding-map__panel {
+  order: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: clamp(22px, 3vw, 34px);
+  border-top: 1px solid var(--line);
+}
+
+.wedding-map__name {
+  font-size: clamp(1.55rem, 2.2vw, 2rem);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.wedding-map__facts {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  margin-top: 2px;
+}
+
+.wedding-map__facts li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.wedding-map__fact-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(176, 141, 91, 0.14);
+  color: var(--gold-ink);
+}
+
+.wedding-map__facts li > div {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.wedding-map__fact-label {
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--stone-light);
+}
+
+.wedding-map__fact-value {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--espresso);
+  overflow-wrap: anywhere;
+}
+
+.wedding-map__facts li.is-missing .wedding-map__fact-value,
+.wedding-map__details.is-missing {
+  color: var(--stone);
+  font-style: italic;
+}
+
+.wedding-map__details {
+  font-size: 0.9rem;
+  line-height: 1.75;
+  color: var(--stone);
+}
+
+.wedding-map__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  margin-top: 6px;
+}
+
+.wedding-map__nav {
+  gap: 8px;
+  max-width: 100%;
+  white-space: normal;
+  text-align: left;
+}
+
+.wedding-map__hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.76rem;
+  line-height: 1.55;
+  color: var(--stone-light);
+}
+
+.wedding-map__hint app-icon {
+  margin-top: 1px;
+  color: var(--gold-ink);
+  flex-shrink: 0;
+}
+
+@media (min-width: 900px) {
+  .wedding-map__body {
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  }
+
+  .wedding-map__stage {
+    order: 2;
+    min-height: 500px;
+  }
+
+  .wedding-map__panel {
+    order: 1;
+    justify-content: center;
+    border-top: 0;
+    border-right: 1px solid var(--line);
+    padding: clamp(28px, 3.4vw, 44px);
+  }
+}
+
+@media (max-width: 899px) {
+  .wedding-map__stage {
+    height: clamp(300px, 52vw, 420px);
+  }
+}
+
+@media (max-width: 575px) {
+  .wedding-map__tab {
+    flex: 0 0 auto;
+    padding: 10px 16px;
+    font-size: 0.66rem;
+  }
+}

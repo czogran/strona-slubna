@@ -1,0 +1,74 @@
+<app-page-hero [config]="page.hero" />
+
+<section class="menu-page grain" aria-label="Menu weselne">
+  <div class="container">
+    <div class="menu-page__intro" appReveal>
+      <app-section-title
+        [eyebrow]="page.intro.eyebrow"
+        [title]="page.intro.title"
+        [accent]="page.intro.accent"
+        [lead]="page.intro.lead"
+        size="lg"
+      />
+      <div class="menu-page__intro-decor" aria-hidden="true">
+        <app-botanical-sprig variant="divider" [size]="180" />
+      </div>
+    </div>
+
+    <div class="menu-page__list">
+      @for (category of categories; track category.id; let i = $index) {
+        <article class="menu-category" appReveal [appRevealDelay]="(i % 2) * 80">
+          <header class="menu-category__head">
+            <span class="menu-category__index" aria-hidden="true">
+              {{ i + 1 < 10 ? '0' + (i + 1) : i + 1 }}
+            </span>
+            <h2 class="menu-category__name">{{ category.name }}</h2>
+            @if (category.note) {
+              <p class="menu-category__note">{{ category.note }}</p>
+            }
+          </header>
+
+          <div class="menu-category__body">
+            @if (category.items.length > 0) {
+              <ul class="menu-items">
+                @for (item of category.items; track item.name) {
+                  <li class="menu-item">
+                    @if (item.image) {
+                      <img
+                        class="menu-item__image"
+                        [src]="item.image.src"
+                        [attr.srcset]="item.image.srcset"
+                        [attr.sizes]="item.image.sizes"
+                        [attr.width]="item.image.width"
+                        [attr.height]="item.image.height"
+                        [attr.alt]="item.image.alt"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    }
+                    <div class="menu-item__text">
+                      <h3 class="menu-item__name">{{ item.name }}</h3>
+                      @if (item.description) {
+                        <p class="menu-item__desc">{{ item.description }}</p>
+                      }
+                    </div>
+                  </li>
+                }
+              </ul>
+            } @else {
+              <p class="menu-empty">
+                <app-icon name="sparkles" [size]="17" />
+                <span>{{ page.emptyMessage }}</span>
+              </p>
+            }
+          </div>
+        </article>
+      }
+    </div>
+
+    <p class="menu-page__foot" appReveal>
+      <app-icon name="heart" [size]="15" />
+      {{ page.footNote }}
+    </p>
+  </div>
+</section>
