@@ -15,8 +15,5 @@ import { IconComponent } from '../icon/icon';
   styleUrl: './route-links.scss',
 })
 export class RouteLinksComponent {
-  protected readonly routes = resolveWeddingRoutes(
-    WEDDING_CONFIG.routes,
-    WEDDING_CONFIG.locations,
-  );
+  protected readonly routes = resolveWeddingRoutes(WEDDING_CONFIG.routes, WEDDING_CONFIG.locations);
 }

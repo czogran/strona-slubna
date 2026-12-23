@@ -226,13 +226,16 @@ Każda lokalizacja to obiekt w tablicy `locations`:
   image: ...,
   mapQuery: 'Kościół Świętego Kazimierza w Pruszkowie', // zapytanie do Google Maps
   ctaLabel: 'Nawiguj do kościoła',
+  websiteUrl: null,               // np. 'https://www.hotelboss.pl/'; null ukrywa link
+  websiteLabel: null,             // np. 'Strona Hotelu Boss'; null → „Strona internetowa”
   photoNote: 'Fot. Marcin Ziółkowski · CC BY-SA 4.0', // podpis na zdjęciu; null go ukrywa
 },
 ```
 
-- **Adres** (`address`): gdy `null`, w karcie i na mapie pojawia się „Adres podamy wkrótce”. Gdy go uzupełnisz, stanie się on także zapytaniem do mapy (ma pierwszeństwo przed `mapQuery`) i zniknie oznaczenie „wkrótce”.
+- **Adres** (`address`): gdy `null`, w karcie i na mapie pojawia się „Adres podamy wkrótce”. Gdy go uzupełnisz, stanie się on także zapytaniem do mapy (ma pierwszeństwo przed `mapQuery`) i zniknie oznaczenie „wkrótce”. Dla Hotelu Boss ustawiono `ul. Żwanowiecka 20, 04-849 Warszawa` — ten sam adres obowiązuje dla sali przyjęć.
 - **Godzina** (`time`): dla kościoła ustawiono `15:00` (ceremonia). Gdy wartość to `null`, pojawia się „godzina wkrótce” (dla lokalizacji z ustawionym `timeLabel`).
-- **Zdjęcie i podpis** (`photoNote`): plakietka w rogu zdjęcia. Dla Hotelu Boss i Starego Młyna to „Zdjęcie poglądowe”, a dla kościoła atrybucja zdjęcia z Wikimedia Commons — szczegóły w sekcji [Zdjęcia, fonty i licencje](#zdjęcia-fonty-i-licencje). Po podmianie zdjęcia na własne ustaw pole na `null`.
+- **Strona miejsca** (`websiteUrl`, `websiteLabel`): opcjonalny link otwierany w nowej karcie, widoczny pod przyciskami na karcie lokalizacji oraz w panelu dużej mapy. Hotel Boss ma ustawione `https://www.hotelboss.pl/` z etykietą „Strona Hotelu Boss”. Dla pozostałych lokalizacji wartość to `null`, więc link się nie pojawia.
+- **Zdjęcie i podpis** (`photoNote`): plakietka w rogu zdjęcia. Kościół ma atrybucję zdjęcia z Wikimedia Commons („Fot. Marcin Ziółkowski · CC BY-SA 4.0”), a Hotel Boss i Stary Młyn mają zdjęcia bez podpisu (`null`) — szczegóły w sekcji [Zdjęcia, fonty i licencje](#zdjęcia-fonty-i-licencje). Po podmianie zdjęcia na własne ustaw pole na `null`.
 - **Informacje** (`details`): dla Hotelu Boss i Starego Młyna `null` pokazuje neutralny placeholder („Informacje o przyjęciu pojawią się wkrótce.” / „Informacje o tym miejscu pojawią się wkrótce.”). Dla kościoła (`kind: 'church'`) wiersz opisu jest ukryty, dopóki go nie ustawisz.
 - **Mapa**: nie używamy ręcznie wpisanych współrzędnych. Mapa i przycisk nawigacji korzystają z zapytania tekstowego kierowanego do Google Maps (`mapQuery` lub pełny adres, jeśli podany). Dzięki temu nic nie trzeba liczyć — wystarczy poprawna nazwa/adres. Po uzupełnieniu adresu mapa będzie wskazywać dokładny punkt.
 - Trzy karty lokalizacji wyświetlają się na stronie głównej (sekcja `homeLocations` + `locations`) i na podstronie `/lokalizacje` (szerszy, naprzemienny układ).
@@ -342,17 +345,17 @@ Pozycje menu (etykiety, kolejność, numery `01`–`05`) znajdują się w `src/a
 
 ## Lista rzeczy do uzupełnienia
 
-Część danych jest już uzupełniona (data i godzina ślubu, godzina ceremonii, trasa z kościoła do Hotelu Boss, zdjęcie kościoła). Przed publikacją uzupełnij lub potwierdź:
+Część danych jest już uzupełniona (data i godzina ślubu, godzina ceremonii, adres i strona Hotelu Boss, trasa z kościoła do Hotelu Boss, zdjęcia kościoła, Hotelu Boss i Starego Młyna). Przed publikacją uzupełnij lub potwierdź:
 
 - [ ] **Data ślubu** — ustawiona: 17 kwietnia 2027, godzina 15:00 (`wedding.date: '2027-04-17T15:00:00'`). Zmień, jeśli termin się przesunie.
 - [ ] **Link do albumu Google Drive** — `photoAlbum.url` (obecnie `.../TWOJ_ID_FOLDERU`); upewnij się, że uprawnienia to „Każdy z linkiem może edytować”.
-- [ ] **Adresy lokalizacji** — `address` dla kościoła, Hotelu Boss i Starego Młyna (obecnie `null` → „Adres podamy wkrótce”).
+- [ ] **Adresy lokalizacji** — Hotel Boss ma ustawiony `ul. Żwanowiecka 20, 04-849 Warszawa`; uzupełnij `address` dla kościoła i Starego Młyna (obecnie `null` → „Adres podamy wkrótce”).
 - [ ] **Godziny** — ceremonia ma ustawione `15:00`; uzupełnij godzinę przyjęcia (`locations` dla Hotelu Boss) oraz godziny pozostałych punktów `schedule` (obecnie `null` → „Godzina wkrótce” / „godzina wkrótce”).
 - [ ] **Informacje o przyjęciu i Starym Młynie** — `details` w obu lokalizacjach (obecnie placeholdery).
 - [ ] **Opisy punktów planu** — przykładowe, krótkie opisy w `schedule`; dostosuj do rzeczywistego przebiegu dnia.
 - [ ] **Dania w menu** — dodaj pozycje do `items` w `menuCategories` (obecnie puste tablice).
 - [ ] **Alkohole** — dodaj pozycje do `items` w `alcoholCategories` (obecnie puste tablice).
-- [ ] **Własne zdjęcia** — zdjęcie kościoła pochodzi z Wikimedia Commons (Marcin Ziółkowski, CC BY-SA 4.0) i ma widoczną atrybucję; pozostałe zdjęcia to materiały poglądowe z Unsplash. Podmień je na własne (zwłaszcza zdjęcia sali i Starego Młyna), a przy kościele usuń `photoNote` dopiero po podmianie.
+- [ ] **Zdjęcia** — kościół: Wikimedia Commons (Marcin Ziółkowski, CC BY-SA 4.0, z widoczną atrybucją); Hotel Boss i Stary Młyn: zdjęcia z materiałów hotelu (szczegóły i źródła w sekcji [Zdjęcia, fonty i licencje](#zdjęcia-fonty-i-licencje)); pozostałe zdjęcia to materiały poglądowe z Unsplash. Przed publikacją warto podmienić zdjęcia poglądowe i ustalić prawa do zdjęć hotelu (albo zastąpić je własnymi). Przy kościele usuń `photoNote` dopiero po podmianie zdjęcia.
 - [ ] **Domena** — jeśli publikujesz pod innym adresem niż `https://slub-ani-i-pawla.pl`, zaktualizuj `site.siteUrl`, `src/index.html`, `public/robots.txt`, `public/sitemap.xml` i `public/images/og-cover.jpg` (jeśli chcesz własny podgląd).
 - [ ] **Teksty** — przejrzyj `welcome`, `photoAlbum`, `pages.*`, `homeLocations`, opis hero, SEO i stopkę, czy odpowiadają Waszemu stylowi.
 
@@ -480,9 +483,11 @@ GitHub Pages nie obsługuje przekierowań SPA w prosty sposób — skopiuj `inde
 
 ## Zdjęcia, fonty i licencje
 
-### Zdjęcia (Unsplash i Wikimedia Commons)
+### Zdjęcia (Unsplash, Wikimedia Commons i materiały Hotelu Boss)
 
-Większość zdjęć w `public/images/` to **materiały poglądowe** pobrane z [Unsplash](https://unsplash.com) i przekonwertowane do WebP. Nie przedstawiają Ani i Pawła ani rzeczywistych miejsc wesela (wyjątkiem jest zdjęcie kościoła opisane poniżej) — przed publikacją podmień je na własne (lub inne zdjęcia zgodne z licencją Unsplash).
+Zdjęcia w `public/images/` pochodzą z trzech źródeł:
+
+1. **Materiały poglądowe z Unsplash** — pobrane i przekonwertowane do WebP. Nie przedstawiają Ani i Pawła ani rzeczywistych miejsc wesela — przed publikacją podmień je na własne (lub inne zdjęcia zgodne z licencją Unsplash).
 
 | Pliki w `public/images/`                          | Źródło (Unsplash, ID zdjęcia)      |
 | ------------------------------------------------- | ---------------------------------- |
@@ -495,10 +500,17 @@ Większość zdjęć w `public/images/` to **materiały poglądowe** pobrane z [
 | `header-menu-*`                                   | `photo-1773005695304-97e7dbf5ff15` |
 | `header-alcohols-*`                               | `photo-1770135005669-0094609c733e` |
 | `header-locations-*`                              | `photo-1520854221256-17451cc331bf` |
-| `location-hotel-*`                                | `photo-1761110787206-2cc164e4913c` |
-| `location-mill-*`                                 | `photo-1780337092284-3d0890cf8639` |
 
 Pełny adres źródła każdego zdjęcia to `https://images.unsplash.com/photo-{ID}`. Licencja Unsplash pozwala na darmowe używanie zdjęć (również komercyjne) bez obowiązku podawania autora; szczegóły: [unsplash.com/license](https://unsplash.com/license).
+
+2. **Zdjęcia miejsc (Hotel Boss, Stary Młyn)** — rzeczywiste zdjęcia pobrane z materiałów promocyjnych hotelu:
+
+| Pliki w `public/images/` | Skąd pobrano                                                                                               |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------- |
+| `location-hotel-*`       | `https://images.secretescapes.io/t/1e/25/1e25ca1e9d34835b43530684a7cad3d6?h=569&w=1138` (Secret Escapes)   |
+| `location-mill-*`        | `https://wa-uploads.profitroom.com/hotelbosswarszawa/960x960/17758210920128_.img1254.webp` (strona hotelu) |
+
+Oba pliki zostały przycięte do proporcji 4:3, przeskalowane do szerokości 520, 840 i 1100 px oraz zapisane w formacie WebP. Są to zdjęcia promocyjne hotelu, a nie materiały na wolnej licencji — przed publikacją warto potwierdzić zgodę hotelu na ich użycie albo zastąpić je własnymi fotografiami (wtedy `photoNote` pozostaje `null`).
 
 ### Zdjęcie kościoła (Wikimedia Commons)
 

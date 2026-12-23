@@ -93,6 +93,10 @@ export interface WeddingLocation {
   /** Zapytanie kierowane do Google Maps (nawigacja i mapa). */
   mapQuery: string;
   ctaLabel: string;
+  /** Adres strony internetowej miejsca (np. hotelu); null ukrywa link. */
+  websiteUrl: string | null;
+  /** Etykieta linku do strony miejsca; null → "Strona internetowa". */
+  websiteLabel: string | null;
   /** Np. "Zdjęcie poglądowe" lub atrybucja zdjęcia — usuń po podmianie zdjęcia na własne. */
   photoNote: string | null;
 }

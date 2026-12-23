@@ -70,5 +70,18 @@
         <span class="sr-only">— {{ location().shortName }}</span>
       </button>
     </div>
+
+    @if (location().websiteUrl) {
+      <a
+        class="loc-card__website"
+        [href]="location().websiteUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <app-icon name="arrow-up-right" [size]="14" />
+        {{ websiteLabel() }}
+        <span class="sr-only">(otworzy się w nowej karcie)</span>
+      </a>
+    }
   </div>
 </article>

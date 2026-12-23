@@ -124,6 +124,8 @@ export const WEDDING_CONFIG: WeddingConfig = {
    * - time: godzina, np. '15:00', lub null.
    * - mapQuery: zapytanie do Google Maps. Po uzupełnieniu adresu możesz
    *   wpisać tutaj pełny adres, aby mapa wskazywała dokładny punkt.
+   * - websiteUrl / websiteLabel: link do strony miejsca (np. hotelu) i jego etykieta.
+   *   Ustaw null, aby ukryć link.
    * - photoNote: podpis na zdjęciu (np. atrybucja). Ustaw null po podmianie zdjęcia
    *   na własne. Przy zdjęciu z licencją CC trzeba zachować atrybucję albo zastąpić
    *   je własną fotografią.
@@ -150,6 +152,8 @@ export const WEDDING_CONFIG: WeddingConfig = {
       ),
       mapQuery: 'Kościół Świętego Kazimierza w Pruszkowie',
       ctaLabel: 'Nawiguj do kościoła',
+      websiteUrl: null,
+      websiteLabel: null,
       photoNote: 'Fot. Marcin Ziółkowski · CC BY-SA 4.0',
     },
     {
@@ -158,7 +162,7 @@ export const WEDDING_CONFIG: WeddingConfig = {
       eyebrow: 'Przyjęcie',
       name: 'Hotel Boss',
       shortName: 'Hotel Boss',
-      address: null,
+      address: 'ul. Żwanowiecka 20, 04-849 Warszawa',
       timeLabel: 'Przyjęcie',
       time: null,
       details: null,
@@ -167,13 +171,15 @@ export const WEDDING_CONFIG: WeddingConfig = {
         [520, 840, 1100],
         1100,
         825,
-        'Elegancka sala bankietowa z żyrandolami i okrągłymi stołami (zdjęcie poglądowe)',
+        'Wejście do Hotelu Boss z podcieniem i czerwonym napisem HOTEL BOSS wśród zieleni',
         '(max-width: 1019px) 92vw, 32vw',
-        '50% 60%',
+        '50% 50%',
       ),
       mapQuery: 'Hotel Boss',
       ctaLabel: 'Nawiguj do Hotelu Boss',
-      photoNote: 'Zdjęcie poglądowe',
+      websiteUrl: 'https://www.hotelboss.pl/',
+      websiteLabel: 'Strona Hotelu Boss',
+      photoNote: null,
     },
     {
       id: 'stary-mlyn',
@@ -190,13 +196,15 @@ export const WEDDING_CONFIG: WeddingConfig = {
         [520, 840, 1100],
         1100,
         825,
-        'Przytulne wnętrze z drewnianymi belkami i stołami udekorowanymi kwiatami (zdjęcie poglądowe)',
+        'Drewniano-kamienny budynek Starego Młyna z kołem młyńskim wśród sosen',
         '(max-width: 1019px) 92vw, 32vw',
-        '50% 60%',
+        '50% 50%',
       ),
       mapQuery: 'Stary Młyn',
       ctaLabel: 'Nawiguj do Starego Młyna',
-      photoNote: 'Zdjęcie poglądowe',
+      websiteUrl: null,
+      websiteLabel: null,
+      photoNote: null,
     },
   ],
 

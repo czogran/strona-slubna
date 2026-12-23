@@ -1,8 +1,4 @@
-import {
-  ResolvedWeddingRoute,
-  WeddingLocation,
-  WeddingRoute,
-} from '../../models/wedding.models';
+import { ResolvedWeddingRoute, WeddingLocation, WeddingRoute } from '../../models/wedding.models';
 
 export function buildGoogleMapsEmbedUrl(query: string): string {
   return `https://www.google.com/maps?q=${encodeURIComponent(query)}&z=14&hl=pl&output=embed`;

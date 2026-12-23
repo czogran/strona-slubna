@@ -43,6 +43,9 @@ export class LocationCardComponent {
   protected readonly timeMissing = computed(() => isTimeMissing(this.location()));
   protected readonly detailsText = computed(() => getLocationDetailsText(this.location()));
   protected readonly detailsMissing = computed(() => isDetailsMissing(this.location()));
+  protected readonly websiteLabel = computed(
+    () => this.location().websiteLabel?.trim() || 'Strona internetowa',
+  );
 
   protected readonly directionsUrl = computed(() =>
     buildGoogleMapsDirectionsUrl(getLocationMapQuery(this.location())),

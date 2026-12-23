@@ -86,6 +86,18 @@
             {{ loc.ctaLabel }}
             <span class="sr-only">(otworzy się w nowej karcie)</span>
           </a>
+          @if (loc.websiteUrl) {
+            <a
+              class="btn btn--ghost btn--sm wedding-map__site"
+              [href]="loc.websiteUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <app-icon name="arrow-up-right" [size]="14" />
+              {{ loc.websiteLabel || 'Strona internetowa' }}
+              <span class="sr-only">(otworzy się w nowej karcie)</span>
+            </a>
+          }
           <p class="wedding-map__hint">
             <app-icon name="map" [size]="15" />
             Mapa otworzy się w nowej karcie z trasą do wybranego miejsca.
