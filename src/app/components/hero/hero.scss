@@ -86,14 +86,6 @@
   align-items: center;
 }
 
-.hero__decor {
-  margin-bottom: 4px;
-  color: var(--gold-soft);
-  opacity: 0.95;
-  filter: drop-shadow(0 2px 12px rgba(0, 0, 0, 0.25));
-  animation: rise-in 1s var(--ease-out) both;
-}
-
 .hero__eyebrow {
   display: inline-flex;
   align-items: center;
@@ -305,15 +297,10 @@
     padding-top: calc(var(--header-height) + 24px);
     padding-bottom: 90px;
   }
-
-  .hero__decor {
-    display: none;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hero__media img,
-  .hero__decor,
   .hero__eyebrow,
   .hero__names,
   .hero__meta,

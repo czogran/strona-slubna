@@ -2,12 +2,11 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { formatWeddingDate } from '../../core/utils/date.util';
 import { WEDDING_CONFIG } from '../../data/wedding.config';
-import { BotanicalSprigComponent } from '../../shared/components/botanical-sprig/botanical-sprig';
 import { IconComponent } from '../../shared/components/icon/icon';
 
 @Component({
   selector: 'app-hero',
-  imports: [RouterLink, IconComponent, BotanicalSprigComponent],
+  imports: [RouterLink, IconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './hero.html',
   styleUrl: './hero.scss',
