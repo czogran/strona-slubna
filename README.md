@@ -22,14 +22,14 @@ Strona jest w pełni statyczna (brak backendu, bazy danych, logowania i formular
 
 ## Co zawiera strona
 
-| Adres              | Widok         | Zawartość                                                                                                                                                                                   |
-| ------------------ | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/`                | Strona główna | Hero z dużym zdjęciem i imionami, data ślubu, powitanie, sekcja wspólnego albumu Google Drive, dojazd (trasa z kościoła do Hotelu Boss i interaktywna mapa) oraz trzy lokalizacje z kartami |
-| `/plan-wesela`     | Plan wesela   | Elegancka, naprzemienna oś czasu z 8 punktami programu (godzina ceremonii 15:00, pozostałe do uzupełnienia)                                                                                 |
-| `/menu`            | Menu          | 7 kategorii (Przystawki, Obiad, Dania gorące, Zimna płyta, Desery, Tort, Napoje) z eleganckimi miejscami na dania                                                                           |
-| `/alkohole`        | Alkohole      | 7 kategorii (Wódki, Wina białe, Wina czerwone, Wina musujące, Whisky, Piwo, Drinki i koktajle) w formie kart                                                                                |
-| `/lokalizacje`     | Lokalizacje   | Najpierw dojazd — trasa z kościoła do Hotelu Boss i duża mapa z zakładkami, a poniżej rozbudowane karty: Kościół Świętego Kazimierza w Pruszkowie, Hotel Boss, Stary Młyn                   |
-| dowolny inny adres | 404           | Przyjazna strona „Ta ścieżka prowadzi donikąd” z powrotem na stronę główną                                                                                                                  |
+| Adres              | Widok         | Zawartość                                                                                                                                                                             |
+| ------------------ | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/`                | Strona główna | Hero z dużym zdjęciem i imionami, data ślubu, powitanie, sekcja wspólnego albumu Google Drive, blok „Dojazd” (mapa z trasą z kościoła do Hotelu Boss) oraz trzy lokalizacje z kartami |
+| `/plan-wesela`     | Plan wesela   | Elegancka, naprzemienna oś czasu z 8 punktami programu (godzina ceremonii 15:00, pozostałe do uzupełnienia)                                                                           |
+| `/menu`            | Menu          | 7 kategorii (Przystawki, Obiad, Dania gorące, Zimna płyta, Desery, Tort, Napoje) z eleganckimi miejscami na dania                                                                     |
+| `/alkohole`        | Alkohole      | 7 kategorii (Wódki, Wina białe, Wina czerwone, Wina musujące, Whisky, Piwo, Drinki i koktajle) w formie kart                                                                          |
+| `/lokalizacje`     | Lokalizacje   | Najpierw blok „Dojazd” — mapa z trasą z kościoła do Hotelu Boss i zakładkami miejsc, a poniżej rozbudowane karty: Kościół Świętego Kazimierza w Pruszkowie, Hotel Boss, Stary Młyn    |
+| dowolny inny adres | 404           | Przyjazna strona „Ta ścieżka prowadzi donikąd” z powrotem na stronę główną                                                                                                            |
 
 Wspólne elementy:
 
@@ -127,7 +127,7 @@ src/
       welcome/           sekcja powitalna z kolażem zdjęć
       photo-album/       sekcja albumu Google Drive
       locations/         sekcja lokalizacji na stronie głównej
-      wedding-map/       duża mapa z zakładkami lokalizacji
+      wedding-map/       duża mapa z zakładkami: dojazd (trasa) + lokalizacje
       timeline/          oś czasu planu wesela
 
     pages/               podstrony (ładowane leniwie)
@@ -244,6 +244,8 @@ Każda lokalizacja to obiekt w tablicy `locations`:
 
 Tablica `routes` definiuje proponowane trasy dojazdu (np. z kościoła na salę). Wyświetlają się one nad mapą w bloku „Dojazd” — na stronie głównej oraz na podstronie `/lokalizacje` — a cały blok (trasa + mapa) znajduje się **nad kartami lokalizacji**.
 
+Pierwsza trasa z tablicy jest domyślną zakładką dużej mapy („Dojazd”): osadzona mapa Google od razu rysuje **trasę samochodową** między punktem startowym i docelowym (z czasem przejazdu i dystansem), a panel obok pokazuje skąd/dokąd i przycisk „Wyznacz trasę”. Pozostałe zakładki (1, 2, 3) przełączają mapę na pojedyncze lokalizacje.
+
 ```ts
 routes: [
   {
@@ -255,7 +257,7 @@ routes: [
 ],
 ```
 
-- Przycisk „Wyznacz trasę” otwiera Google Maps w nowej karcie z ustawionym punktem startowym i docelowym (adres lokalizacji, jeśli podany, w przeciwnym razie `mapQuery`).
+- Przycisk „Wyznacz trasę” otwiera Google Maps w nowej karcie z ustawionym punktem startowym i docelowym (adres lokalizacji, jeśli podany, w przeciwnym razie `mapQuery`) oraz trybem jazdy samochodem (`travelmode=driving`). Osadzona mapa trasy również wymusza tryb samochodowy (`dirflg=d`).
 - Możesz dodać kolejne trasy (nowy unikalny `id`) lub usunąć wpis — wystarczy, że `originId` i `destinationId` odpowiadają wpisom w `locations`.
 
 ### 6. Plan wesela (harmonogram)

@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { resolveWeddingRoutes } from '../../core/utils/map.util';
 import { WEDDING_CONFIG } from '../../data/wedding.config';
 import { IconComponent } from '../../shared/components/icon/icon';
 import { LocationCardComponent } from '../../shared/components/location-card/location-card';
@@ -30,6 +31,7 @@ import { WeddingMapComponent } from '../wedding-map/wedding-map';
 export class LocationsComponent {
   protected readonly intro = WEDDING_CONFIG.homeLocations;
   protected readonly locations = WEDDING_CONFIG.locations;
+  protected readonly routes = resolveWeddingRoutes(WEDDING_CONFIG.routes, WEDDING_CONFIG.locations);
 
   private readonly map = viewChild(WeddingMapComponent);
 

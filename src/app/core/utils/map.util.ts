@@ -4,9 +4,18 @@ export function buildGoogleMapsEmbedUrl(query: string): string {
   return `https://www.google.com/maps?q=${encodeURIComponent(query)}&z=14&hl=pl&output=embed`;
 }
 
+/**
+ * Adres osadzonej mapy Google z wyznaczoną trasą samochodową między punktem startowym
+ * i docelowym (dirflg=d wymusza tryb jazdy samochodem).
+ */
+export function buildGoogleMapsRouteEmbedUrl(origin: string, destination: string): string {
+  return `https://www.google.com/maps?saddr=${encodeURIComponent(origin.trim())}&daddr=${encodeURIComponent(destination.trim())}&dirflg=d&output=embed&hl=pl&z=10`;
+}
+
+/** Link do nawigacji Google Maps — domyślnie trasą samochodową (travelmode=driving). */
 export function buildGoogleMapsDirectionsUrl(destination: string, origin?: string): string {
   const originParam = origin?.trim() ? `&origin=${encodeURIComponent(origin.trim())}` : '';
-  return `https://www.google.com/maps/dir/?api=1${originParam}&destination=${encodeURIComponent(destination)}`;
+  return `https://www.google.com/maps/dir/?api=1${originParam}&destination=${encodeURIComponent(destination)}&travelmode=driving`;
 }
 
 /** Zamienia konfigurację tras na nazwy lokalizacji i gotowe linki do Google Maps. */

@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, viewChild } from '@angular/core';
+import { resolveWeddingRoutes } from '../../core/utils/map.util';
 import { WEDDING_CONFIG } from '../../data/wedding.config';
 import { PageHeroComponent } from '../../shared/components/page-hero/page-hero';
 import { SectionTitleComponent } from '../../shared/components/section-title/section-title';
@@ -26,6 +27,7 @@ import { RevealDirective } from '../../shared/directives/reveal.directive';
 export class LocationsPage {
   protected readonly page = WEDDING_CONFIG.pages.locations;
   protected readonly locations = WEDDING_CONFIG.locations;
+  protected readonly routes = resolveWeddingRoutes(WEDDING_CONFIG.routes, WEDDING_CONFIG.locations);
 
   private readonly map = viewChild(WeddingMapComponent);
 

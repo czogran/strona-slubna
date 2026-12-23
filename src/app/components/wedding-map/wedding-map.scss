@@ -72,6 +72,20 @@
   opacity: 1;
 }
 
+.wedding-map__tab--route app-icon {
+  color: var(--gold-ink);
+}
+
+.wedding-map__tab--route.is-active app-icon {
+  color: var(--gold-soft);
+}
+
+.wedding-map__route-arrow {
+  margin: 0 0.12em;
+  font-weight: 400;
+  color: var(--gold-ink);
+}
+
 .wedding-map__body {
   display: grid;
 }

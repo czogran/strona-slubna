@@ -210,8 +210,8 @@ export const WEDDING_CONFIG: WeddingConfig = {
 
   /**
    * TRASY MIĘDZY LOKALIZACJAMI
-   * Wyświetlają się nad mapą w sekcji "Zaplanujcie dojazd" (strona główna)
-   * oraz nad mapą na podstronie /lokalizacje.
+   * Wyświetlają się nad mapą w bloku "Dojazd" (strona główna) oraz na podstronie /lokalizacje.
+   * Pierwsza trasa jest domyślną zakładką dużej mapy — mapa od razu pokazuje trasę dojazdu.
    * originId i destinationId muszą odpowiadać polom `id` z tablicy `locations`.
    * Link "Wyznacz trasę" otwiera Google Maps z ustawionym startem i celem.
    */
