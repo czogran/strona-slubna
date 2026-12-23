@@ -95,7 +95,7 @@
   order: 1;
   min-height: 320px;
   background:
-    radial-gradient(circle at 30% 30%, rgba(176, 141, 91, 0.18), transparent 50%), var(--sand);
+    radial-gradient(circle at 30% 30%, rgba(201, 143, 124, 0.18), transparent 50%), var(--sand);
 }
 
 .wedding-map__stage iframe {
@@ -170,7 +170,7 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: rgba(176, 141, 91, 0.14);
+  background: rgba(201, 143, 124, 0.14);
   color: var(--gold-ink);
 }
 
@@ -204,7 +204,7 @@
 .wedding-map__fact-link {
   color: var(--gold-ink);
   text-decoration: underline;
-  text-decoration-color: rgba(133, 99, 52, 0.45);
+  text-decoration-color: rgba(154, 86, 68, 0.45);
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
   transition:

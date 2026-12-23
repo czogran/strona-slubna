@@ -6,8 +6,8 @@
   "start_url": "/slub-ani-i-pawla/",
   "scope": "/slub-ani-i-pawla/",
   "display": "standalone",
-  "background_color": "#f7f3ec",
-  "theme_color": "#f7f3ec",
+  "background_color": "#faf5ee",
+  "theme_color": "#faf5ee",
   "icons": [
     {
       "src": "icon-192.png",

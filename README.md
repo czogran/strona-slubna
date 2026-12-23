@@ -180,7 +180,7 @@ wedding: {
 - `pages.*.hero.image` / `pages.*.hero.imageMobile` — zdjęcie w tle nagłówka podstrony (`imageMobile` jest opcjonalne — używane do 767 px, np. w `/menu`, `/alkohole` i `/lokalizacje`).
 - `welcome` — nagłówek, lead, akapity, podpis (`signature`). Domyślny tekst powitalny:
 
-  > Witajcie na naszej weselnej stronie! Cieszymy się, że będziecie z nami w tym wyjątkowym dniu. Przygotowaliśmy tutaj wszystkie najważniejsze informacje, które pomogą Wam wspólnie z nami celebrować ten piękny moment. Nie możemy się doczekać, aż spotkamy się z Wami na parkiecie! Z miłością, Ania i Paweł
+  > Witajcie na naszej weselnej stronie! Cieszymy się, że będziecie z nami w tym wyjątkowym dniu. Przygotowaliśmy tutaj wszystkie najważniejsze informacje, które pomogą Wam wspólnie z nami celebrować ten piękny moment. Nie możemy się doczekać, aż się spotkamy z Wami! Ania i Paweł
 
   (w konfiguracji jest podzielony na nagłówek `title` + `accent`, `lead`, `paragraphs` i `signature`).
 
@@ -563,7 +563,7 @@ Zdjęcie `location-church-*` (karta kościoła na stronie głównej i podstronie
 
 Pliki `location-church-*` są utworami zależnymi i również podlegają licencji CC BY-SA 4.0. Atrybucja jest widoczna na karcie lokalizacji jako plakietka `photoNote` („Fot. Marcin Ziółkowski · CC BY-SA 4.0”). Jeśli podmienisz zdjęcie na własne, ustaw `photoNote: null`.
 
-Ikony SVG (w `src/app/shared/components/icon/icon.ts`), favicony, ikony PWA oraz dekoracyjne gałązki oliwne zostały narysowane specjalnie na potrzeby tego projektu.
+Ikony SVG (w `src/app/shared/components/icon/icon.ts`), favicony, ikony PWA oraz dekoracyjne gałązki z kwiatami (motyw inspirowany akwarelowymi zaproszeniami) zostały narysowane specjalnie na potrzeby tego projektu.
 
 ### Fonty
 

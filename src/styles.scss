@@ -8,20 +8,20 @@
    -------------------------------------------------------------------------- */
 
 :root {
-  --ivory: #f7f3ec;
-  --paper: #fcf9f4;
-  --sand: #eae1d4;
-  --sand-deep: #d9cdbb;
-  --espresso: #2b2722;
-  --stone: #6b6156;
-  --stone-light: #8f8579;
-  --forest: #232c26;
-  --forest-soft: #2f3a32;
+  --ivory: #faf5ee;
+  --paper: #fffdf9;
+  --sand: #f1e5d8;
+  --sand-deep: #e2d1c0;
+  --espresso: #2f2a26;
+  --stone: #6d6259;
+  --stone-light: #93877d;
+  --forest: #2b352c;
+  --forest-soft: #37443a;
   --forest-line: rgba(247, 243, 236, 0.16);
-  --gold: #b08d5b;
-  --gold-soft: #d8bd92;
-  --gold-ink: #856334;
-  --olive: #7c8265;
+  --gold: #c98f7c;
+  --gold-soft: #f2c7b2;
+  --gold-ink: #9a5644;
+  --olive: #7f8f6c;
   --line: rgba(43, 39, 34, 0.13);
   --line-strong: rgba(43, 39, 34, 0.24);
 
@@ -313,7 +313,7 @@ p {
 }
 
 .btn--gold:hover {
-  background: #735329;
+  background: #7a3f31;
 }
 
 .btn--light {

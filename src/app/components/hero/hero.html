@@ -22,42 +22,46 @@
   <div class="hero__frame" aria-hidden="true"></div>
 
   <div class="container hero__content">
-    <div class="hero__decor" aria-hidden="true">
-      <app-botanical-sprig variant="arch" [size]="150" />
+    <div class="hero__top">
+      <div class="hero__decor" aria-hidden="true">
+        <app-botanical-sprig variant="arch" [size]="150" />
+      </div>
+
+      <span class="hero__eyebrow">{{ config.hero.eyebrow }}</span>
+
+      <h1
+        id="hero-title"
+        class="hero__names"
+        [attr.aria-label]="config.couple.firstName + ' i ' + config.couple.secondName"
+      >
+        <span class="hero__name" aria-hidden="true">{{ config.couple.firstName }}</span>
+        <span class="hero__amp" aria-hidden="true">&amp;</span>
+        <span class="hero__name" aria-hidden="true">{{ config.couple.secondName }}</span>
+      </h1>
     </div>
 
-    <span class="hero__eyebrow">{{ config.hero.eyebrow }}</span>
+    <div class="hero__bottom">
+      <p class="hero__meta">
+        <span class="hero__meta-item">
+          <app-icon name="calendar" [size]="16" />
+          {{ weddingDate }}
+        </span>
+        <span class="hero__meta-dot" aria-hidden="true"></span>
+        <span class="hero__meta-item">
+          <app-icon name="pin" [size]="16" />
+          {{ config.wedding.city }}
+        </span>
+      </p>
 
-    <h1
-      id="hero-title"
-      class="hero__names"
-      [attr.aria-label]="config.couple.firstName + ' i ' + config.couple.secondName"
-    >
-      <span class="hero__name" aria-hidden="true">{{ config.couple.firstName }}</span>
-      <span class="hero__amp" aria-hidden="true">&amp;</span>
-      <span class="hero__name" aria-hidden="true">{{ config.couple.secondName }}</span>
-    </h1>
-
-    <p class="hero__meta">
-      <span class="hero__meta-item">
-        <app-icon name="calendar" [size]="16" />
-        {{ weddingDate }}
-      </span>
-      <span class="hero__meta-dot" aria-hidden="true"></span>
-      <span class="hero__meta-item">
-        <app-icon name="pin" [size]="16" />
-        {{ config.wedding.city }}
-      </span>
-    </p>
-
-    <div class="hero__actions">
-      <a class="btn btn--light hero__cta" routerLink="/plan-wesela">
-        {{ config.hero.ctaLabel }}
-        <app-icon name="arrow-right" [size]="16" />
-      </a>
-      <a class="btn btn--ghost-light hero__cta-secondary" routerLink="/lokalizacje">
-        Lokalizacje
-      </a>
+      <div class="hero__actions">
+        <a class="btn btn--light hero__cta" routerLink="/plan-wesela">
+          {{ config.hero.ctaLabel }}
+          <app-icon name="arrow-right" [size]="16" />
+        </a>
+        <a class="btn btn--ghost-light hero__cta-secondary" routerLink="/lokalizacje">
+          Lokalizacje
+        </a>
+      </div>
     </div>
   </div>
 

@@ -41,7 +41,7 @@ import { IconComponent } from '../../shared/components/icon/icon';
       padding: calc(var(--header-height) + 72px) 0 var(--section);
       overflow: hidden;
       background:
-        radial-gradient(circle at 50% 30%, rgba(176, 141, 91, 0.14), transparent 44%), var(--ivory);
+        radial-gradient(circle at 50% 30%, rgba(201, 143, 124, 0.14), transparent 44%), var(--ivory);
     }
 
     .not-found__decor {
@@ -70,7 +70,7 @@ import { IconComponent } from '../../shared/components/icon/icon';
       font-style: italic;
       line-height: 0.9;
       color: transparent;
-      -webkit-text-stroke: 1px rgba(176, 141, 91, 0.55);
+      -webkit-text-stroke: 1px rgba(201, 143, 124, 0.55);
       letter-spacing: -0.02em;
     }
 

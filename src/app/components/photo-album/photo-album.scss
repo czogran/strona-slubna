@@ -7,7 +7,7 @@
   padding: calc(var(--section) * 1.05) 0;
   overflow: hidden;
   background:
-    radial-gradient(circle at 8% 4%, rgba(176, 141, 91, 0.22), transparent 38%),
+    radial-gradient(circle at 8% 4%, rgba(201, 143, 124, 0.22), transparent 38%),
     radial-gradient(circle at 96% 92%, rgba(124, 130, 101, 0.2), transparent 40%), var(--forest);
   color: rgba(247, 243, 236, 0.8);
 }
@@ -19,7 +19,7 @@
   width: 520px;
   height: 520px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(216, 189, 146, 0.16), transparent 66%);
+  background: radial-gradient(circle, rgba(242, 199, 178, 0.16), transparent 66%);
   pointer-events: none;
 }
 

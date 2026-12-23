@@ -64,9 +64,9 @@ export const WEDDING_CONFIG: WeddingConfig = {
     lead: 'Cieszymy się, że będziecie z nami w tym wyjątkowym dniu.',
     paragraphs: [
       'Przygotowaliśmy tutaj wszystkie najważniejsze informacje, które pomogą Wam wspólnie z nami celebrować ten piękny moment.',
-      'Nie możemy się doczekać, aż spotkamy się z Wami na parkiecie!',
+      'Nie możemy się doczekać, aż się spotkamy z Wami!',
     ],
-    signature: ['Z miłością,', 'Ania i Paweł'],
+    signature: ['Ania i Paweł'],
     image: buildImage(
       'welcome-couple',
       [560, 900, 1200],
@@ -87,7 +87,7 @@ export const WEDDING_CONFIG: WeddingConfig = {
 
   photoAlbum: {
     eyebrow: 'Nasz wspólny album',
-    title: 'Zobaczmy ten dzień',
+    title: 'Ten dzień widziany',
     accent: 'Waszymi oczami',
     lead: 'Uwieczniliście jakieś wyjątkowe chwile? Podzielcie się nimi z nami!',
     body: 'Stworzyliśmy wspólny album, do którego możecie dodawać zdjęcia i filmiki z naszego wesela.',
@@ -168,7 +168,7 @@ export const WEDDING_CONFIG: WeddingConfig = {
         825,
         'Ogród przed wejściem do Hotelu Boss — podcień z napisem HOTEL BOSS, latarnie z kwiatami i stojaki na rowery',
         '(max-width: 1019px) 92vw, 32vw',
-        '50% 50%',
+        '0% 50%',
       ),
       mapQuery: 'Hotel Boss',
       ctaLabel: 'Nawiguj do Hotelu Boss',
@@ -242,7 +242,7 @@ export const WEDDING_CONFIG: WeddingConfig = {
         eyebrow: 'Harmonogram',
         title: 'Nasz dzień krok po',
         accent: 'kroku',
-        lead: 'Kolejność wydarzeń jest już znana. Godziny poszczególnych punktów uzupełnimy tutaj, gdy wszystko będzie dopięte na ostatni guzik.',
+        lead: '',
       },
       outro: 'Nie możemy się doczekać każdego z tych momentów — zwłaszcza tych spędzonych z Wami.',
     },
@@ -348,7 +348,7 @@ export const WEDDING_CONFIG: WeddingConfig = {
         eyebrow: 'Lokalizacje',
         title: 'Zaplanujcie',
         accent: 'swoją drogę',
-        lead: 'Msza, przyjęcie oraz parking i nocleg czekają na Was w trzech miejscach. Wyznaczcie trasę na mapie, a poniżej znajdziecie szczegóły każdej lokalizacji.',
+        lead: 'Msza, przyjęcie oraz parking i nocleg czekają na Was w trzech miejscach.',
       },
     },
 

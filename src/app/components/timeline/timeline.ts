@@ -121,7 +121,7 @@ import { IconComponent } from '../../shared/components/icon/icon';
       place-items: center;
       width: 44px;
       height: 44px;
-      border: 1px solid rgba(176, 141, 91, 0.55);
+      border: 1px solid rgba(201, 143, 124, 0.55);
       border-radius: 50%;
       background: var(--paper);
       color: var(--gold-ink);
@@ -155,7 +155,7 @@ import { IconComponent } from '../../shared/components/icon/icon';
     }
 
     .timeline__item:hover .timeline__card {
-      border-color: rgba(176, 141, 91, 0.42);
+      border-color: rgba(201, 143, 124, 0.42);
       box-shadow: 0 24px 44px -32px rgba(43, 39, 34, 0.4);
       transform: translateY(-2px);
     }

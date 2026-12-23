@@ -3,8 +3,8 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 export type SprigVariant = 'branch' | 'divider' | 'arch';
 
 /**
- * Dekoracyjna gałązka oliwna (SVG, dziedziczy kolor przez currentColor).
- * Czysto dekoracyjna — ukryta przed czytnikami ekranu.
+ * Dekoracyjna gałązka z kwiatami (SVG) — motyw inspirowany akwarelowymi zaproszeniami:
+ * oliwkowe liście i pudrowo-koralowe kwiaty. Czysto dekoracyjna — ukryta przed czytnikami ekranu.
  */
 @Component({
   selector: 'app-botanical-sprig',
@@ -14,46 +14,105 @@ export type SprigVariant = 'branch' | 'divider' | 'arch';
       @case ('divider') {
         <svg
           [attr.width]="size()"
-          viewBox="0 0 220 44"
+          viewBox="0 0 260 52"
           fill="none"
-          stroke="currentColor"
-          stroke-width="1.2"
-          stroke-linecap="round"
           aria-hidden="true"
           focusable="false"
         >
-          <path d="M6 22h208" opacity=".55" />
-          <g fill="currentColor" fill-opacity=".14">
-            <path d="M78 22c8-12 24-12 32 0-8 12-24 12-32 0Z" />
-            <path d="M142 22c-8-12-24-12-32 0 8 12 24 12 32 0Z" />
-            <path d="M96 22c4-14 18-18 28-12-6 12-18 16-28 12Z" />
-            <path d="M124 22c-4 14-18 18-28 12 6-12 18-16 28-12Z" />
+          <path d="M8 27h244" class="stem" />
+          <g transform="translate(130 26)">
+            <g transform="translate(-36 2) rotate(-24)">
+              <path d="M0 0c11-11 28-13 42-2-11 11-30 13-42 2Z" class="leaf" />
+            </g>
+            <g transform="translate(36 2) rotate(-24) scale(-1 1)">
+              <path d="M0 0c11-11 28-13 42-2-11 11-30 13-42 2Z" class="leaf" />
+            </g>
+            <g transform="translate(0 0) scale(0.92)">
+              <circle cx="0" cy="-10" r="7.5" class="petal" />
+              <circle cx="9.5" cy="-3.1" r="7.5" class="petal" />
+              <circle cx="5.9" cy="8.1" r="7.5" class="petal petal--deep" />
+              <circle cx="-5.9" cy="8.1" r="7.5" class="petal petal--deep" />
+              <circle cx="-9.5" cy="-3.1" r="7.5" class="petal" />
+              <circle cx="0" cy="0" r="3.4" class="heart" />
+            </g>
           </g>
-          <circle cx="110" cy="22" r="3" fill="currentColor" />
-          <circle cx="66" cy="22" r="2" fill="currentColor" />
-          <circle cx="154" cy="22" r="2" fill="currentColor" />
         </svg>
       }
       @case ('arch') {
         <svg
           [attr.width]="size()"
-          viewBox="0 0 300 130"
+          viewBox="0 0 320 150"
           fill="none"
-          stroke="currentColor"
-          stroke-width="1.3"
-          stroke-linecap="round"
           aria-hidden="true"
           focusable="false"
         >
-          <path d="M12 122C12 58 68 10 150 10s138 48 138 112" opacity=".7" />
-          <g fill="currentColor" fill-opacity=".12">
-            <path d="M48 122c2-18 14-30 30-34-2 18-14 30-30 34Z" />
-            <path d="M60 96c10-14 26-18 40-12-10 14-26 18-40 12Z" />
-            <path d="M252 122c-2-18-14-30-30-34 2 18 14 30 30 34Z" />
-            <path d="M240 96c-10-14-26-18-40-12 10 14 26 18 40 12Z" />
-            <path d="M150 10c0-8 6-10 10-10-2 6-4 9-10 10Z" />
+          <path d="M18 142C18 74 78 18 160 18s142 56 142 124" class="stem" />
+          <g>
+            <path
+              d="M30 128c-2-15 8-28 23-34 2 15-8 28-23 34Z"
+              class="leaf"
+              transform="rotate(-10 30 128)"
+            />
+            <path
+              d="M52 100c-2-14 8-26 22-32 2 14-8 26-22 32Z"
+              class="leaf"
+              transform="rotate(-28 52 100)"
+            />
+            <path
+              d="M80 68c-2-13 7-24 20-30 2 13-7 24-20 30Z"
+              class="leaf"
+              transform="rotate(-48 80 68)"
+            />
+            <path
+              d="M112 42c-1-11 6-21 18-26 2 11-6 21-18 26Z"
+              class="leaf"
+              transform="rotate(-66 112 42)"
+            />
+            <path
+              d="M290 128c2-15-8-28-23-34-2 15 8 28 23 34Z"
+              class="leaf"
+              transform="rotate(10 290 128)"
+            />
+            <path
+              d="M268 100c2-14-8-26-22-32-2 14 8 26 22 32Z"
+              class="leaf"
+              transform="rotate(28 268 100)"
+            />
+            <path
+              d="M240 68c2-13-7-24-20-30-2 13 7 24 20 30Z"
+              class="leaf"
+              transform="rotate(48 240 68)"
+            />
+            <path
+              d="M208 42c1-11-6-21-18-26-2 11 6 21 18 26Z"
+              class="leaf"
+              transform="rotate(66 208 42)"
+            />
           </g>
-          <circle cx="150" cy="10" r="3.2" fill="currentColor" />
+          <g transform="translate(36 122) scale(1.05)">
+            <circle cx="0" cy="-10" r="7.5" class="petal" />
+            <circle cx="9.5" cy="-3.1" r="7.5" class="petal" />
+            <circle cx="5.9" cy="8.1" r="7.5" class="petal petal--deep" />
+            <circle cx="-5.9" cy="8.1" r="7.5" class="petal petal--deep" />
+            <circle cx="-9.5" cy="-3.1" r="7.5" class="petal" />
+            <circle cx="0" cy="0" r="3.4" class="heart" />
+          </g>
+          <g transform="translate(284 122) scale(1.05)">
+            <circle cx="0" cy="-10" r="7.5" class="petal" />
+            <circle cx="9.5" cy="-3.1" r="7.5" class="petal" />
+            <circle cx="5.9" cy="8.1" r="7.5" class="petal petal--deep" />
+            <circle cx="-5.9" cy="8.1" r="7.5" class="petal petal--deep" />
+            <circle cx="-9.5" cy="-3.1" r="7.5" class="petal" />
+            <circle cx="0" cy="0" r="3.4" class="heart" />
+          </g>
+          <g transform="translate(160 18) scale(0.95)">
+            <circle cx="0" cy="-10" r="7.5" class="petal" />
+            <circle cx="9.5" cy="-3.1" r="7.5" class="petal" />
+            <circle cx="5.9" cy="8.1" r="7.5" class="petal petal--deep" />
+            <circle cx="-5.9" cy="8.1" r="7.5" class="petal petal--deep" />
+            <circle cx="-9.5" cy="-3.1" r="7.5" class="petal" />
+            <circle cx="0" cy="0" r="3.4" class="heart" />
+          </g>
         </svg>
       }
       @default {
@@ -61,28 +120,80 @@ export type SprigVariant = 'branch' | 'divider' | 'arch';
           [attr.width]="size()"
           viewBox="0 0 200 340"
           fill="none"
-          stroke="currentColor"
-          stroke-width="1.3"
-          stroke-linecap="round"
           aria-hidden="true"
           focusable="false"
         >
-          <path d="M108 336C94 268 104 196 92 128 86 92 94 54 112 12" opacity=".75" />
-          <g fill="currentColor" fill-opacity=".13">
-            <path d="M101 286c-26-10-38-32-36-58 26 8 40 30 36 58Z" />
-            <path d="M103 250c26-8 40-28 42-54-26 6-42 26-42 54Z" />
-            <path d="M95 204c-24-8-38-28-38-54 24 8 40 28 38 54Z" />
-            <path d="M96 164c26-8 42-26 44-52-26 8-42 26-44 52Z" />
-            <path d="M92 122c-22-6-36-26-36-50 24 8 38 26 36 50Z" />
-            <path d="M94 88c22-8 36-26 38-48-24 6-38 24-38 48Z" />
-            <path d="M96 54c-16-6-26-20-26-40 18 8 28 22 26 40Z" />
-            <path d="M104 30c16-6 26-18 30-30-18 4-28 14-30 30Z" />
+          <path d="M104 334C90 268 108 198 94 128 88 92 98 54 118 14" class="stem" />
+          <g>
+            <path
+              d="M0 0c12-13 30-13 42 0-30 13-12 13-42 0Z"
+              class="leaf"
+              transform="translate(100 300) rotate(-160)"
+            />
+            <path
+              d="M0 0c12-13 30-13 42 0-30 13-12 13-42 0Z"
+              class="leaf"
+              transform="translate(102 282) rotate(-25) scale(0.95)"
+            />
+            <path
+              d="M0 0c12-13 30-13 42 0-30 13-12 13-42 0Z"
+              class="leaf"
+              transform="translate(96 238) rotate(-150) scale(0.9)"
+            />
+            <path
+              d="M0 0c12-13 30-13 42 0-30 13-12 13-42 0Z"
+              class="leaf"
+              transform="translate(102 216) rotate(-30) scale(0.85)"
+            />
+            <path
+              d="M0 0c12-13 30-13 42 0-30 13-12 13-42 0Z"
+              class="leaf"
+              transform="translate(92 168) rotate(-150) scale(0.85)"
+            />
+            <path
+              d="M0 0c12-13 30-13 42 0-30 13-12 13-42 0Z"
+              class="leaf"
+              transform="translate(98 146) rotate(-35) scale(0.8)"
+            />
+            <path
+              d="M0 0c12-13 30-13 42 0-30 13-12 13-42 0Z"
+              class="leaf"
+              transform="translate(94 104) rotate(-140) scale(0.75)"
+            />
+            <path
+              d="M0 0c12-13 30-13 42 0-30 13-12 13-42 0Z"
+              class="leaf"
+              transform="translate(102 84) rotate(-45) scale(0.7)"
+            />
+            <path
+              d="M0 0c12-13 30-13 42 0-30 13-12 13-42 0Z"
+              class="leaf"
+              transform="translate(104 50) rotate(-72) scale(0.6)"
+            />
           </g>
-          <g fill="currentColor">
-            <ellipse cx="136" cy="292" rx="7" ry="5" transform="rotate(-24 136 292)" />
-            <ellipse cx="70" cy="244" rx="6.5" ry="4.5" transform="rotate(28 70 244)" />
-            <ellipse cx="146" cy="210" rx="6" ry="4.5" transform="rotate(-22 146 210)" />
-            <ellipse cx="70" cy="172" rx="6" ry="4.5" transform="rotate(26 70 172)" />
+          <g transform="translate(136 70) scale(1.3)">
+            <circle cx="0" cy="-10" r="7.5" class="petal" />
+            <circle cx="9.5" cy="-3.1" r="7.5" class="petal" />
+            <circle cx="5.9" cy="8.1" r="7.5" class="petal petal--deep" />
+            <circle cx="-5.9" cy="8.1" r="7.5" class="petal petal--deep" />
+            <circle cx="-9.5" cy="-3.1" r="7.5" class="petal" />
+            <circle cx="0" cy="0" r="3.4" class="heart" />
+          </g>
+          <g transform="translate(66 190) scale(1)">
+            <circle cx="0" cy="-10" r="7.5" class="petal" />
+            <circle cx="9.5" cy="-3.1" r="7.5" class="petal" />
+            <circle cx="5.9" cy="8.1" r="7.5" class="petal petal--deep" />
+            <circle cx="-5.9" cy="8.1" r="7.5" class="petal petal--deep" />
+            <circle cx="-9.5" cy="-3.1" r="7.5" class="petal" />
+            <circle cx="0" cy="0" r="3.4" class="heart" />
+          </g>
+          <g transform="translate(140 254) scale(0.9)">
+            <circle cx="0" cy="-10" r="7.5" class="petal" />
+            <circle cx="9.5" cy="-3.1" r="7.5" class="petal" />
+            <circle cx="5.9" cy="8.1" r="7.5" class="petal petal--deep" />
+            <circle cx="-5.9" cy="8.1" r="7.5" class="petal petal--deep" />
+            <circle cx="-9.5" cy="-3.1" r="7.5" class="petal" />
+            <circle cx="0" cy="0" r="3.4" class="heart" />
           </g>
         </svg>
       }
@@ -90,10 +201,46 @@ export type SprigVariant = 'branch' | 'divider' | 'arch';
   `,
   styles: `
     :host {
+      --sprig-stem: #7b8c66;
+      --sprig-leaf: #a3b18c;
+      --sprig-leaf-deep: #75855f;
+      --sprig-petal: #f4c8b4;
+      --sprig-petal-deep: #e9997f;
+      --sprig-heart: #d7a45c;
       display: inline-block;
       line-height: 0;
-      color: var(--gold);
       pointer-events: none;
+    }
+
+    svg {
+      display: block;
+      overflow: visible;
+    }
+
+    .stem {
+      stroke: var(--sprig-stem);
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      opacity: 0.8;
+    }
+
+    .leaf {
+      fill: var(--sprig-leaf);
+      stroke: var(--sprig-leaf-deep);
+      stroke-width: 1;
+      stroke-opacity: 0.35;
+    }
+
+    .petal {
+      fill: var(--sprig-petal);
+    }
+
+    .petal--deep {
+      fill: var(--sprig-petal-deep);
+    }
+
+    .heart {
+      fill: var(--sprig-heart);
     }
   `,
 })

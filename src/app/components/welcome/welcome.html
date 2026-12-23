@@ -18,8 +18,9 @@
       <div class="welcome__signature">
         <app-botanical-sprig variant="divider" [size]="150" />
         <p>
-          <span>{{ welcome.signature[0] }}</span>
-          <em>{{ welcome.signature[1] }}</em>
+          @for (line of welcome.signature; track line) {
+            <em>{{ line }}</em>
+          }
         </p>
       </div>
     </div>

@@ -7,7 +7,7 @@
   padding: var(--section) 0;
   overflow: hidden;
   background:
-    radial-gradient(circle at 92% 8%, rgba(176, 141, 91, 0.12), transparent 34%), var(--ivory);
+    radial-gradient(circle at 92% 8%, rgba(201, 143, 124, 0.12), transparent 34%), var(--ivory);
 }
 
 .welcome__grid {
@@ -141,7 +141,7 @@
   content: '';
   position: absolute;
   inset: 6px;
-  border: 1px solid rgba(216, 189, 146, 0.55);
+  border: 1px solid rgba(242, 199, 178, 0.55);
   border-radius: 50%;
 }
 
