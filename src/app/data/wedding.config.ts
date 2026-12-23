@@ -171,7 +171,7 @@ export const WEDDING_CONFIG: WeddingConfig = {
         [520, 840, 1100],
         1100,
         825,
-        'Wejście do Hotelu Boss z podcieniem i czerwonym napisem HOTEL BOSS wśród zieleni',
+        'Ogród przed wejściem do Hotelu Boss — podcień z napisem HOTEL BOSS, latarnie z kwiatami i stojaki na rowery',
         '(max-width: 1019px) 92vw, 32vw',
         '50% 50%',
       ),
@@ -324,10 +324,10 @@ export const WEDDING_CONFIG: WeddingConfig = {
         ),
       },
       intro: {
-        eyebrow: 'Wszystkie miejsca',
+        eyebrow: 'Lokalizacje',
         title: 'Zaplanujcie',
         accent: 'swoją drogę',
-        lead: 'Ceremonia i przyjęcie czekają na Was w poniższych miejscach. Wybierzcie lokalizację na mapie lub skorzystajcie z przycisku nawigacji.',
+        lead: 'Ceremonia i przyjęcie czekają na Was w trzech miejscach. Wyznaczcie trasę na mapie, a poniżej znajdziecie szczegóły każdej lokalizacji.',
       },
     },
 

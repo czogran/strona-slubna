@@ -22,14 +22,14 @@ Strona jest w pełni statyczna (brak backendu, bazy danych, logowania i formular
 
 ## Co zawiera strona
 
-| Adres              | Widok         | Zawartość                                                                                                                                                                      |
-| ------------------ | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `/`                | Strona główna | Hero z dużym zdjęciem i imionami, data ślubu, powitanie, sekcja wspólnego albumu Google Drive, trzy lokalizacje z kartami, interaktywną mapą i trasą z kościoła do Hotelu Boss |
-| `/plan-wesela`     | Plan wesela   | Elegancka, naprzemienna oś czasu z 8 punktami programu (godzina ceremonii 15:00, pozostałe do uzupełnienia)                                                                    |
-| `/menu`            | Menu          | 7 kategorii (Przystawki, Obiad, Dania gorące, Zimna płyta, Desery, Tort, Napoje) z eleganckimi miejscami na dania                                                              |
-| `/alkohole`        | Alkohole      | 7 kategorii (Wódki, Wina białe, Wina czerwone, Wina musujące, Whisky, Piwo, Drinki i koktajle) w formie kart                                                                   |
-| `/lokalizacje`     | Lokalizacje   | Kościół Świętego Kazimierza w Pruszkowie, Hotel Boss, Stary Młyn — rozbudowane karty, nawigacja Google Maps, trasa z kościoła do Hotelu Boss, duża mapa z zakładkami           |
-| dowolny inny adres | 404           | Przyjazna strona „Ta ścieżka prowadzi donikąd” z powrotem na stronę główną                                                                                                     |
+| Adres              | Widok         | Zawartość                                                                                                                                                                                   |
+| ------------------ | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/`                | Strona główna | Hero z dużym zdjęciem i imionami, data ślubu, powitanie, sekcja wspólnego albumu Google Drive, dojazd (trasa z kościoła do Hotelu Boss i interaktywna mapa) oraz trzy lokalizacje z kartami |
+| `/plan-wesela`     | Plan wesela   | Elegancka, naprzemienna oś czasu z 8 punktami programu (godzina ceremonii 15:00, pozostałe do uzupełnienia)                                                                                 |
+| `/menu`            | Menu          | 7 kategorii (Przystawki, Obiad, Dania gorące, Zimna płyta, Desery, Tort, Napoje) z eleganckimi miejscami na dania                                                                           |
+| `/alkohole`        | Alkohole      | 7 kategorii (Wódki, Wina białe, Wina czerwone, Wina musujące, Whisky, Piwo, Drinki i koktajle) w formie kart                                                                                |
+| `/lokalizacje`     | Lokalizacje   | Najpierw dojazd — trasa z kościoła do Hotelu Boss i duża mapa z zakładkami, a poniżej rozbudowane karty: Kościół Świętego Kazimierza w Pruszkowie, Hotel Boss, Stary Młyn                   |
+| dowolny inny adres | 404           | Przyjazna strona „Ta ścieżka prowadzi donikąd” z powrotem na stronę główną                                                                                                                  |
 
 Wspólne elementy:
 
@@ -242,7 +242,7 @@ Każda lokalizacja to obiekt w tablicy `locations`:
 
 ### 5. Trasy między lokalizacjami
 
-Tablica `routes` definiuje proponowane trasy dojazdu (np. z kościoła na salę). Wyświetlają się one nad mapą w sekcji „Zaplanujcie dojazd” na stronie głównej oraz nad mapą na podstronie `/lokalizacje`.
+Tablica `routes` definiuje proponowane trasy dojazdu (np. z kościoła na salę). Wyświetlają się one nad mapą w bloku „Dojazd” — na stronie głównej oraz na podstronie `/lokalizacje` — a cały blok (trasa + mapa) znajduje się **nad kartami lokalizacji**.
 
 ```ts
 routes: [
@@ -505,10 +505,10 @@ Pełny adres źródła każdego zdjęcia to `https://images.unsplash.com/photo-{
 
 2. **Zdjęcia miejsc (Hotel Boss, Stary Młyn)** — rzeczywiste zdjęcia pobrane z materiałów promocyjnych hotelu:
 
-| Pliki w `public/images/` | Skąd pobrano                                                                                               |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------- |
-| `location-hotel-*`       | `https://images.secretescapes.io/t/1e/25/1e25ca1e9d34835b43530684a7cad3d6?h=569&w=1138` (Secret Escapes)   |
-| `location-mill-*`        | `https://wa-uploads.profitroom.com/hotelbosswarszawa/960x960/17758210920128_.img1254.webp` (strona hotelu) |
+| Pliki w `public/images/` | Skąd pobrano                                                                                                                                          |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `location-hotel-*`       | `https://boss-hotel-warsaw.booked.com.pl/data/Photos/OriginalPhoto/12782/1278266/1278266506/Hotel-Boss-Warsaw-Exterior.JPEG` (Booked / strona hotelu) |
+| `location-mill-*`        | `https://wa-uploads.profitroom.com/hotelbosswarszawa/960x960/17758210920128_.img1254.webp` (strona hotelu)                                            |
 
 Oba pliki zostały przycięte do proporcji 4:3, przeskalowane do szerokości 520, 840 i 1100 px oraz zapisane w formacie WebP. Są to zdjęcia promocyjne hotelu, a nie materiały na wolnej licencji — przed publikacją warto potwierdzić zgodę hotelu na ich użycie albo zastąpić je własnymi fotografiami (wtedy `photoNote` pozostaje `null`).
 

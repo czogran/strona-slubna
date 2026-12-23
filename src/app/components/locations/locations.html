@@ -13,6 +13,23 @@
       </a>
     </div>
 
+    <div class="home-locations__map" appReveal>
+      <div class="home-locations__map-head">
+        <div>
+          <span class="eyebrow">Dojazd</span>
+          <h3 class="home-locations__map-title">Zaplanujcie <em>dojazd</em></h3>
+        </div>
+        <p class="home-locations__map-lead">
+          Wyznaczcie trasę z kościoła do Hotelu Boss lub wybierzcie zakładkę, aby zobaczyć wybrane
+          miejsce na mapie.
+        </p>
+      </div>
+
+      <app-route-links />
+
+      <app-wedding-map [locations]="locations" idPrefix="mapa-glowna" />
+    </div>
+
     <div class="home-locations__cards">
       @for (location of locations; track location.id; let i = $index) {
         <app-location-card
@@ -23,23 +40,6 @@
           (showOnMap)="showOnMap($event)"
         />
       }
-    </div>
-
-    <div class="home-locations__map" appReveal>
-      <div class="home-locations__map-head">
-        <div>
-          <span class="eyebrow">Mapa dnia</span>
-          <h3 class="home-locations__map-title">Zaplanujcie <em>dojazd</em></h3>
-        </div>
-        <p class="home-locations__map-lead">
-          Wybierzcie zakładkę, aby zobaczyć wybrane miejsce na mapie, lub skorzystajcie z przycisku
-          nawigacji.
-        </p>
-      </div>
-
-      <app-route-links />
-
-      <app-wedding-map [locations]="locations" idPrefix="mapa-glowna" />
     </div>
   </div>
 </section>

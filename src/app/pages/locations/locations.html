@@ -22,6 +22,21 @@
       </nav>
     </div>
 
+    <div class="locations-page__map" appReveal>
+      <div class="locations-page__map-head">
+        <span class="eyebrow">Dojazd</span>
+        <h2 class="locations-page__map-title">Wyznacz trasę <em>z kościoła do Hotelu Boss</em></h2>
+        <p class="locations-page__map-lead">
+          Zobaczcie wszystkie miejsca na jednej mapie, wybierzcie zakładkę albo od razu wyznaczcie
+          trasę z kościoła do Hotelu Boss. Przycisk nawigacji otworzy Google Maps z gotową trasą.
+        </p>
+      </div>
+
+      <app-route-links />
+
+      <app-wedding-map [locations]="locations" idPrefix="mapa-lokalizacje" />
+    </div>
+
     <div class="locations-page__cards">
       @for (location of locations; track location.id; let i = $index) {
         <app-location-card
@@ -33,21 +48,6 @@
           (showOnMap)="showOnMap($event)"
         />
       }
-    </div>
-
-    <div class="locations-page__map" appReveal>
-      <div class="locations-page__map-head">
-        <span class="eyebrow">Mapa dnia</span>
-        <h2 class="locations-page__map-title">Wszystkie miejsca <em>na jednej mapie</em></h2>
-        <p class="locations-page__map-lead">
-          Wybierzcie zakładkę, aby zobaczyć szczegóły i trasę dojazdu. Przycisk nawigacji otworzy
-          Google Maps z gotową trasą.
-        </p>
-      </div>
-
-      <app-route-links />
-
-      <app-wedding-map [locations]="locations" idPrefix="mapa-lokalizacje" />
     </div>
   </div>
 </section>
