@@ -206,7 +206,7 @@
   flex: 0 1 auto;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 600px) {
   .loc-card--wide {
     display: grid;
     grid-template-columns: 1fr 1fr;
