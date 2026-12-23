@@ -43,7 +43,7 @@ export type IconName =
 export interface ResponsiveImage {
   /** Adres obrazu używany jako wartość zapasowa. */
   src: string;
-  /** Lista wariantów szerokości, np. "/images/hero-960.webp 960w, ...". */
+  /** Lista wariantów szerokości, np. "images/hero-960.webp 960w, ...". */
   srcset: string;
   /** Informacja dla przeglądarki, jaką szerokość zajmie obraz. */
   sizes: string;
@@ -73,21 +73,23 @@ export interface PageHeroConfig {
   accent: string;
   subtitle: string;
   image: ResponsiveImage;
+  /** Opcjonalny kadr na telefon (do 767 px); null → używany jest `image`. */
+  imageMobile?: ResponsiveImage | null;
 }
 
 export interface WeddingLocation {
   id: string;
   kind: LocationKind;
-  /** Krótka etykieta nad nazwą, np. "Ceremonia". */
+  /** Krótka etykieta nad nazwą, np. "Msza". */
   eyebrow: string;
   name: string;
   /** Krótsza nazwa używana w panelu mapy. */
   shortName: string;
   address: string | null;
-  /** Etykieta wiersza z godziną, np. "Ceremonia". Null ukrywa wiersz. */
+  /** Etykieta wiersza z godziną, np. "Msza". Null ukrywa wiersz. */
   timeLabel: string | null;
   time: string | null;
-  /** Dodatkowy opis, np. informacje o przyjęciu. Null pokazuje neutralny placeholder. */
+  /** Dodatkowy opis miejsca (np. notka o położeniu). Null ukrywa opis. */
   details: string | null;
   image: ResponsiveImage;
   /** Zapytanie kierowane do Google Maps (nawigacja i mapa). */
@@ -178,14 +180,18 @@ export interface MenuCategory {
 
 export interface AlcoholItem {
   name: string;
+  /** Rodzaj / dodatkowy opis, np. "Białe półwytrawne". */
   description?: string | null;
+  /** Pojemność butelki, np. "0,5 l". */
+  volume?: string | null;
+  /** Liczba butelek, np. "2 butelki". */
+  quantity?: string | null;
   image?: ResponsiveImage | null;
 }
 
 export interface AlcoholCategory {
   id: string;
   name: string;
-  note: string;
   icon: AlcoholIcon;
   items: AlcoholItem[];
 }
@@ -216,7 +222,6 @@ export interface WeddingConfig {
   hero: HeroConfig;
   welcome: WelcomeConfig;
   photoAlbum: PhotoAlbumConfig;
-  homeLocations: SectionIntro;
   locations: WeddingLocation[];
   routes: WeddingRoute[];
   pages: {
@@ -240,7 +245,6 @@ export interface WeddingConfig {
       hero: PageHeroConfig;
       intro: SectionIntro;
       emptyMessage: string;
-      footNote: string;
     };
     locations: {
       hero: PageHeroConfig;

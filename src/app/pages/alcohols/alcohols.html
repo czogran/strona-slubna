@@ -12,31 +12,37 @@
       />
     </div>
 
-    <div class="alcohols-grid">
-      @for (category of categories; track category.id; let i = $index) {
-        <article class="alcohol-card" appReveal [appRevealDelay]="(i % 3) * 90">
-          <header class="alcohol-card__head">
-            <span class="alcohol-card__icon" aria-hidden="true">
-              <app-icon [name]="category.icon" [size]="24" />
-            </span>
-            <span class="alcohol-card__index" aria-hidden="true">
-              {{ i + 1 < 10 ? '0' + (i + 1) : i + 1 }}
-            </span>
-          </header>
+    <div class="alcohols-table-wrap" appReveal>
+      <table class="alcohols-table">
+        <caption class="sr-only">
+          Lista alkoholi na wesele Ani i Pawła
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col" class="alcohols-table__th alcohols-table__th--drink">Trunek</th>
+            <th scope="col" class="alcohols-table__th alcohols-table__th--volume">Pojemność</th>
+            <th scope="col" class="alcohols-table__th alcohols-table__th--qty">Ilość</th>
+          </tr>
+        </thead>
 
-          <h2 class="alcohol-card__name">{{ category.name }}</h2>
-          @if (category.note) {
-            <p class="alcohol-card__note">{{ category.note }}</p>
-          }
+        @for (category of categories; track category.id) {
+          <tbody>
+            <tr class="alcohols-table__group-row">
+              <th colspan="3" scope="colgroup">
+                <span class="alcohols-table__group-icon" aria-hidden="true">
+                  <app-icon [name]="category.icon" [size]="18" />
+                </span>
+                <span class="alcohols-table__group-name">{{ category.name }}</span>
+              </th>
+            </tr>
 
-          <div class="alcohol-card__body">
-            @if (category.items.length > 0) {
-              <ul class="alcohol-items">
-                @for (item of category.items; track item.name) {
-                  <li class="alcohol-item">
+            @for (item of category.items; track item.name) {
+              <tr class="alcohols-table__row">
+                <th scope="row" class="alcohols-table__drink">
+                  <div class="alcohols-table__drink-inner">
                     @if (item.image) {
                       <img
-                        class="alcohol-item__image"
+                        class="alcohols-table__img"
                         [src]="item.image.src"
                         [attr.srcset]="item.image.srcset"
                         [attr.sizes]="item.image.sizes"
@@ -47,29 +53,30 @@
                         decoding="async"
                       />
                     }
-                    <div class="alcohol-item__text">
-                      <h3 class="alcohol-item__name">{{ item.name }}</h3>
+                    <span class="alcohols-table__drink-text">
+                      <span class="alcohols-table__name">{{ item.name }}</span>
                       @if (item.description) {
-                        <p class="alcohol-item__desc">{{ item.description }}</p>
+                        <span class="alcohols-table__desc">{{ item.description }}</span>
                       }
-                    </div>
-                  </li>
-                }
-              </ul>
-            } @else {
-              <p class="alcohol-empty">
-                <app-icon name="sparkles" [size]="16" />
-                <span>{{ page.emptyMessage }}</span>
-              </p>
+                    </span>
+                  </div>
+                </th>
+                <td class="alcohols-table__volume">{{ item.volume || '—' }}</td>
+                <td class="alcohols-table__qty">{{ item.quantity || '—' }}</td>
+              </tr>
             }
-          </div>
-        </article>
-      }
-    </div>
 
-    <p class="alcohols-page__foot" appReveal>
-      <app-icon name="heart" [size]="15" />
-      {{ page.footNote }}
-    </p>
+            @if (category.items.length === 0) {
+              <tr class="alcohols-table__row">
+                <td colspan="3" class="alcohols-table__empty">
+                  <app-icon name="sparkles" [size]="16" />
+                  <span>{{ page.emptyMessage }}</span>
+                </td>
+              </tr>
+            }
+          </tbody>
+        }
+      </table>
+    </div>
   </div>
 </section>

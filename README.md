@@ -27,7 +27,7 @@ Strona jest w pełni statyczna (brak backendu, bazy danych, logowania i formular
 | `/`                | Strona główna | Hero z dużym zdjęciem i imionami, data ślubu, powitanie, sekcja wspólnego albumu Google Drive, blok „Dojazd” (mapa z trasą z kościoła do Hotelu Boss) oraz trzy lokalizacje z kartami |
 | `/plan-wesela`     | Plan wesela   | Elegancka, naprzemienna oś czasu z 8 punktami programu (godzina ceremonii 15:00, pozostałe do uzupełnienia)                                                                           |
 | `/menu`            | Menu          | 7 kategorii (Przystawki, Obiad, Dania gorące, Zimna płyta, Desery, Tort, Napoje) z eleganckimi miejscami na dania                                                                     |
-| `/alkohole`        | Alkohole      | 7 kategorii (Wódki, Wina białe, Wina czerwone, Wina musujące, Whisky, Piwo, Drinki i koktajle) w formie kart                                                                          |
+| `/alkohole`        | Alkohole      | Tabela alkoholi w 6 kategoriach (Wódki, Wódki smakowe, Whisky, Wina, Piwo, Inne) — zdjęcie, nazwa, pojemność i liczba butelek                                                         |
 | `/lokalizacje`     | Lokalizacje   | Najpierw blok „Dojazd” — mapa z trasą z kościoła do Hotelu Boss i zakładkami miejsc, a poniżej rozbudowane karty: Kościół Świętego Kazimierza w Pruszkowie, Hotel Boss, Stary Młyn    |
 | dowolny inny adres | 404           | Przyjazna strona „Ta ścieżka prowadzi donikąd” z powrotem na stronę główną                                                                                                            |
 
@@ -57,12 +57,13 @@ npm install
 npm start
 ```
 
-Otwórz `http://localhost:4200/`. Zmiany w plikach są przeładowywane automatycznie.
+Otwórz `http://localhost:4200/slub-ani-i-pawla/`. Strona ma domyślną ścieżkę `/slub-ani-i-pawla/` (`baseHref` w `angular.json` oraz `<base href>` w `src/index.html`). Zmiany w plikach są przeładowywane automatycznie.
 
 Jeśli port 4200 jest zajęty:
 
 ```bash
 npm start -- --port 4300
+# adres: http://localhost:4300/slub-ani-i-pawla/
 ```
 
 ### Build produkcyjny
@@ -101,8 +102,8 @@ public/
   _headers               nagłówki bezpieczeństwa i cache (Netlify / Cloudflare Pages)
 
 src/
-  index.html             meta, Open Graph, favicony, preload fontów
-  styles.scss            fonty @font-face, zmienne CSS, typografia, przyciski, animacje
+  index.html             <base href>, meta, Open Graph, favicony, preload fontów, reguły @font-face
+  styles.scss            zmienne CSS, typografia, przyciski, animacje
 
   app/
     app.ts               szkielet: skip-link, nagłówek, router-outlet, stopka
@@ -168,7 +169,7 @@ wedding: {
 },
 ```
 
-- **Data ślubu** jest ustawiona na 17 kwietnia 2027, godzina 15:00 (`wedding.date`). Pojawia się w hero, stopce, menu mobilnym i na planie wesela. Gdy `date` ma wartość `null` (lub jest niepoprawna), wszędzie wyświetla się `dateFallback`. Data w formacie ISO jest formatowana po polsku: „17 kwietnia 2027”.
+- **Data ślubu** jest ustawiona na 17 kwietnia 2027, godzina 15:00 (`wedding.date`). Pojawia się w hero, stopce, menu mobilnym, na planie wesela oraz w opisach SEO. Gdy `date` ma wartość `null` (lub jest niepoprawna), wszędzie wyświetla się `dateFallback`. Data w formacie ISO z godziną jest formatowana po polsku razem z godziną: „17 kwietnia 2027, godz. 15:00” (gdy w dacie nie ma godziny, wyświetla się sama data, np. „17 kwietnia 2027”).
 - Jeśli zmienisz domenę publikacji, zaktualizuj `site.siteUrl` **oraz** adresy w `src/index.html` (canonical, Open Graph), `public/robots.txt` i `public/sitemap.xml` (szczegóły w sekcji [Wdrożenie](#wdrożenie-na-hosting-statyczny)).
 - Tytuły i opisy podstron dla wyszukiwarek znajdują się w sekcji `seo` na końcu pliku (obiekt `home`, `plan`, `menu`, `alcohols`, `locations`, `notFound`).
 
@@ -176,6 +177,7 @@ wedding: {
 
 - `hero.eyebrow`, `hero.ctaLabel`, `hero.scrollLabel` — teksty na ekranie powitalnym.
 - `hero.image` / `hero.imageMobile` — zdjęcie na desktop/tablet i osobny kadr na telefon.
+- `pages.*.hero.image` / `pages.*.hero.imageMobile` — zdjęcie w tle nagłówka podstrony (`imageMobile` jest opcjonalne — używane do 767 px, np. w `/menu`, `/alkohole` i `/lokalizacje`).
 - `welcome` — nagłówek, lead, akapity, podpis (`signature`). Domyślny tekst powitalny:
 
   > Witajcie na naszej weselnej stronie! Cieszymy się, że będziecie z nami w tym wyjątkowym dniu. Przygotowaliśmy tutaj wszystkie najważniejsze informacje, które pomogą Wam wspólnie z nami celebrować ten piękny moment. Nie możemy się doczekać, aż spotkamy się z Wami na parkiecie! Z miłością, Ania i Paweł
@@ -216,13 +218,13 @@ Każda lokalizacja to obiekt w tablicy `locations`:
 {
   id: 'kosciol',
   kind: 'church',                 // 'church' | 'reception' | 'venue'
-  eyebrow: 'Ceremonia',
+  eyebrow: 'Msza',                // krótka etykieta nad nazwą (Msza / Parking & nocleg / Przyjęcie)
   name: 'Kościół Świętego Kazimierza w Pruszkowie',
   shortName: 'Kościół św. Kazimierza', // krótka nazwa na zakładce mapy
-  address: null,                  // np. 'ul. Józefa Ignacego Kraszewskiego 23, 05-803 Pruszków'
-  timeLabel: 'Ceremonia',         // null ukrywa wiersz z godziną
+  address: 'ul. Józefa Ignacego Kraszewskiego 23, Pruszków',
+  timeLabel: 'Msza',              // null ukrywa wiersz z godziną
   time: '15:00',                  // null → „godzina wkrótce”
-  details: null,                  // dowolny opis; null → placeholder
+  details: null,                  // opcjonalny opis; null ukrywa opis
   image: ...,
   mapQuery: 'Kościół Świętego Kazimierza w Pruszkowie', // zapytanie do Google Maps
   ctaLabel: 'Nawiguj do kościoła',
@@ -232,13 +234,14 @@ Każda lokalizacja to obiekt w tablicy `locations`:
 },
 ```
 
-- **Adres** (`address`): gdy `null`, w karcie i na mapie pojawia się „Adres podamy wkrótce”. Gdy go uzupełnisz, stanie się on także zapytaniem do mapy (ma pierwszeństwo przed `mapQuery`) i zniknie oznaczenie „wkrótce”. Dla Hotelu Boss oraz Starego Młyna ustawiono `ul. Żwanowiecka 20, 04-849 Warszawa` — Stary Młyn znajduje się po drugiej stronie ulicy od Hotelu Boss (adres obowiązuje więc salę przyjęć i Stary Młyn). Kościół nadal ma `null`.
-- **Godzina** (`time`): dla kościoła ustawiono `15:00` (ceremonia). Gdy wartość to `null`, pojawia się „godzina wkrótce” (dla lokalizacji z ustawionym `timeLabel`).
-- **Strona miejsca** (`websiteUrl`, `websiteLabel`): opcjonalny link otwierany w nowej karcie, widoczny pod przyciskami na karcie lokalizacji oraz w panelu dużej mapy. Hotel Boss ma ustawione `https://www.hotelboss.pl/` z etykietą „Strona Hotelu Boss”. Dla pozostałych lokalizacji wartość to `null`, więc link się nie pojawia.
+- **Etykiety miejsc:** kościół — „Msza”, Hotel Boss — „Parking & nocleg”, Stary Młyn — „Przyjęcie”.
+- **Adres** (`address`): gdy `null`, w karcie i na mapie pojawia się „Adres podamy wkrótce”. Gdy go uzupełnisz, stanie się on także zapytaniem do mapy (ma pierwszeństwo przed `mapQuery`). Ustawione adresy: kościół `ul. Józefa Ignacego Kraszewskiego 23, Pruszków`, Hotel Boss i Stary Młyn `ul. Żwanowiecka 20, 04-849 Warszawa` (Stary Młyn jest po drugiej stronie ulicy od Hotelu).
+- **Godzina** (`time`): msza w kościele — `15:00`, przyjęcie (Stary Młyn) — `17:00`. Hotel Boss nie ma wiersza godziny (`timeLabel: null`). Gdy `time` to `null` przy ustawionym `timeLabel`, pojawia się „godzina wkrótce”.
+- **Strona miejsca** (`websiteUrl`, `websiteLabel`): opcjonalny link otwierany w nowej karcie, widoczny **pod adresem** na karcie lokalizacji oraz pod adresem w panelu dużej mapy. Hotel Boss ma ustawione `https://www.hotelboss.pl/` z etykietą „Strona Hotelu Boss”. Dla pozostałych lokalizacji wartość to `null`, więc link się nie pojawia.
 - **Zdjęcie i podpis** (`photoNote`): plakietka w rogu zdjęcia. Kościół ma atrybucję zdjęcia z Wikimedia Commons („Fot. Marcin Ziółkowski · CC BY-SA 4.0”), a Hotel Boss i Stary Młyn mają zdjęcia bez podpisu (`null`) — szczegóły w sekcji [Zdjęcia, fonty i licencje](#zdjęcia-fonty-i-licencje). Po podmianie zdjęcia na własne ustaw pole na `null`.
-- **Informacje** (`details`): dla Starego Młyna ustawiono „Stary Młyn znajduje się po drugiej stronie ulicy od Hotelu Boss.”. Dla Hotelu Boss `null` pokazuje neutralny placeholder („Informacje o przyjęciu pojawią się wkrótce.”). Dla kościoła (`kind: 'church'`) wiersz opisu jest ukryty, dopóki go nie ustawisz.
+- **Informacje** (`details`): opcjonalny opis pod adresem. Gdy `null`, opis w ogóle się nie wyświetla (bez placeholdera). Stary Młyn ma notkę „Stary Młyn znajduje się po drugiej stronie ulicy od Hotelu Boss.”.
 - **Mapa**: nie używamy ręcznie wpisanych współrzędnych. Mapa i przycisk nawigacji korzystają z zapytania tekstowego kierowanego do Google Maps (`mapQuery` lub pełny adres, jeśli podany). Dzięki temu nic nie trzeba liczyć — wystarczy poprawna nazwa/adres. Po uzupełnieniu adresu mapa będzie wskazywać dokładny punkt.
-- Trzy karty lokalizacji wyświetlają się na stronie głównej (sekcja `homeLocations` + `locations`) i na podstronie `/lokalizacje` (szerszy, naprzemienny układ).
+- Trzy karty lokalizacji wyświetlają się na stronie głównej (sekcja `locations`, pod blokiem „Dojazd”) i na podstronie `/lokalizacje` (szerszy, naprzemienny układ).
 
 ### 5. Trasy między lokalizacjami
 
@@ -250,7 +253,7 @@ Pierwsza trasa z tablicy jest domyślną zakładką dużej mapy („Dojazd”): 
 routes: [
   {
     id: 'kosciol-hotel-boss',
-    label: 'Przejazd z ceremonii na przyjęcie',
+    label: 'Przejazd z kościoła na przyjęcie',
     originId: 'kosciol',          // id lokalizacji początkowej (z tablicy locations)
     destinationId: 'hotel-boss',  // id lokalizacji docelowej (z tablicy locations)
   },
@@ -268,8 +271,8 @@ Tablica `schedule` zawiera punkty dnia:
 {
   id: 'ceremonia',
   time: '15:00',                // null → „Godzina wkrótce”
-  title: 'Ceremonia ślubna',
-  description: 'Wymiana przysiąg i obrączek w kościele.', // opcjonalnie: null
+  title: 'Msza ślubna',
+  description: 'Msza z wymianą przysiąg i obrączek w kościele.', // opcjonalnie: null
   icon: 'rings',                // rings | car | sparkles | dinner | heart | music | cake | crown
 },
 ```
@@ -299,25 +302,35 @@ Gdy `items` jest puste, wyświetla się elegancki placeholder z tekstem `pages.m
 
 ### 7. Alkohole
 
-Tablica `alcoholCategories` — 7 kategorii z polem `icon` (`bottle`, `wine`, `red-wine`, `sparkling`, `whisky`, `beer`, `cocktail`). Pozycje dodajesz tak samo jak w menu:
+Tablica `alcoholCategories` zawiera 6 kategorii z polem `icon` (`bottle`, `wine`, `red-wine`, `sparkling`, `whisky`, `beer`, `cocktail`). Na podstronie `/alkohole` wyświetlają się one jako **tabela** z kolumnami: Trunek (zdjęcie + nazwa), Pojemność i Ilość. Każda pozycja ma nazwę, `volume` (pojemność), `quantity` (liczba butelek), opcjonalny `description` (np. rodzaj wina) oraz zdjęcie:
 
 ```ts
 {
-  id: 'wina-biale',
-  name: 'Wina białe',
-  note: 'Lekkie i orzeźwiające.',
+  id: 'wina',
+  name: 'Wina',
   icon: 'wine',
   items: [
     {
-      name: 'Nazwa wina',
-      description: 'Opcjonalny opis, np. rocznik i region.',
-      image: null,
+      name: "Chardonnay Vino D'Italia",
+      description: 'Białe półwytrawne',
+      volume: '0,75 l',
+      quantity: '1 butelka',
+      image: buildImage(
+        'alcohols/chardonnay',
+        [144, 288],
+        288,
+        288,
+        "Butelka wina Chardonnay Vino D'Italia",
+        '60px',
+      ),
     },
   ],
 },
 ```
 
-Pusta tablica `items` pokazuje placeholder `pages.alcohols.emptyMessage` („Karta tej kategorii pojawi się wkrótce.”).
+- **Kategorie:** Wódki (Stock, Bocian, Pan Tadeusz), Wódki smakowe (Soplica malinowa, orzech laskowy, wiśniowa), Whisky (Ballantine's, Jack Daniel's, Jim Beam, Grant's), Wina (Chardonnay Vino D'Italia, Appassimento, Prosecco), Piwo (Jasne, Mirosławiec) oraz Inne (Aperol). Ilości zsumowano z listy zakupów (np. Bocian 3 + 12 + 9 = 24 butelki).
+- **Zdjęcia:** miniatury produktów leżą w `public/images/alcohols/` (kwadratowe WebP 144 i 288 px, wyświetlane przy pozycji w rozmiarze 48 px). Możesz je podmienić, zachowując nazwy plików, albo ustawić `image: null`.
+- Pusta tablica `items` pokazuje placeholder `pages.alcohols.emptyMessage` („Karta tej kategorii pojawi się wkrótce.”).
 
 ### 8. Zdjęcia i obrazek do social media
 
@@ -347,19 +360,18 @@ Pozycje menu (etykiety, kolejność, numery `01`–`05`) znajdują się w `src/a
 
 ## Lista rzeczy do uzupełnienia
 
-Część danych jest już uzupełniona (data i godzina ślubu, godzina ceremonii, adres i strona Hotelu Boss, trasa z kościoła do Hotelu Boss, zdjęcia kościoła, Hotelu Boss i Starego Młyna). Przed publikacją uzupełnij lub potwierdź:
+Większość danych jest już uzupełniona (data i godzina ślubu, godziny mszy i przyjęcia, adresy wszystkich trzech miejsc, strona Hotelu Boss, trasa z kościoła do Hotelu Boss, alkohole, zdjęcia Ani i Pawła w hero, powitaniu, albumie i nagłówkach podstron, zdjęcia miejsc). Przed publikacją uzupełnij lub potwierdź:
 
 - [ ] **Data ślubu** — ustawiona: 17 kwietnia 2027, godzina 15:00 (`wedding.date: '2027-04-17T15:00:00'`). Zmień, jeśli termin się przesunie.
 - [ ] **Link do albumu Google Drive** — `photoAlbum.url` (obecnie `.../TWOJ_ID_FOLDERU`); upewnij się, że uprawnienia to „Każdy z linkiem może edytować”.
-- [ ] **Adresy lokalizacji** — Hotel Boss i Stary Młyn mają ustawiony `ul. Żwanowiecka 20, 04-849 Warszawa` (Stary Młyn jest po drugiej stronie ulicy); uzupełnij `address` dla kościoła (obecnie `null` → „Adres podamy wkrótce”).
-- [ ] **Godziny** — ceremonia ma ustawione `15:00`; uzupełnij godzinę przyjęcia (`locations` dla Hotelu Boss) oraz godziny pozostałych punktów `schedule` (obecnie `null` → „Godzina wkrótce” / „godzina wkrótce”).
-- [ ] **Informacje o przyjęciu** — `details` dla Hotelu Boss (obecnie placeholder); Stary Młyn ma już krótką notkę o położeniu po drugiej stronie ulicy.
+- [ ] **Adresy lokalizacji** — ustawione: kościół `ul. Józefa Ignacego Kraszewskiego 23, Pruszków`, Hotel Boss i Stary Młyn `ul. Żwanowiecka 20, 04-849 Warszawa`.
+- [ ] **Godziny** — msza `15:00`, przyjęcie (Stary Młyn) `17:00`; uzupełnij godziny pozostałych punktów `schedule` (obecnie `null` → „Godzina wkrótce”).
 - [ ] **Opisy punktów planu** — przykładowe, krótkie opisy w `schedule`; dostosuj do rzeczywistego przebiegu dnia.
 - [ ] **Dania w menu** — dodaj pozycje do `items` w `menuCategories` (obecnie puste tablice).
-- [ ] **Alkohole** — dodaj pozycje do `items` w `alcoholCategories` (obecnie puste tablice).
-- [ ] **Zdjęcia** — powitanie i sekcja wspólnego albumu: prywatne zdjęcia Ani i Pawła; kościół: Wikimedia Commons (Marcin Ziółkowski, CC BY-SA 4.0, z widoczną atrybucją); Hotel Boss i Stary Młyn: zdjęcia z materiałów hotelu (szczegóły i źródła w sekcji [Zdjęcia, fonty i licencje](#zdjęcia-fonty-i-licencje)); pozostałe (hero, obrączki, zimne ognie, nagłówki podstron, `og-cover.jpg`) to materiały poglądowe z Unsplash. Przed publikacją warto podmienić pozostałe zdjęcia poglądowe i ustalić prawa do zdjęć hotelu (albo zastąpić je własnymi). Przy kościele usuń `photoNote` dopiero po podmianie zdjęcia.
-- [ ] **Domena** — jeśli publikujesz pod innym adresem niż `https://slub-ani-i-pawla.pl`, zaktualizuj `site.siteUrl`, `src/index.html`, `public/robots.txt`, `public/sitemap.xml` i `public/images/og-cover.jpg` (jeśli chcesz własny podgląd).
-- [ ] **Teksty** — przejrzyj `welcome`, `photoAlbum`, `pages.*`, `homeLocations`, opis hero, SEO i stopkę, czy odpowiadają Waszemu stylowi.
+- [ ] **Alkohole** — lista uzupełniona (6 kategorii w formie tabeli: nazwy trunków, pojemności i liczba butelek ze zsumowanej listy zakupów, zdjęcia produktów). Sprawdź pozycje „Jasne” i „Mirosławiec” w kategorii Piwo — jeśli to konkretne marki, dopisz pełne nazwy i podmień zdjęcia.
+- [ ] **Zdjęcia** — hero (desktop i telefon), powitanie (duże i małe), sekcja wspólnego albumu (duże i małe), tła nagłówków `/menu`, `/alkohole` i `/lokalizacje`: prywatne zdjęcia Ani i Pawła (kompozycje z rozmytym tłem); kościół: Wikimedia Commons (Marcin Ziółkowski, CC BY-SA 4.0, z widoczną atrybucją); Hotel Boss i Stary Młyn: zdjęcia z materiałów hotelu; zdjęcia produktów alkoholowych: packshoty ze stron producentów i sklepów (szczegóły i źródła w sekcji [Zdjęcia, fonty i licencje](#zdjęcia-fonty-i-licencje)); pozostałe (nagłówek `/plan-wesela`, `og-cover.jpg`) to materiały poglądowe z Unsplash. Przed publikacją warto podmienić pozostałe zdjęcia poglądowe i ustalić prawa do zdjęć hotelu i produktów (albo zastąpić je własnymi). Przy kościele usuń `photoNote` dopiero po podmianie zdjęcia.
+- [ ] **Domena i ścieżka** — strona ma domyślną ścieżkę `/slub-ani-i-pawla/` i adresy `https://slub-ani-i-pawla.pl/slub-ani-i-pawla/...`. Jeśli publikujesz pod innym adresem, zaktualizuj `site.siteUrl`, `src/index.html`, `public/robots.txt`, `public/sitemap.xml` (szczegóły w sekcji [Wdrożenie](#wdrożenie-na-hosting-statyczny)), a jeśli chcesz własny podgląd — także `public/images/og-cover.jpg`.
+- [ ] **Teksty** — przejrzyj `welcome`, `photoAlbum`, `pages.*`, opis hero, SEO i stopkę, czy odpowiadają Waszemu stylowi.
 
 > Wskazówka: pola `null` są celowe. Interfejs sam wyświetla wtedy eleganckie komunikaty („Adres podamy wkrótce” itd.) — nie trzeba nic dopisywać „na sztywno” w komponentach.
 
@@ -378,7 +390,7 @@ Do publikacji trafia zawartość `dist/slub-ani-i-pawla/browser/`.
 
 ### 2. Routing SPA (ważne!)
 
-Strona używa routingu po stronie klienta i „czystych” adresów (`/plan-wesela`, `/menu`, `/alkohole`, `/lokalizacje`). Hosting musi dla nieistniejących plików zwracać `index.html` (kod 200), inaczej odświeżenie podstrony da 404.
+Strona używa routingu po stronie klienta i „czystych” adresów pod domyślną ścieżką (`/slub-ani-i-pawla/plan-wesela`, `/slub-ani-i-pawla/menu`, `/slub-ani-i-pawla/alkohole`, `/slub-ani-i-pawla/lokalizacje`). Hosting musi dla nieistniejących plików zwracać `index.html` (kod 200), inaczej odświeżenie podstrony da 404. Wejście na inny adres (np. `/` lub `/plan-wesela`) jest automatycznie przekierowywane na `/slub-ani-i-pawla/…` — odpowiada za to mały skrypt na początku `index.html` (działa, gdy hosting dla każdej ścieżki zwraca `index.html`).
 
 #### Netlify / Cloudflare Pages
 
@@ -387,20 +399,16 @@ W katalogu `public/` są już gotowe pliki:
 - `_redirects` → `/*  /index.html  200`
 - `_headers` → nagłówki bezpieczeństwa i cache
 
-Podczas builda są kopiowane do `dist/.../browser/`, więc wystarczy:
-
-- **Netlify:** połącz repozytorium lub przeciągnij katalog `dist/slub-ani-i-pawla/browser` w zakładce Deploys. Build command: `npm run build`, publish directory: `dist/slub-ani-i-pawla/browser`.
-- **Cloudflare Pages:** build command `npm run build`, output directory `dist/slub-ani-i-pawla/browser`.
-- **Vercel:** framework preset „Angular”, output directory `dist/slub-ani-i-pawla/browser`; w `vercel.json` dodaj rewrite `{ "source": "/(.*)", "destination": "/index.html" }` (Vercel nie czyta `_redirects`).
+Podczas builda są kopiowane do `dist/.../browser/`. Ponieważ strona ma domyślną ścieżkę `/slub-ani-i-pawla/`, pliki z `dist/slub-ani-i-pawla/browser/` umieść w podkatalogu `slub-ani-i-pawla/` w katalogu publikacji (np. `publish/slub-ani-i-pawla/index.html`, `publish/slub-ani-i-pawla/main-*.js`); wtedy `_redirects` i `_headers` działają dla tego podkatalogu. Dla hostingu w katalogu głównym domeny zmień `baseHref` i `<base href>` na `/` (patrz sekcja 3).
 
 #### Apache (np. klasyczny hosting współdzielony)
 
-Wgraj zawartość `dist/slub-ani-i-pawla/browser/` do katalogu domeny i dodaj plik `.htaccess`:
+Wgraj zawartość `dist/slub-ani-i-pawla/browser/` do katalogu `slub-ani-i-pawla/` w katalogu głównym domeny (adres: `https://domena.pl/slub-ani-i-pawla/`) i dodaj plik `.htaccess` w tym katalogu:
 
 ```apache
 Options -MultiViews
 RewriteEngine On
-RewriteBase /
+RewriteBase /slub-ani-i-pawla/
 
 # Istniejące pliki i katalogi serwuj bezpośrednio
 RewriteCond %{REQUEST_FILENAME} -f [OR]
@@ -417,11 +425,12 @@ RewriteRule ^ index.html [L]
 server {
   listen 80;
   server_name slub-ani-i-pawla.pl;
-  root /var/www/slub-ani-i-pawla/browser;
+  root /var/www;
   index index.html;
 
-  location / {
-    try_files $uri $uri/ /index.html;
+  # Zawartość dist/slub-ani-i-pawla/browser/ wgrywasz do /var/www/slub-ani-i-pawla/
+  location /slub-ani-i-pawla/ {
+    try_files $uri $uri/ /slub-ani-i-pawla/index.html;
   }
 
   location ~* \.(?:js|css|woff2|webp|jpg|png|svg|ico)$ {
@@ -433,18 +442,19 @@ server {
 
 #### GitHub Pages
 
-GitHub Pages nie obsługuje przekierowań SPA w prosty sposób — skopiuj `index.html` jako `404.html` w katalogu publikacji (`cp dist/slub-ani-i-pawla/browser/index.html dist/slub-ani-i-pawla/browser/404.html`). Pamiętaj też, że projekt w podkatalogu (`https://użytkownik.github.io/slub-ani-i-pawla/`) wymaga zmiany `base href` (patrz niżej).
+GitHub Pages nie obsługuje przekierowań SPA w prosty sposób — skopiuj `index.html` jako `404.html` w katalogu publikacji (`cp dist/slub-ani-i-pawla/browser/index.html dist/slub-ani-i-pawla/browser/404.html`). Projekt jest domyślnie budowany pod ścieżkę `/slub-ani-i-pawla/`, więc na GitHub Pages działa od razu pod `https://użytkownik.github.io/slub-ani-i-pawla/` (ustaw tylko `siteUrl` i adresy w `index.html`, `robots.txt`, `sitemap.xml` na ten adres).
 
-### 3. Domena, HTTPS i publikacja w podkatalogu
+### 3. Domena, HTTPS i domyślna ścieżka `/slub-ani-i-pawla/`
 
-- Docelowa domena: **`https://slub-ani-i-pawla.pl`** (taka wartość jest w `site.siteUrl`, `index.html`, `sitemap.xml`, `robots.txt`). Po podpięciu domeny włącz darmowy certyfikat **HTTPS** (Let's Encrypt lub HTTPS oferowany przez Netlify/Cloudflare) i wymuś przekierowanie z `http://` oraz z `www` na wersję `https://slub-ani-i-pawla.pl`.
-- Jeśli strona ma działać pod **podkatalogiem** (np. `https://example.com/slub-ani-i-pawla/`), zbuduj ją z innym `base href`:
-
-  ```bash
-  npm run build -- --base-href /slub-ani-i-pawla/
-  ```
-
-  a w konfiguracji ustaw `siteUrl` na pełny adres z podkatalogiem. Ścieżki obrazów w `wedding.config.ts` zaczynają się od `/images/...` — przy publikacji w podkatalogu zmień je na względne (`images/...`) lub uwzględnij prefiks. Najprościej jednak opublikować stronę w katalogu głównym domeny — wtedy niczego nie trzeba zmieniać.
+- Strona ma domyślną ścieżkę **`/slub-ani-i-pawla/`**: `baseHref` w `angular.json`, `<base href="/slub-ani-i-pawla/">` w `src/index.html`, `start_url`/`scope` w `public/site.webmanifest` oraz adresy w `site.siteUrl`, `src/index.html`, `public/robots.txt` i `public/sitemap.xml` (obecnie `https://slub-ani-i-pawla.pl/slub-ani-i-pawla/...`). Dzięki temu build działa w podkatalogu `slub-ani-i-pawla` na dowolnym hostingu (np. `https://example.com/slub-ani-i-pawla/`).
+- Wszystkie zdjęcia i fonty używają ścieżek względnych (`images/...`, `fonts/...`), więc działają względem `<base href>` — nie trzeba nic przebudowywać przy zmianie hostingu.
+- **Jeśli publikujesz pod inną domeną lub w innym podkatalogu**, zmień:
+  - `site.siteUrl` w `wedding.config.ts` (pełny adres z ewentualnym podkatalogiem, bez ukośnika na końcu),
+  - adresy `canonical`, `og:url`, `og:image`, `twitter:image` w `src/index.html`,
+  - `public/robots.txt` i `public/sitemap.xml`,
+  - a przy zmianie nazwy podkatalogu także `baseHref` w `angular.json`, `<base href>` w `src/index.html` oraz `start_url`/`scope` w `public/site.webmanifest`.
+- Po podpięciu domeny włącz darmowy certyfikat **HTTPS** (Let's Encrypt lub HTTPS oferowany przez Netlify/Cloudflare) i wymuś przekierowanie z `http://` oraz z `www` na wersję docelową.
+- Publikacja w katalogu głównym domeny (bez podkatalogu) wymaga ustawienia `baseHref` i `<base href>` na `/` oraz usunięcia `/slub-ani-i-pawla` z adresów w `siteUrl`, `index.html`, `robots.txt` i `sitemap.xml`.
 
 ### 4. Po wdrożeniu
 
@@ -485,7 +495,7 @@ GitHub Pages nie obsługuje przekierowań SPA w prosty sposób — skopiuj `inde
 
 ## Zdjęcia, fonty i licencje
 
-### Zdjęcia (Ania i Paweł, Unsplash, Wikimedia Commons i materiały Hotelu Boss)
+### Zdjęcia (Ania i Paweł, Unsplash, Wikimedia Commons, materiały Hotelu Boss i zdjęcia produktów)
 
 Zdjęcia w `public/images/` pochodzą z kilku źródeł:
 
@@ -494,23 +504,26 @@ Zdjęcia w `public/images/` pochodzą z kilku źródeł:
 | Pliki w `public/images/`                          | Źródło (Unsplash, ID zdjęcia)      |
 | ------------------------------------------------- | ---------------------------------- |
 | `hero-desktop-*`, `hero-mobile-*`, `og-cover.jpg` | `photo-1519741497674-611481863552` |
-| `welcome-rings-*`                                 | `photo-1606800052052-a08af7148866` |
-| `album-sparklers-*`                               | `photo-1768611873658-5f041a413341` |
 | `header-plan-*`                                   | `photo-1529636798458-92182e662485` |
-| `header-menu-*`                                   | `photo-1773005695304-97e7dbf5ff15` |
-| `header-alcohols-*`                               | `photo-1770135005669-0094609c733e` |
-| `header-locations-*`                              | `photo-1520854221256-17451cc331bf` |
 
 Pełny adres źródła każdego zdjęcia to `https://images.unsplash.com/photo-{ID}`. Licencja Unsplash pozwala na darmowe używanie zdjęć (również komercyjne) bez obowiązku podawania autora; szczegóły: [unsplash.com/license](https://unsplash.com/license).
 
-2. **Zdjęcia Ani i Pawła (prywatne)** — kadry z prywatnego archiwum Pary Młodej, przycięte do proporcji 4:5 i zapisane jako WebP:
+2. **Zdjęcia Ani i Pawła (prywatne)** — kadry z prywatnego archiwum Pary Młodej, przycięte i zapisane jako WebP:
 
-| Pliki w `public/images/` | Gdzie widać                                      | Szerokości        |
-| ------------------------ | ------------------------------------------------ | ----------------- |
-| `welcome-couple-*`       | sekcja powitania („Witajcie na naszej stronie!”) | 560, 900, 1200 px |
-| `album-confetti-*`       | sekcja wspólnego albumu (prośba o zdjęcia)       | 560, 900, 1100 px |
+| Pliki w `public/images/`    | Gdzie widać                                      | Proporcje | Szerokości         |
+| --------------------------- | ------------------------------------------------ | --------- | ------------------ |
+| `welcome-couple-*`          | sekcja powitania („Witajcie na naszej stronie!”) | 4:5       | 560, 900, 1200 px  |
+| `welcome-rings-*`           | małe zdjęcie w sekcji powitania                  | 4:3       | 420, 720, 900 px   |
+| `album-confetti-*`          | sekcja wspólnego albumu (prośba o zdjęcia)       | 4:5       | 560, 900, 1100 px  |
+| `album-sparklers-*`         | małe zdjęcie w sekcji wspólnego albumu           | 16:11     | 480, 800, 1120 px  |
+| `header-menu-*`             | tło nagłówka `/menu` (desktop/tablet)            | 2:1       | 900, 1400, 2000 px |
+| `header-menu-mobile-*`      | tło nagłówka `/menu` (telefon)                   | 3:4       | 480, 800, 1080 px  |
+| `header-alcohols-*`         | tło nagłówka `/alkohole` (desktop/tablet)        | 2:1       | 900, 1400, 2000 px |
+| `header-alcohols-mobile-*`  | tło nagłówka `/alkohole` (telefon)               | 3:4       | 480, 800, 1080 px  |
+| `header-locations-*`        | tło nagłówka `/lokalizacje` (desktop/tablet)     | 2:1       | 900, 1400, 2000 px |
+| `header-locations-mobile-*` | tło nagłówka `/lokalizacje` (telefon)            | 3:4       | 480, 800, 1080 px  |
 
-Nazwy plików (`welcome-couple`, `album-confetti`) zostały z pierwotnych zdjęć poglądowych — można je podmienić w `wedding.config.ts` (wystarczy zmienić nazwę i wymiary w `buildImage`).
+Nazwy plików (`welcome-couple`, `welcome-rings`, `album-confetti`, `album-sparklers`, `header-*`) zostały z pierwotnych zdjęć poglądowych — można je podmienić w `wedding.config.ts` (wystarczy zmienić nazwę i wymiary w `buildImage`).
 
 3. **Zdjęcia miejsc (Hotel Boss, Stary Młyn)** — rzeczywiste zdjęcia pobrane z materiałów promocyjnych hotelu:
 
@@ -520,6 +533,24 @@ Nazwy plików (`welcome-couple`, `album-confetti`) zostały z pierwotnych zdję�
 | `location-mill-*`        | `https://wa-uploads.profitroom.com/hotelbosswarszawa/960x960/17758210920128_.img1254.webp` (strona hotelu)                                            |
 
 Oba pliki zostały przycięte do proporcji 4:3, przeskalowane do szerokości 520, 840 i 1100 px oraz zapisane w formacie WebP. Są to zdjęcia promocyjne hotelu, a nie materiały na wolnej licencji — przed publikacją warto potwierdzić zgodę hotelu na ich użycie albo zastąpić je własnymi fotografiami (wtedy `photoNote` pozostaje `null`).
+
+4. **Zdjęcia produktów alkoholowych** — miniatury w `public/images/alcohols/` (kwadratowe WebP 144 i 288 px na białym tle, wyświetlane w rozmiarze 60 px). Przygotowano je na podstawie zdjęć produktowych ze stron producentów, sklepów oraz bazy Open Food Facts:
+
+| Pliki w `public/images/alcohols/`                           | Źródło zdjęcia                                                   |
+| ----------------------------------------------------------- | ---------------------------------------------------------------- |
+| `stock-*`                                                   | wina-mp.pl (Stock Vodka 0,5 l)                                   |
+| `bocian-*`, `pan-tadeusz-*`                                 | alkoholenajurze.pl (Wódka Bocian 0,5 l, Wódka Pan Tadeusz 0,5 l) |
+| `soplica-malinowa-*`, `soplica-orzech-*`                    | Open Food Facts (Soplica Malinowa, Soplica Orzech Laskowy)       |
+| `soplica-wisniowa-*`                                        | sklepimpuls.pl (Soplica Wiśniowa 0,5 l)                          |
+| `ballantines-*`, `jack-daniels-*`, `jim-beam-*`, `grants-*` | Open Food Facts (packshoty whisky)                               |
+| `chardonnay-*`                                              | marekkondrat.pl (Gufo Chardonnay Vino Varietale d'Italia)        |
+| `appassimento-*`                                            | Open Food Facts (Appassimento Giordano)                          |
+| `prosecco-*`                                                | Open Food Facts (Riccadonna Prosecco)                            |
+| `jasne-*`                                                   | taniahurtownia.pl (Łomża Jasne 0,5 l)                            |
+| `miroslawiec-*`                                             | allepiwo.pl (Miłosław Jasne Pełne 0,5 l)                         |
+| `aperol-*`                                                  | Open Food Facts (Aperol 0,7 l)                                   |
+
+Są to zdjęcia poglądowe produktów (prawa należą do ich autorów) — służą tylko do zidentyfikowania trunków na prywatnej stronie weselnej. Można je podmienić na własne, zachowując nazwy plików.
 
 ### Zdjęcie kościoła (Wikimedia Commons)
 
@@ -556,7 +587,7 @@ Mapy są osadzane przez `iframe` z `https://www.google.com/maps?...&output=embed
 Zapytanie do mapy pochodzi z `address` (jeśli podany) lub `mapQuery`. Użyj pełnej, jednoznacznej nazwy i adresu (np. z Google Maps), aby uniknąć np. wielu miejsc o nazwie „Stary Młyn”.
 
 **Port 4200 jest zajęty.**
-Uruchom `npm start -- --port 4300`.
+Uruchom `npm start -- --port 4300` i otwórz `http://localhost:4300/slub-ani-i-pawla/`.
 
 **Odświeżenie podstrony daje 404 po wdrożeniu.**
 Brakuje przekierowania SPA na hostingu — wróć do sekcji [Routing SPA](#2-routing-spa-ważne).

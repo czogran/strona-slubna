@@ -1,28 +1,11 @@
 <section id="lokalizacje" class="home-locations grain" aria-label="Lokalizacje wesela">
   <div class="container">
-    <div class="home-locations__head">
-      <app-section-title
-        [eyebrow]="intro.eyebrow"
-        [title]="intro.title"
-        [accent]="intro.accent"
-        [lead]="intro.lead"
-      />
-      <a class="text-link home-locations__all" routerLink="/lokalizacje">
-        Wszystkie lokalizacje
-        <app-icon name="arrow-right" [size]="15" />
-      </a>
-    </div>
-
     <div class="home-locations__map" appReveal>
       <div class="home-locations__map-head">
         <div>
           <span class="eyebrow">Trasa</span>
           <h3 class="home-locations__map-title">Dojazd</h3>
         </div>
-        <p class="home-locations__map-lead">
-          Mapa z trasą z kościoła do Hotelu Boss. Wybierzcie zakładkę, aby zobaczyć każde z miejsc,
-          lub skorzystajcie z przycisku nawigacji.
-        </p>
       </div>
 
       <app-route-links />
@@ -40,6 +23,13 @@
           (showOnMap)="showOnMap($event)"
         />
       }
+    </div>
+
+    <div class="home-locations__all-row">
+      <a class="text-link home-locations__all" routerLink="/lokalizacje">
+        Wszystkie lokalizacje
+        <app-icon name="arrow-right" [size]="15" />
+      </a>
     </div>
   </div>
 </section>

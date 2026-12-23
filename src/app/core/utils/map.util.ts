@@ -75,21 +75,6 @@ export function isTimeMissing(location: WeddingLocation): boolean {
 }
 
 export function getLocationDetailsText(location: WeddingLocation): string | null {
-  if (location.details?.trim()) {
-    return location.details.trim();
-  }
-
-  if (location.kind === 'reception') {
-    return 'Informacje o przyjęciu pojawią się wkrótce.';
-  }
-
-  if (location.kind === 'venue') {
-    return 'Informacje o tym miejscu pojawią się wkrótce.';
-  }
-
-  return null;
-}
-
-export function isDetailsMissing(location: WeddingLocation): boolean {
-  return !location.details?.trim() && location.kind !== 'church';
+  const details = location.details?.trim();
+  return details ? details : null;
 }

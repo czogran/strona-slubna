@@ -196,10 +196,25 @@
   overflow-wrap: anywhere;
 }
 
-.wedding-map__facts li.is-missing .wedding-map__fact-value,
-.wedding-map__details.is-missing {
+.wedding-map__facts li.is-missing .wedding-map__fact-value {
   color: var(--stone);
   font-style: italic;
+}
+
+.wedding-map__fact-link {
+  color: var(--gold-ink);
+  text-decoration: underline;
+  text-decoration-color: rgba(133, 99, 52, 0.45);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition:
+    color 0.3s var(--ease),
+    text-decoration-color 0.3s var(--ease);
+}
+
+.wedding-map__fact-link:hover {
+  color: var(--espresso);
+  text-decoration-color: var(--gold-ink);
 }
 
 .wedding-map__details {
@@ -217,8 +232,7 @@
   margin-top: 6px;
 }
 
-.wedding-map__nav,
-.wedding-map__site {
+.wedding-map__nav {
   gap: 8px;
   max-width: 100%;
   white-space: normal;

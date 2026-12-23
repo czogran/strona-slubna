@@ -4,202 +4,189 @@
 
 .alcohols-page {
   position: relative;
-  padding: var(--section) 0 calc(var(--section) * 0.85);
+  padding: var(--section) 0 calc(var(--section) * 0.9);
   background:
     radial-gradient(circle at 4% 6%, rgba(176, 141, 91, 0.13), transparent 32%),
     radial-gradient(circle at 96% 96%, rgba(124, 130, 101, 0.12), transparent 34%), var(--ivory);
 }
 
 .alcohols-page__intro {
-  margin-bottom: clamp(36px, 5vw, 56px);
+  margin-bottom: clamp(32px, 4.5vw, 52px);
 }
 
-.alcohols-grid {
-  display: grid;
-  gap: clamp(18px, 2.4vw, 26px);
-}
+/* ---------- Tabela alkoholi ---------- */
 
-.alcohol-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: clamp(24px, 3vw, 32px);
-  overflow: hidden;
+.alcohols-table-wrap {
+  overflow-x: auto;
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   background: var(--paper);
-  transition:
-    transform 0.45s var(--ease),
-    box-shadow 0.45s var(--ease),
-    border-color 0.45s var(--ease);
+  box-shadow: var(--shadow-soft);
+  -webkit-overflow-scrolling: touch;
 }
 
-.alcohol-card::before {
-  content: '';
-  position: absolute;
-  top: -46px;
-  right: -46px;
-  width: 132px;
-  height: 132px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(176, 141, 91, 0.16), transparent 68%);
-  pointer-events: none;
+.alcohols-table {
+  width: 100%;
+  min-width: 320px;
+  border-collapse: collapse;
+  text-align: left;
 }
 
-.alcohol-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(176, 141, 91, 0.45);
-  box-shadow: var(--shadow-card);
+.alcohols-table__th {
+  padding: 14px clamp(14px, 2.4vw, 28px);
+  border-bottom: 1px solid var(--line);
+  background: rgba(234, 225, 212, 0.36);
+  font-family: var(--font-body);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--stone);
+  white-space: nowrap;
 }
 
-.alcohol-card__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 8px;
+.alcohols-table__th--volume {
+  width: 22%;
 }
 
-.alcohol-card__icon {
-  display: grid;
+.alcohols-table__th--qty {
+  width: 24%;
+}
+
+.alcohols-table__group-row th {
+  padding: clamp(20px, 2.6vw, 28px) clamp(14px, 2.4vw, 28px) 10px;
+  background: linear-gradient(90deg, rgba(234, 225, 212, 0.55), rgba(234, 225, 212, 0) 72%);
+  font-weight: 400;
+  text-align: left;
+}
+
+.alcohols-table__group-icon {
+  display: inline-grid;
   place-items: center;
-  width: 52px;
-  height: 52px;
+  width: 36px;
+  height: 36px;
+  margin-right: 12px;
   border: 1px solid rgba(176, 141, 91, 0.4);
   border-radius: 50%;
-  background: rgba(234, 225, 212, 0.42);
+  background: rgba(252, 249, 244, 0.7);
   color: var(--gold-ink);
-  transition:
-    background-color 0.4s var(--ease),
-    color 0.4s var(--ease),
-    border-color 0.4s var(--ease);
+  vertical-align: middle;
 }
 
-.alcohol-card:hover .alcohol-card__icon {
-  background: var(--forest);
-  border-color: var(--forest);
-  color: var(--gold-soft);
-}
-
-.alcohol-card__index {
+.alcohols-table__group-name {
   font-family: var(--font-display);
-  font-size: 1.4rem;
-  font-style: italic;
-  color: var(--sand-deep);
-  line-height: 1;
-}
-
-.alcohol-card__name {
-  font-size: clamp(1.5rem, 2.2vw, 1.85rem);
+  font-size: clamp(1.4rem, 2.1vw, 1.7rem);
   font-weight: 600;
-  line-height: 1.14;
+  line-height: 1.15;
+  color: var(--espresso);
+  vertical-align: middle;
 }
 
-.alcohol-card__note {
-  font-size: 0.88rem;
-  font-style: italic;
-  line-height: 1.65;
-  color: var(--stone);
-}
-
-.alcohol-card__body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  justify-content: flex-end;
-  margin-top: 10px;
-  padding-top: 18px;
+.alcohols-table__row th,
+.alcohols-table__row td {
+  padding: 12px clamp(14px, 2.4vw, 28px);
   border-top: 1px solid var(--line);
+  vertical-align: middle;
 }
 
-.alcohol-empty {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  font-size: 0.84rem;
-  line-height: 1.6;
-  color: var(--stone);
+.alcohols-table__row:hover {
+  background: rgba(234, 225, 212, 0.22);
 }
 
-.alcohol-empty app-icon {
-  flex-shrink: 0;
-  margin-top: 2px;
-  color: var(--gold-ink);
+.alcohols-table__drink {
+  font-weight: 400;
 }
 
-.alcohol-items {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.alcohol-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-}
-
-.alcohol-item__image {
-  flex-shrink: 0;
-  width: 60px;
-  height: 60px;
-  object-fit: cover;
-  border-radius: 6px;
-}
-
-.alcohol-item__name {
-  font-family: var(--font-display);
-  font-size: 1.3rem;
-  font-weight: 600;
-  line-height: 1.2;
-}
-
-.alcohol-item__desc {
-  margin-top: 3px;
-  font-size: 0.86rem;
-  line-height: 1.65;
-  color: var(--stone);
-}
-
-.alcohols-page__foot {
+.alcohols-table__drink-inner {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 10px;
-  margin-top: clamp(36px, 5vw, 52px);
-  text-align: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.alcohols-table__img {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.alcohols-table__drink-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.alcohols-table__name {
   font-family: var(--font-display);
-  font-size: 1.2rem;
-  font-style: italic;
+  font-size: clamp(1.12rem, 1.6vw, 1.3rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--espresso);
+}
+
+.alcohols-table__desc {
+  font-size: 0.78rem;
+  line-height: 1.45;
   color: var(--stone);
 }
 
-.alcohols-page__foot app-icon {
-  flex-shrink: 0;
+.alcohols-table__volume,
+.alcohols-table__qty {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--espresso);
+  white-space: nowrap;
+}
+
+.alcohols-table__qty {
+  font-weight: 600;
+}
+
+.alcohols-table__empty {
+  color: var(--stone);
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+.alcohols-table__empty app-icon {
+  margin-right: 8px;
   color: var(--gold-ink);
+  vertical-align: -2px;
 }
 
-@media (min-width: 640px) {
-  .alcohols-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 1024px) {
-  .alcohols-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+@media (max-width: 575px) {
+  .alcohols-table__th {
+    padding-block: 12px;
+    font-size: 0.56rem;
+    letter-spacing: 0.14em;
   }
 
-  /* Nieparzysta liczba kart — ostatnia karta na środku, żeby siatka była zbalansowana. */
-  .alcohol-card:last-child:nth-child(3n + 1) {
-    grid-column: 2;
+  .alcohols-table__group-row th {
+    padding-top: 22px;
   }
-}
 
-@media (min-width: 640px) and (max-width: 1023px) {
-  .alcohol-card:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-    justify-self: center;
-    width: calc(50% - 9px);
+  .alcohols-table__row th,
+  .alcohols-table__row td {
+    padding-block: 10px;
+  }
+
+  .alcohols-table__drink-inner {
+    gap: 10px;
+  }
+
+  .alcohols-table__img {
+    width: 40px;
+    height: 40px;
+    border-radius: 6px;
+  }
+
+  .alcohols-table__volume,
+  .alcohols-table__qty {
+    font-size: 0.8rem;
   }
 }

@@ -13,17 +13,26 @@ import { BotanicalSprigComponent } from '../botanical-sprig/botanical-sprig';
   template: `
     <section class="page-hero" [attr.aria-labelledby]="headingId">
       <div class="page-hero__media">
-        <img
-          [src]="config().image.src"
-          [attr.srcset]="config().image.srcset"
-          [attr.sizes]="config().image.sizes"
-          [attr.width]="config().image.width"
-          [attr.height]="config().image.height"
-          [attr.alt]="config().image.alt"
-          [style.object-position]="config().image.position || '50% 50%'"
-          fetchpriority="high"
-          decoding="async"
-        />
+        <picture>
+          @if (config().imageMobile; as mobile) {
+            <source
+              media="(max-width: 767px)"
+              [attr.srcset]="mobile.srcset"
+              [attr.sizes]="mobile.sizes"
+            />
+          }
+          <img
+            [src]="config().image.src"
+            [attr.srcset]="config().image.srcset"
+            [attr.sizes]="config().image.sizes"
+            [attr.width]="config().image.width"
+            [attr.height]="config().image.height"
+            [attr.alt]="config().image.alt"
+            [style.object-position]="config().image.position || '50% 50%'"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </picture>
       </div>
       <div class="page-hero__veil" aria-hidden="true"></div>
 
@@ -62,6 +71,12 @@ import { BotanicalSprigComponent } from '../botanical-sprig/botanical-sprig';
       position: absolute;
       inset: 0;
       z-index: -2;
+    }
+
+    .page-hero__media picture {
+      display: block;
+      width: 100%;
+      height: 100%;
     }
 
     .page-hero__media img {

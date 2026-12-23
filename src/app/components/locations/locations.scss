@@ -9,17 +9,10 @@
     radial-gradient(circle at 4% 100%, rgba(176, 141, 91, 0.12), transparent 32%), var(--ivory);
 }
 
-.home-locations__head {
+.home-locations__all-row {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 22px;
-  margin-bottom: clamp(36px, 5vw, 56px);
-}
-
-.home-locations__all {
-  flex-shrink: 0;
-  margin-top: 2px;
+  justify-content: center;
+  margin-top: clamp(28px, 4vw, 44px);
 }
 
 .home-locations__cards {
@@ -69,17 +62,6 @@
 }
 
 @media (min-width: 1024px) {
-  .home-locations__head {
-    flex-direction: row;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 48px;
-  }
-
-  .home-locations__all {
-    margin-bottom: 6px;
-  }
-
   .home-locations__cards {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }

@@ -31,6 +31,15 @@
         <app-icon name="pin" [size]="18" />
         <span>{{ addressText() }}</span>
       </li>
+      @if (location().websiteUrl) {
+        <li>
+          <app-icon name="arrow-up-right" [size]="18" />
+          <a [href]="location().websiteUrl" target="_blank" rel="noopener noreferrer">
+            {{ websiteLabel() }}
+            <span class="sr-only">(otworzy się w nowej karcie)</span>
+          </a>
+        </li>
+      }
       @if (timeText()) {
         <li [class.is-missing]="timeMissing()">
           <app-icon name="clock" [size]="18" />
@@ -40,7 +49,7 @@
     </ul>
 
     @if (detailsText()) {
-      <p class="loc-card__details" [class.is-missing]="detailsMissing()">{{ detailsText() }}</p>
+      <p class="loc-card__details">{{ detailsText() }}</p>
     }
 
     <div class="loc-card__map">
@@ -70,18 +79,5 @@
         <span class="sr-only">— {{ location().shortName }}</span>
       </button>
     </div>
-
-    @if (location().websiteUrl) {
-      <a
-        class="loc-card__website"
-        [href]="location().websiteUrl"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <app-icon name="arrow-up-right" [size]="14" />
-        {{ websiteLabel() }}
-        <span class="sr-only">(otworzy się w nowej karcie)</span>
-      </a>
-    }
   </div>
 </article>

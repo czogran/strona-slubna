@@ -17,7 +17,6 @@ import {
   getLocationMapQuery,
   getLocationTimeText,
   isAddressMissing,
-  isDetailsMissing,
   isTimeMissing,
 } from '../../core/utils/map.util';
 import { ResolvedWeddingRoute, WeddingLocation } from '../../models/wedding.models';
@@ -112,10 +111,6 @@ export class WeddingMapComponent {
   protected readonly detailsText = computed(() => {
     const loc = this.activeLocation();
     return loc ? getLocationDetailsText(loc) : null;
-  });
-  protected readonly detailsMissing = computed(() => {
-    const loc = this.activeLocation();
-    return loc ? isDetailsMissing(loc) : false;
   });
 
   protected readonly mapUrl = computed<SafeResourceUrl | null>(() => {

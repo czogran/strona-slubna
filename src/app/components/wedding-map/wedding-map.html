@@ -87,11 +87,6 @@
             </li>
           </ul>
 
-          <p class="wedding-map__details">
-            Mapa pokazuje trasę dojazdu między tymi miejscami. Przycisk „Wyznacz trasę” otworzy
-            Google Maps z aktualnym czasem przejazdu i nawigacją.
-          </p>
-
           <div class="wedding-map__actions">
             <a
               class="btn btn--gold btn--sm wedding-map__nav"
@@ -143,6 +138,25 @@
                 <span class="wedding-map__fact-value">{{ addressText() }}</span>
               </div>
             </li>
+            @if (loc.websiteUrl) {
+              <li>
+                <span class="wedding-map__fact-icon"
+                  ><app-icon name="arrow-up-right" [size]="17"
+                /></span>
+                <div>
+                  <span class="wedding-map__fact-label">Strona</span>
+                  <a
+                    class="wedding-map__fact-value wedding-map__fact-link"
+                    [href]="loc.websiteUrl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {{ loc.websiteLabel || 'Strona internetowa' }}
+                    <span class="sr-only">(otworzy się w nowej karcie)</span>
+                  </a>
+                </div>
+              </li>
+            }
             @if (timeText()) {
               <li [class.is-missing]="timeMissing()">
                 <span class="wedding-map__fact-icon"><app-icon name="clock" [size]="17" /></span>
@@ -155,9 +169,7 @@
           </ul>
 
           @if (detailsText()) {
-            <p class="wedding-map__details" [class.is-missing]="detailsMissing()">
-              {{ detailsText() }}
-            </p>
+            <p class="wedding-map__details">{{ detailsText() }}</p>
           }
 
           <div class="wedding-map__actions">
@@ -171,18 +183,6 @@
               {{ loc.ctaLabel }}
               <span class="sr-only">(otworzy się w nowej karcie)</span>
             </a>
-            @if (loc.websiteUrl) {
-              <a
-                class="btn btn--ghost btn--sm wedding-map__site"
-                [href]="loc.websiteUrl"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <app-icon name="arrow-up-right" [size]="14" />
-                {{ loc.websiteLabel || 'Strona internetowa' }}
-                <span class="sr-only">(otworzy się w nowej karcie)</span>
-              </a>
-            }
             <p class="wedding-map__hint">
               <app-icon name="map" [size]="15" />
               Mapa otworzy się w nowej karcie z trasą do wybranego miejsca.

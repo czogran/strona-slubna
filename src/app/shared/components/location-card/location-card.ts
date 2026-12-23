@@ -8,7 +8,6 @@ import {
   getLocationMapQuery,
   getLocationTimeText,
   isAddressMissing,
-  isDetailsMissing,
   isTimeMissing,
 } from '../../../core/utils/map.util';
 import { WeddingLocation } from '../../../models/wedding.models';
@@ -42,7 +41,6 @@ export class LocationCardComponent {
   protected readonly timeText = computed(() => getLocationTimeText(this.location()));
   protected readonly timeMissing = computed(() => isTimeMissing(this.location()));
   protected readonly detailsText = computed(() => getLocationDetailsText(this.location()));
-  protected readonly detailsMissing = computed(() => isDetailsMissing(this.location()));
   protected readonly websiteLabel = computed(
     () => this.location().websiteLabel?.trim() || 'Strona internetowa',
   );

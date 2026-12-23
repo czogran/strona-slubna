@@ -14,8 +14,10 @@ import { buildImage } from './image-builder';
 export const WEDDING_CONFIG: WeddingConfig = {
   site: {
     name: 'Ania & Paweł',
-    // Adres publikacji — używany w SEO, canonical i Open Graph.
-    siteUrl: 'https://slub-ani-i-pawla.pl',
+    // Adres publikacji (domena + domyślna ścieżka /slub-ani-i-pawla) — używany w SEO,
+    // canonical i Open Graph. Przy innej domenie/ścieżce zmień go tutaj oraz w src/index.html,
+    // public/robots.txt i public/sitemap.xml.
+    siteUrl: 'https://slub-ani-i-pawla.pl/slub-ani-i-pawla',
     ogImage: '/images/og-cover.jpg',
   },
 
@@ -40,7 +42,7 @@ export const WEDDING_CONFIG: WeddingConfig = {
       [960, 1600, 2400],
       2400,
       1543,
-      'Para młoda w ciepłym świetle zachodzącego słońca — pan młody i panna młoda z bukietem',
+      'Ania i Paweł z uśmiechem na tle ściany budynku — wspólne selfie w słoneczny dzień',
       '100vw',
       '50% 42%',
     ),
@@ -48,10 +50,10 @@ export const WEDDING_CONFIG: WeddingConfig = {
       'hero-mobile',
       [480, 800, 1080],
       1080,
-      1350,
-      'Zbliżenie na pannę młodą z bukietem i pana młodego w blasku słońca',
+      1920,
+      'Ania i Paweł z uśmiechem na tle ściany budynku — wspólne selfie w słoneczny dzień',
       '100vw',
-      '50% 45%',
+      '50% 50%',
     ),
   },
 
@@ -78,7 +80,7 @@ export const WEDDING_CONFIG: WeddingConfig = {
       [420, 720, 900],
       900,
       675,
-      'Dwie złote obrączki na jasnej tkaninie (zdjęcie poglądowe)',
+      'Ania i Paweł na tle gotyckiej katedry — wspólne selfie w słońcu',
       '(max-width: 991px) 42vw, 20vw',
     ),
   },
@@ -105,17 +107,10 @@ export const WEDDING_CONFIG: WeddingConfig = {
       'album-sparklers',
       [480, 800, 1120],
       1120,
-      746,
-      'Goście z zimnymi ogniami podczas weselnej zabawy (zdjęcie poglądowe)',
+      770,
+      'Ania i Paweł na tle kwitnącej magnolii — wspólne zdjęcie wiosną',
       '(max-width: 991px) 48vw, 22vw',
     ),
-  },
-
-  homeLocations: {
-    eyebrow: 'Gdzie i kiedy',
-    title: 'Miejsca, które staną się',
-    accent: 'naszą historią',
-    lead: 'Ceremonia, przyjęcie i wszystko pomiędzy. Sprawdźcie, gdzie będziemy świętować, i zaplanujcie z nami dojazd.',
   },
 
   /**
@@ -134,11 +129,11 @@ export const WEDDING_CONFIG: WeddingConfig = {
     {
       id: 'kosciol',
       kind: 'church',
-      eyebrow: 'Ceremonia',
+      eyebrow: 'Msza',
       name: 'Kościół Świętego Kazimierza w Pruszkowie',
       shortName: 'Kościół św. Kazimierza',
-      address: null,
-      timeLabel: 'Ceremonia',
+      address: 'ul. Józefa Ignacego Kraszewskiego 23, Pruszków',
+      timeLabel: 'Msza',
       time: '15:00',
       details: null,
       image: buildImage(
@@ -159,11 +154,11 @@ export const WEDDING_CONFIG: WeddingConfig = {
     {
       id: 'hotel-boss',
       kind: 'reception',
-      eyebrow: 'Przyjęcie',
+      eyebrow: 'Parking & nocleg',
       name: 'Hotel Boss',
       shortName: 'Hotel Boss',
       address: 'ul. Żwanowiecka 20, 04-849 Warszawa',
-      timeLabel: 'Przyjęcie',
+      timeLabel: null,
       time: null,
       details: null,
       image: buildImage(
@@ -184,13 +179,13 @@ export const WEDDING_CONFIG: WeddingConfig = {
     {
       id: 'stary-mlyn',
       kind: 'venue',
-      eyebrow: 'Lokalizacja',
+      eyebrow: 'Przyjęcie',
       name: 'Stary Młyn',
       shortName: 'Stary Młyn',
       // Ten sam adres co Hotel Boss — Stary Młyn jest po drugiej stronie ulicy.
       address: 'ul. Żwanowiecka 20, 04-849 Warszawa',
-      timeLabel: null,
-      time: null,
+      timeLabel: 'Przyjęcie',
+      time: '17:00',
       details: 'Stary Młyn znajduje się po drugiej stronie ulicy od Hotelu Boss.',
       image: buildImage(
         'location-mill',
@@ -219,7 +214,7 @@ export const WEDDING_CONFIG: WeddingConfig = {
   routes: [
     {
       id: 'kosciol-hotel-boss',
-      label: 'Przejazd z ceremonii na przyjęcie',
+      label: 'Przejazd z kościoła na przyjęcie',
       originId: 'kosciol',
       destinationId: 'hotel-boss',
     },
@@ -264,9 +259,18 @@ export const WEDDING_CONFIG: WeddingConfig = {
           [900, 1400, 2000],
           2000,
           1000,
-          'Elegancko nakryty stół weselny ze świecami i zielenią',
+          'Ania i Paweł przy stoliku w pizzerii — wspólne selfie',
           '100vw',
-          '50% 55%',
+          '50% 45%',
+        ),
+        imageMobile: buildImage(
+          'header-menu-mobile',
+          [480, 800, 1080],
+          1080,
+          1440,
+          'Ania i Paweł przy stoliku w pizzerii — wspólne selfie',
+          '100vw',
+          '50% 45%',
         ),
       },
       intro: {
@@ -285,26 +289,33 @@ export const WEDDING_CONFIG: WeddingConfig = {
         title: 'Alkohole',
         accent: 'na weselu',
         subtitle:
-          'Wódki, wina, whisky, piwo i drinki — poznajcie kategorie trunków, które będą towarzyszyć nam podczas tego wyjątkowego wieczoru.',
+          'Wódki, wódki smakowe, whisky, wina, piwo i Aperol — poznajcie trunki, które będą towarzyszyć nam podczas tego wyjątkowego wieczoru.',
         image: buildImage(
           'header-alcohols',
           [900, 1400, 2000],
           2000,
           1000,
-          'Goście wznoszący toast kieliszkami musującego wina',
+          'Ania i Paweł wieczorem — wspólne selfie w świetle latarni',
           '100vw',
-          '50% 50%',
+          '50% 35%',
+        ),
+        imageMobile: buildImage(
+          'header-alcohols-mobile',
+          [480, 800, 1080],
+          1080,
+          1440,
+          'Ania i Paweł wieczorem — wspólne selfie w świetle latarni',
+          '100vw',
+          '50% 35%',
         ),
       },
       intro: {
         eyebrow: 'Karta trunków',
         title: 'Wybrane z myślą o',
         accent: 'wspólnym toaście',
-        lead: 'Poniżej znajdziecie kategorie alkoholi, które pojawią się na weselu. Konkretne propozycje, opisy i zdjęcia uzupełnimy wkrótce.',
+        lead: 'Poniżej znajdziecie alkohole, które pojawią się na naszym weselu — wraz z pojemnościami i liczbą butelek.',
       },
       emptyMessage: 'Karta tej kategorii pojawi się wkrótce.',
-      footNote:
-        'Prosimy o odpowiedzialne świętowanie — karta trunków będzie na bieżąco uzupełniana.',
     },
 
     locations: {
@@ -319,16 +330,25 @@ export const WEDDING_CONFIG: WeddingConfig = {
           [900, 1400, 2000],
           2000,
           1000,
-          'Trzymające się za ręce para młoda na tle zielonej łąki',
+          'Ania i Paweł w górach na tle ośnieżonych szczytów — wspólne selfie w słońcu',
           '100vw',
-          '50% 50%',
+          '50% 45%',
+        ),
+        imageMobile: buildImage(
+          'header-locations-mobile',
+          [480, 800, 1080],
+          1080,
+          1440,
+          'Ania i Paweł w górach na tle ośnieżonych szczytów — wspólne selfie w słońcu',
+          '100vw',
+          '50% 45%',
         ),
       },
       intro: {
         eyebrow: 'Lokalizacje',
         title: 'Zaplanujcie',
         accent: 'swoją drogę',
-        lead: 'Ceremonia i przyjęcie czekają na Was w trzech miejscach. Wyznaczcie trasę na mapie, a poniżej znajdziecie szczegóły każdej lokalizacji.',
+        lead: 'Msza, przyjęcie oraz parking i nocleg czekają na Was w trzech miejscach. Wyznaczcie trasę na mapie, a poniżej znajdziecie szczegóły każdej lokalizacji.',
       },
     },
 
@@ -350,8 +370,8 @@ export const WEDDING_CONFIG: WeddingConfig = {
     {
       id: 'ceremonia',
       time: '15:00',
-      title: 'Ceremonia ślubna',
-      description: 'Wymiana przysiąg i obrączek w kościele.',
+      title: 'Msza ślubna',
+      description: 'Msza z wymianą przysiąg i obrączek w kościele.',
       icon: 'rings',
     },
     {
@@ -466,65 +486,232 @@ export const WEDDING_CONFIG: WeddingConfig = {
 
   /**
    * ALKOHOLE
-   * Dodawaj pozycje w tablicy `items` każdej kategorii:
-   *
-   *   items: [
-   *     {
-   *       name: 'Nazwa trunku',
-   *       description: 'Opcjonalny opis lub rocznik.', // opcjonalnie
-   *       image: null, // lub buildImage(...) — opcjonalnie
-   *     },
-   *   ]
+   * Każda pozycja ma nazwę, opcjonalny rodzaj (description), pojemność (volume),
+   * liczbę butelek (quantity) oraz zdjęcie (pliki w public/images/alcohols/).
    */
   alcoholCategories: [
     {
       id: 'wodki',
       name: 'Wódki',
-      note: 'Klasyka polskiego stołu.',
       icon: 'bottle',
-      items: [],
+      items: [
+        {
+          name: 'Stock',
+          volume: '0,5 l',
+          quantity: '2 butelki',
+          image: buildImage('alcohols/stock', [144, 288], 288, 288, 'Butelka wódki Stock', '60px'),
+        },
+        {
+          name: 'Bocian',
+          volume: '0,5 l',
+          quantity: '24 butelki',
+          image: buildImage(
+            'alcohols/bocian',
+            [144, 288],
+            288,
+            288,
+            'Butelka wódki Bocian',
+            '60px',
+          ),
+        },
+        {
+          name: 'Pan Tadeusz',
+          volume: '0,5 l',
+          quantity: '22 butelki',
+          image: buildImage(
+            'alcohols/pan-tadeusz',
+            [144, 288],
+            288,
+            288,
+            'Butelka wódki Pan Tadeusz',
+            '60px',
+          ),
+        },
+      ],
     },
     {
-      id: 'wina-biale',
-      name: 'Wina białe',
-      note: 'Lekkie i orzeźwiające.',
-      icon: 'wine',
-      items: [],
-    },
-    {
-      id: 'wina-czerwone',
-      name: 'Wina czerwone',
-      note: 'Głębokie i aromatyczne.',
-      icon: 'red-wine',
-      items: [],
-    },
-    {
-      id: 'wina-musujace',
-      name: 'Wina musujące',
-      note: 'Na toast i wyjątkowe momenty.',
-      icon: 'sparkling',
-      items: [],
+      id: 'wodki-smakowe',
+      name: 'Wódki smakowe',
+      icon: 'bottle',
+      items: [
+        {
+          name: 'Soplica malinowa',
+          volume: '0,5 l',
+          quantity: '2 butelki',
+          image: buildImage(
+            'alcohols/soplica-malinowa',
+            [144, 288],
+            288,
+            288,
+            'Butelka Soplicy Malinowej',
+            '60px',
+          ),
+        },
+        {
+          name: 'Soplica orzech laskowy',
+          volume: '0,5 l',
+          quantity: '3 butelki',
+          image: buildImage(
+            'alcohols/soplica-orzech',
+            [144, 288],
+            288,
+            288,
+            'Butelka Soplicy Orzech Laskowy',
+            '60px',
+          ),
+        },
+        {
+          name: 'Soplica wiśniowa',
+          volume: '0,5 l',
+          quantity: '3 butelki',
+          image: buildImage(
+            'alcohols/soplica-wisniowa',
+            [144, 288],
+            288,
+            288,
+            'Butelka Soplicy Wiśniowej',
+            '60px',
+          ),
+        },
+      ],
     },
     {
       id: 'whisky',
       name: 'Whisky',
-      note: 'Dla tych, którzy wolą coś mocniejszego.',
       icon: 'whisky',
-      items: [],
+      items: [
+        {
+          name: "Ballantine's",
+          volume: '1 l',
+          quantity: '1 butelka',
+          image: buildImage(
+            'alcohols/ballantines',
+            [144, 288],
+            288,
+            288,
+            "Butelka whisky Ballantine's",
+            '60px',
+          ),
+        },
+        {
+          name: "Jack Daniel's",
+          volume: '0,7 l',
+          quantity: '1 butelka',
+          image: buildImage(
+            'alcohols/jack-daniels',
+            [144, 288],
+            288,
+            288,
+            "Butelka whisky Jack Daniel's",
+            '60px',
+          ),
+        },
+        {
+          name: 'Jim Beam',
+          volume: '0,7 l',
+          quantity: '1 butelka',
+          image: buildImage(
+            'alcohols/jim-beam',
+            [144, 288],
+            288,
+            288,
+            'Butelka bourbonu Jim Beam',
+            '60px',
+          ),
+        },
+        {
+          name: "Grant's",
+          volume: '0,7 l',
+          quantity: '2 butelki',
+          image: buildImage(
+            'alcohols/grants',
+            [144, 288],
+            288,
+            288,
+            "Butelka whisky Grant's",
+            '60px',
+          ),
+        },
+      ],
+    },
+    {
+      id: 'wina',
+      name: 'Wina',
+      icon: 'wine',
+      items: [
+        {
+          name: "Chardonnay Vino D'Italia",
+          description: 'Białe półwytrawne',
+          volume: '0,75 l',
+          quantity: '1 butelka',
+          image: buildImage(
+            'alcohols/chardonnay',
+            [144, 288],
+            288,
+            288,
+            "Butelka wina Chardonnay Vino D'Italia",
+            '60px',
+          ),
+        },
+        {
+          name: 'Appassimento',
+          description: 'Czerwone półwytrawne',
+          volume: '0,75 l',
+          quantity: '1 butelka',
+          image: buildImage(
+            'alcohols/appassimento',
+            [144, 288],
+            288,
+            288,
+            'Butelka wina Appassimento',
+            '60px',
+          ),
+        },
+        {
+          name: 'Prosecco',
+          description: 'Musujące',
+          volume: '0,75 l',
+          quantity: '4 butelki',
+          image: buildImage('alcohols/prosecco', [144, 288], 288, 288, 'Butelka Prosecco', '60px'),
+        },
+      ],
     },
     {
       id: 'piwo',
       name: 'Piwo',
-      note: 'Zimne, na każdą godzinę wieczoru.',
       icon: 'beer',
-      items: [],
+      items: [
+        {
+          name: 'Jasne',
+          quantity: '6 butelek',
+          image: buildImage('alcohols/jasne', [144, 288], 288, 288, 'Butelka piwa jasnego', '60px'),
+        },
+        {
+          name: 'Mirosławiec',
+          quantity: '20 butelek',
+          image: buildImage(
+            'alcohols/miroslawiec',
+            [144, 288],
+            288,
+            288,
+            'Butelka piwa Mirosławiec',
+            '60px',
+          ),
+        },
+      ],
     },
     {
-      id: 'drinki',
-      name: 'Drinki i koktajle',
-      note: 'Kolorowy akcent na parkiecie.',
+      id: 'inne',
+      name: 'Inne',
       icon: 'cocktail',
-      items: [],
+      items: [
+        {
+          name: 'Aperol',
+          volume: '0,7 l',
+          quantity: '2 butelki',
+          image: buildImage('alcohols/aperol', [144, 288], 288, 288, 'Butelka Aperolu', '60px'),
+        },
+      ],
     },
   ],
 
@@ -532,12 +719,12 @@ export const WEDDING_CONFIG: WeddingConfig = {
     home: {
       title: 'Ania & Paweł — bierzemy ślub',
       description:
-        'Oficjalna strona ślubna Ani i Pawła. Plan dnia, menu, alkohole, lokalizacje, mapy dojazdu oraz wspólny album zdjęć z wesela.',
+        'Oficjalna strona ślubna Ani i Pawła — ślub 17 kwietnia 2027 o godz. 15:00. Plan dnia, menu, alkohole, lokalizacje, mapy dojazdu oraz wspólny album zdjęć z wesela.',
     },
     plan: {
       title: 'Plan wesela — Ania & Paweł',
       description:
-        'Harmonogram dnia ślubu Ani i Pawła: ceremonia, przyjazd na salę, obiad, pierwszy taniec, zabawa, tort i oczepiny.',
+        'Harmonogram dnia ślubu Ani i Pawła — 17 kwietnia 2027, godz. 15:00: msza, przyjazd na salę, obiad, pierwszy taniec, zabawa, tort i oczepiny.',
     },
     menu: {
       title: 'Menu weselne — Ania & Paweł',
@@ -552,7 +739,7 @@ export const WEDDING_CONFIG: WeddingConfig = {
     locations: {
       title: 'Lokalizacje i dojazd — Ania & Paweł',
       description:
-        'Kościół Świętego Kazimierza w Pruszkowie, Hotel Boss i Stary Młyn — adresy, mapy i nawigacja na wesele Ani i Pawła.',
+        'Kościół Świętego Kazimierza w Pruszkowie, Hotel Boss i Stary Młyn — adresy, mapy i nawigacja na wesele Ani i Pawła 17 kwietnia 2027.',
     },
     notFound: {
       title: 'Nie znaleziono strony — Ania & Paweł',
