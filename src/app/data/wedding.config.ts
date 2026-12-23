@@ -25,9 +25,8 @@ export const WEDDING_CONFIG: WeddingConfig = {
   },
 
   wedding: {
-    // Wpisz datę w formacie ISO, np. '2027-06-12T15:00:00'.
-    // Dopóki wartość to null, strona pokaże tekst z pola dateFallback.
-    date: null,
+    // Data i godzina ślubu w formacie ISO. Gdy wartość to null, strona pokaże dateFallback.
+    date: '2027-04-17T15:00:00',
     dateFallback: 'Data ślubu wkrótce',
     city: 'Pruszków',
   },
@@ -125,7 +124,9 @@ export const WEDDING_CONFIG: WeddingConfig = {
    * - time: godzina, np. '15:00', lub null.
    * - mapQuery: zapytanie do Google Maps. Po uzupełnieniu adresu możesz
    *   wpisać tutaj pełny adres, aby mapa wskazywała dokładny punkt.
-   * - photoNote: ustaw null po podmianie zdjęcia na własne.
+   * - photoNote / photoNoteUrl: podpis na zdjęciu i opcjonalny link do jego źródła.
+   *   Ustaw null po podmianie zdjęcia na własne (dla zdjęcia z licencją CC trzeba
+   *   zachować atrybucję albo zastąpić je własną fotografią).
    */
   locations: [
     {
@@ -136,20 +137,22 @@ export const WEDDING_CONFIG: WeddingConfig = {
       shortName: 'Kościół św. Kazimierza',
       address: null,
       timeLabel: 'Ceremonia',
-      time: null,
+      time: '15:00',
       details: null,
       image: buildImage(
         'location-church',
         [520, 840, 1100],
         1100,
         825,
-        'Jasne wnętrze kościoła z białym dywanem i kwiatami przy ławkach (zdjęcie poglądowe)',
+        'Kościół Świętego Kazimierza w Pruszkowie z lotu ptaka w ciepłym świetle zachodzącego słońca',
         '(max-width: 1019px) 92vw, 32vw',
-        '50% 55%',
+        '50% 50%',
       ),
       mapQuery: 'Kościół Świętego Kazimierza w Pruszkowie',
       ctaLabel: 'Nawiguj do kościoła',
-      photoNote: 'Zdjęcie poglądowe',
+      photoNote: 'Fot. Marcin Ziółkowski · CC BY-SA 4.0',
+      photoNoteUrl:
+        'https://commons.wikimedia.org/wiki/File:Parafia_%C5%9Bw._Kazimierza_w_Pruszkowie.jpg',
     },
     {
       id: 'hotel-boss',
@@ -173,6 +176,7 @@ export const WEDDING_CONFIG: WeddingConfig = {
       mapQuery: 'Hotel Boss',
       ctaLabel: 'Nawiguj do Hotelu Boss',
       photoNote: 'Zdjęcie poglądowe',
+      photoNoteUrl: null,
     },
     {
       id: 'stary-mlyn',
@@ -196,6 +200,23 @@ export const WEDDING_CONFIG: WeddingConfig = {
       mapQuery: 'Stary Młyn',
       ctaLabel: 'Nawiguj do Starego Młyna',
       photoNote: 'Zdjęcie poglądowe',
+      photoNoteUrl: null,
+    },
+  ],
+
+  /**
+   * TRASY MIĘDZY LOKALIZACJAMI
+   * Wyświetlają się nad mapą w sekcji "Zaplanujcie dojazd" (strona główna)
+   * oraz nad mapą na podstronie /lokalizacje.
+   * originId i destinationId muszą odpowiadać polom `id` z tablicy `locations`.
+   * Link "Wyznacz trasę" otwiera Google Maps z ustawionym startem i celem.
+   */
+  routes: [
+    {
+      id: 'kosciol-hotel-boss',
+      label: 'Przejazd z ceremonii na przyjęcie',
+      originId: 'kosciol',
+      destinationId: 'hotel-boss',
     },
   ],
 
@@ -323,7 +344,7 @@ export const WEDDING_CONFIG: WeddingConfig = {
   schedule: [
     {
       id: 'ceremonia',
-      time: null,
+      time: '15:00',
       title: 'Ceremonia ślubna',
       description: 'Wymiana przysiąg i obrączek w kościele.',
       icon: 'rings',

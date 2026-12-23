@@ -3,6 +3,7 @@ import { WEDDING_CONFIG } from '../../data/wedding.config';
 import { PageHeroComponent } from '../../shared/components/page-hero/page-hero';
 import { SectionTitleComponent } from '../../shared/components/section-title/section-title';
 import { LocationCardComponent } from '../../shared/components/location-card/location-card';
+import { RouteLinksComponent } from '../../shared/components/route-links/route-links';
 import { WeddingMapComponent } from '../../components/wedding-map/wedding-map';
 import { IconComponent } from '../../shared/components/icon/icon';
 import { RevealDirective } from '../../shared/directives/reveal.directive';
@@ -13,6 +14,7 @@ import { RevealDirective } from '../../shared/directives/reveal.directive';
     PageHeroComponent,
     SectionTitleComponent,
     LocationCardComponent,
+    RouteLinksComponent,
     WeddingMapComponent,
     IconComponent,
     RevealDirective,

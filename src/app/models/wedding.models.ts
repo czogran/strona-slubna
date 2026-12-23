@@ -93,8 +93,30 @@ export interface WeddingLocation {
   /** Zapytanie kierowane do Google Maps (nawigacja i mapa). */
   mapQuery: string;
   ctaLabel: string;
-  /** Np. "Zdjęcie poglądowe" — usuń po podmianie zdjęcia na własne. */
+  /** Np. "Zdjęcie poglądowe" lub atrybucja zdjęcia — usuń po podmianie zdjęcia na własne. */
   photoNote: string | null;
+  /** Opcjonalny link do źródła zdjęcia (np. Wikimedia Commons); null renderuje samą etykietę. */
+  photoNoteUrl: string | null;
+}
+
+/** Proponowana trasa między dwiema lokalizacjami (np. z kościoła na salę). */
+export interface WeddingRoute {
+  id: string;
+  /** Krótki opis trasy, np. "Przejazd z ceremonii na przyjęcie". */
+  label: string;
+  /** Id lokalizacji początkowej (z tablicy locations). */
+  originId: string;
+  /** Id lokalizacji docelowej (z tablicy locations). */
+  destinationId: string;
+}
+
+/** Trasa z rozwiązanymi nazwami lokalizacji i gotowym linkiem nawigacji. */
+export interface ResolvedWeddingRoute extends WeddingRoute {
+  originName: string;
+  originShortName: string;
+  destinationName: string;
+  destinationShortName: string;
+  url: string;
 }
 
 export interface HeroConfig {
@@ -194,6 +216,7 @@ export interface WeddingConfig {
   photoAlbum: PhotoAlbumConfig;
   homeLocations: SectionIntro;
   locations: WeddingLocation[];
+  routes: WeddingRoute[];
   pages: {
     plan: {
       hero: PageHeroConfig;

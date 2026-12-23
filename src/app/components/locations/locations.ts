@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { WEDDING_CONFIG } from '../../data/wedding.config';
 import { IconComponent } from '../../shared/components/icon/icon';
 import { LocationCardComponent } from '../../shared/components/location-card/location-card';
+import { RouteLinksComponent } from '../../shared/components/route-links/route-links';
 import { SectionTitleComponent } from '../../shared/components/section-title/section-title';
 import { RevealDirective } from '../../shared/directives/reveal.directive';
 import { WeddingMapComponent } from '../wedding-map/wedding-map';
@@ -17,6 +18,7 @@ import { WeddingMapComponent } from '../wedding-map/wedding-map';
     RouterLink,
     SectionTitleComponent,
     LocationCardComponent,
+    RouteLinksComponent,
     WeddingMapComponent,
     IconComponent,
     RevealDirective,

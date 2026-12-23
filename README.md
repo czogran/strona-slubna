@@ -22,14 +22,14 @@ Strona jest w pełni statyczna (brak backendu, bazy danych, logowania i formular
 
 ## Co zawiera strona
 
-| Adres              | Widok         | Zawartość                                                                                                                                     |
-| ------------------ | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/`                | Strona główna | Hero z dużym zdjęciem i imionami, data ślubu, powitanie, sekcja wspólnego albumu Google Drive, trzy lokalizacje z kartami i interaktywną mapą |
-| `/plan-wesela`     | Plan wesela   | Elegancka, naprzemienna oś czasu z 8 punktami programu (godziny do uzupełnienia)                                                              |
-| `/menu`            | Menu          | 7 kategorii (Przystawki, Obiad, Dania gorące, Zimna płyta, Desery, Tort, Napoje) z eleganckimi miejscami na dania                             |
-| `/alkohole`        | Alkohole      | 7 kategorii (Wódki, Wina białe, Wina czerwone, Wina musujące, Whisky, Piwo, Drinki i koktajle) w formie kart                                  |
-| `/lokalizacje`     | Lokalizacje   | Kościół Świętego Kazimierza w Pruszkowie, Hotel Boss, Stary Młyn — rozbudowane karty, nawigacja Google Maps, duża mapa z zakładkami           |
-| dowolny inny adres | 404           | Przyjazna strona „Ta ścieżka prowadzi donikąd” z powrotem na stronę główną                                                                    |
+| Adres              | Widok         | Zawartość                                                                                                                                                                      |
+| ------------------ | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `/`                | Strona główna | Hero z dużym zdjęciem i imionami, data ślubu, powitanie, sekcja wspólnego albumu Google Drive, trzy lokalizacje z kartami, interaktywną mapą i trasą z kościoła do Hotelu Boss |
+| `/plan-wesela`     | Plan wesela   | Elegancka, naprzemienna oś czasu z 8 punktami programu (godzina ceremonii 15:00, pozostałe do uzupełnienia)                                                                    |
+| `/menu`            | Menu          | 7 kategorii (Przystawki, Obiad, Dania gorące, Zimna płyta, Desery, Tort, Napoje) z eleganckimi miejscami na dania                                                              |
+| `/alkohole`        | Alkohole      | 7 kategorii (Wódki, Wina białe, Wina czerwone, Wina musujące, Whisky, Piwo, Drinki i koktajle) w formie kart                                                                   |
+| `/lokalizacje`     | Lokalizacje   | Kościół Świętego Kazimierza w Pruszkowie, Hotel Boss, Stary Młyn — rozbudowane karty, nawigacja Google Maps, trasa z kościoła do Hotelu Boss, duża mapa z zakładkami           |
+| dowolny inny adres | 404           | Przyjazna strona „Ta ścieżka prowadzi donikąd” z powrotem na stronę główną                                                                                                     |
 
 Wspólne elementy:
 
@@ -120,7 +120,7 @@ src/
     core/
       services/seo.service.ts   tytuł, opis, canonical, Open Graph dla każdej podstrony
       utils/date.util.ts        polskie formatowanie daty ślubu
-      utils/map.util.ts         budowa adresów Google Maps (mapa + nawigacja)
+      utils/map.util.ts         budowa adresów Google Maps (mapa, nawigacja, trasy)
 
     components/          sekcje funkcjonalne stron
       hero/              ekran powitalny na stronie głównej
@@ -135,6 +135,7 @@ src/
 
     shared/
       components/        header, footer, location-card, page-hero, section-title,
+                         route-links (trasy między lokalizacjami),
                          icon (własne ikony SVG), botanical-sprig (dekoracje)
       directives/reveal.directive.ts   animacja pojawiania się przy przewijaniu
 ```
@@ -161,13 +162,13 @@ site: {
 },
 couple: { firstName: 'Ania', secondName: 'Paweł' },
 wedding: {
-  date: null,                    // np. '2027-06-12T15:00:00'
+  date: '2027-04-17T15:00:00',   // data i godzina ślubu (ISO); null → dateFallback
   dateFallback: 'Data ślubu wkrótce',
   city: 'Pruszków',
 },
 ```
 
-- **Data ślubu** pojawia się w hero, stopce, menu mobilnym, na planie wesela i w opisach SEO. Gdy `date` ma wartość `null` (lub jest niepoprawna), wszędzie wyświetla się `dateFallback`. Po wpisaniu daty w formacie ISO (np. `'2027-06-12T15:00:00'`) zostanie ona sformatowana po polsku: „12 czerwca 2027”.
+- **Data ślubu** jest ustawiona na 17 kwietnia 2027, godzina 15:00 (`wedding.date`). Pojawia się w hero, stopce, menu mobilnym i na planie wesela. Gdy `date` ma wartość `null` (lub jest niepoprawna), wszędzie wyświetla się `dateFallback`. Data w formacie ISO jest formatowana po polsku: „17 kwietnia 2027”.
 - Jeśli zmienisz domenę publikacji, zaktualizuj `site.siteUrl` **oraz** adresy w `src/index.html` (canonical, Open Graph), `public/robots.txt` i `public/sitemap.xml` (szczegóły w sekcji [Wdrożenie](#wdrożenie-na-hosting-statyczny)).
 - Tytuły i opisy podstron dla wyszukiwarek znajdują się w sekcji `seo` na końcu pliku (obiekt `home`, `plan`, `menu`, `alcohols`, `locations`, `notFound`).
 
@@ -220,29 +221,50 @@ Każda lokalizacja to obiekt w tablicy `locations`:
   shortName: 'Kościół św. Kazimierza', // krótka nazwa na zakładce mapy
   address: null,                  // np. 'ul. Józefa Ignacego Kraszewskiego 23, 05-803 Pruszków'
   timeLabel: 'Ceremonia',         // null ukrywa wiersz z godziną
-  time: null,                     // np. '15:00'
+  time: '15:00',                  // null → „godzina wkrótce”
   details: null,                  // dowolny opis; null → placeholder
   image: ...,
   mapQuery: 'Kościół Świętego Kazimierza w Pruszkowie', // zapytanie do Google Maps
   ctaLabel: 'Nawiguj do kościoła',
-  photoNote: 'Zdjęcie poglądowe', // ustaw null po podmianie zdjęcia
+  photoNote: 'Fot. Marcin Ziółkowski · CC BY-SA 4.0', // podpis na zdjęciu; null go ukrywa
+  photoNoteUrl:
+    'https://commons.wikimedia.org/wiki/File:Parafia_%C5%9Bw._Kazimierza_w_Pruszkowie.jpg', // link do źródła; null = zwykły tekst
 },
 ```
 
 - **Adres** (`address`): gdy `null`, w karcie i na mapie pojawia się „Adres podamy wkrótce”. Gdy go uzupełnisz, stanie się on także zapytaniem do mapy (ma pierwszeństwo przed `mapQuery`) i zniknie oznaczenie „wkrótce”.
-- **Godzina** (`time`): gdy `null`, pojawia się „godzina wkrótce” (dla lokalizacji z ustawionym `timeLabel`).
+- **Godzina** (`time`): dla kościoła ustawiono `15:00` (ceremonia). Gdy wartość to `null`, pojawia się „godzina wkrótce” (dla lokalizacji z ustawionym `timeLabel`).
+- **Zdjęcie i podpis** (`photoNote`, `photoNoteUrl`): plakietka w rogu zdjęcia. Dla Hotelu Boss i Starego Młyna to „Zdjęcie poglądowe” (bez linku). Kościół ma zdjęcie z Wikimedia Commons z atrybucją i linkiem do źródła — szczegóły w sekcji [Zdjęcia, fonty i licencje](#zdjęcia-fonty-i-licencje). Po podmianie zdjęcia na własne ustaw oba pola na `null`.
 - **Informacje** (`details`): dla Hotelu Boss i Starego Młyna `null` pokazuje neutralny placeholder („Informacje o przyjęciu pojawią się wkrótce.” / „Informacje o tym miejscu pojawią się wkrótce.”). Dla kościoła (`kind: 'church'`) wiersz opisu jest ukryty, dopóki go nie ustawisz.
 - **Mapa**: nie używamy ręcznie wpisanych współrzędnych. Mapa i przycisk nawigacji korzystają z zapytania tekstowego kierowanego do Google Maps (`mapQuery` lub pełny adres, jeśli podany). Dzięki temu nic nie trzeba liczyć — wystarczy poprawna nazwa/adres. Po uzupełnieniu adresu mapa będzie wskazywać dokładny punkt.
 - Trzy karty lokalizacji wyświetlają się na stronie głównej (sekcja `homeLocations` + `locations`) i na podstronie `/lokalizacje` (szerszy, naprzemienny układ).
 
-### 5. Plan wesela (harmonogram)
+### 5. Trasy między lokalizacjami
+
+Tablica `routes` definiuje proponowane trasy dojazdu (np. z kościoła na salę). Wyświetlają się one nad mapą w sekcji „Zaplanujcie dojazd” na stronie głównej oraz nad mapą na podstronie `/lokalizacje`.
+
+```ts
+routes: [
+  {
+    id: 'kosciol-hotel-boss',
+    label: 'Przejazd z ceremonii na przyjęcie',
+    originId: 'kosciol',          // id lokalizacji początkowej (z tablicy locations)
+    destinationId: 'hotel-boss',  // id lokalizacji docelowej (z tablicy locations)
+  },
+],
+```
+
+- Przycisk „Wyznacz trasę” otwiera Google Maps w nowej karcie z ustawionym punktem startowym i docelowym (adres lokalizacji, jeśli podany, w przeciwnym razie `mapQuery`).
+- Możesz dodać kolejne trasy (nowy unikalny `id`) lub usunąć wpis — wystarczy, że `originId` i `destinationId` odpowiadają wpisom w `locations`.
+
+### 6. Plan wesela (harmonogram)
 
 Tablica `schedule` zawiera punkty dnia:
 
 ```ts
 {
   id: 'ceremonia',
-  time: null,                   // np. '15:00'; null → „Godzina wkrótce”
+  time: '15:00',                // null → „Godzina wkrótce”
   title: 'Ceremonia ślubna',
   description: 'Wymiana przysiąg i obrączek w kościele.', // opcjonalnie: null
   icon: 'rings',                // rings | car | sparkles | dinner | heart | music | cake | crown
@@ -310,7 +332,7 @@ buildImage(
 );
 ```
 
-Aby podmienić zdjęcie: przygotuj pliki WebP w kilku szerokościach, wrzuć do `public/images/` i zaktualizuj odpowiednie pole w `wedding.config.ts` (nazwę, szerokości, wymiary, `alt`). Dla zdjęć poglądowych lokalizacji ustaw też `photoNote: null`, aby ukryć plakietkę „Zdjęcie poglądowe”.
+Aby podmienić zdjęcie: przygotuj pliki WebP w kilku szerokościach, wrzuć do `public/images/` i zaktualizuj odpowiednie pole w `wedding.config.ts` (nazwę, szerokości, wymiary, `alt`). Dla lokalizacji ustaw też `photoNote: null` i `photoNoteUrl: null`, aby ukryć plakietkę z podpisem lub atrybucją. Wyjątek: zdjęcie kościoła z Wikimedia Commons ma licencję CC BY-SA 4.0 — dopóki go nie podmienisz, zachowaj atrybucję (albo zastąp je własną fotografią i wtedy usuń podpis).
 
 Obrazek `public/images/og-cover.jpg` (1200×630) to podgląd strony w mediach społecznościowych. Możesz go podmienić na własną grafikę (zachowaj proporcje 1200×630).
 
@@ -322,17 +344,17 @@ Pozycje menu (etykiety, kolejność, numery `01`–`05`) znajdują się w `src/a
 
 ## Lista rzeczy do uzupełnienia
 
-Domyślnie strona używa wyłącznie danych przykładowych i placeholderów. Przed publikacją uzupełnij:
+Część danych jest już uzupełniona (data i godzina ślubu, godzina ceremonii, trasa z kościoła do Hotelu Boss, zdjęcie kościoła). Przed publikacją uzupełnij lub potwierdź:
 
-- [ ] **Data ślubu** — `wedding.date` (obecnie `null` → „Data ślubu wkrótce”).
+- [ ] **Data ślubu** — ustawiona: 17 kwietnia 2027, godzina 15:00 (`wedding.date: '2027-04-17T15:00:00'`). Zmień, jeśli termin się przesunie.
 - [ ] **Link do albumu Google Drive** — `photoAlbum.url` (obecnie `.../TWOJ_ID_FOLDERU`); upewnij się, że uprawnienia to „Każdy z linkiem może edytować”.
 - [ ] **Adresy lokalizacji** — `address` dla kościoła, Hotelu Boss i Starego Młyna (obecnie `null` → „Adres podamy wkrótce”).
-- [ ] **Godziny** — `time` przy lokalizacjach (ceremonia, przyjęcie) oraz w każdym punkcie `schedule` (obecnie `null` → „Godzina wkrótce” / „godzina wkrótce”).
+- [ ] **Godziny** — ceremonia ma ustawione `15:00`; uzupełnij godzinę przyjęcia (`locations` dla Hotelu Boss) oraz godziny pozostałych punktów `schedule` (obecnie `null` → „Godzina wkrótce” / „godzina wkrótce”).
 - [ ] **Informacje o przyjęciu i Starym Młynie** — `details` w obu lokalizacjach (obecnie placeholdery).
 - [ ] **Opisy punktów planu** — przykładowe, krótkie opisy w `schedule`; dostosuj do rzeczywistego przebiegu dnia.
 - [ ] **Dania w menu** — dodaj pozycje do `items` w `menuCategories` (obecnie puste tablice).
 - [ ] **Alkohole** — dodaj pozycje do `items` w `alcoholCategories` (obecnie puste tablice).
-- [ ] **Własne zdjęcia** — wszystkie zdjęcia to darmowe materiały poglądowe z Unsplash; podmień je na własne (zwłaszcza zdjęcia kościoła, sali i Starego Młyna) i usuń `photoNote`.
+- [ ] **Własne zdjęcia** — zdjęcie kościoła pochodzi z Wikimedia Commons (Marcin Ziółkowski, CC BY-SA 4.0) i ma widoczną atrybucję; pozostałe zdjęcia to materiały poglądowe z Unsplash. Podmień je na własne (zwłaszcza zdjęcia sali i Starego Młyna), a przy kościele usuń `photoNote` i `photoNoteUrl` dopiero po podmianie.
 - [ ] **Domena** — jeśli publikujesz pod innym adresem niż `https://slub-ani-i-pawla.pl`, zaktualizuj `site.siteUrl`, `src/index.html`, `public/robots.txt`, `public/sitemap.xml` i `public/images/og-cover.jpg` (jeśli chcesz własny podgląd).
 - [ ] **Teksty** — przejrzyj `welcome`, `photoAlbum`, `pages.*`, `homeLocations`, opis hero, SEO i stopkę, czy odpowiadają Waszemu stylowi.
 
@@ -460,9 +482,9 @@ GitHub Pages nie obsługuje przekierowań SPA w prosty sposób — skopiuj `inde
 
 ## Zdjęcia, fonty i licencje
 
-### Zdjęcia poglądowe (Unsplash)
+### Zdjęcia (Unsplash i Wikimedia Commons)
 
-Wszystkie zdjęcia w `public/images/` to **materiały poglądowe** pobrane z [Unsplash](https://unsplash.com) i przekonwertowane do WebP. Nie przedstawiają Ani i Pawła ani rzeczywistych miejsc wesela — przed publikacją podmień je na własne (lub inne zdjęcia zgodne z licencją Unsplash).
+Większość zdjęć w `public/images/` to **materiały poglądowe** pobrane z [Unsplash](https://unsplash.com) i przekonwertowane do WebP. Nie przedstawiają Ani i Pawła ani rzeczywistych miejsc wesela (wyjątkiem jest zdjęcie kościoła opisane poniżej) — przed publikacją podmień je na własne (lub inne zdjęcia zgodne z licencją Unsplash).
 
 | Pliki w `public/images/`                          | Źródło (Unsplash, ID zdjęcia)      |
 | ------------------------------------------------- | ---------------------------------- |
@@ -475,11 +497,21 @@ Wszystkie zdjęcia w `public/images/` to **materiały poglądowe** pobrane z [Un
 | `header-menu-*`                                   | `photo-1773005695304-97e7dbf5ff15` |
 | `header-alcohols-*`                               | `photo-1770135005669-0094609c733e` |
 | `header-locations-*`                              | `photo-1520854221256-17451cc331bf` |
-| `location-church-*`                               | `photo-1788550439605-8793f4c528d4` |
 | `location-hotel-*`                                | `photo-1761110787206-2cc164e4913c` |
 | `location-mill-*`                                 | `photo-1780337092284-3d0890cf8639` |
 
 Pełny adres źródła każdego zdjęcia to `https://images.unsplash.com/photo-{ID}`. Licencja Unsplash pozwala na darmowe używanie zdjęć (również komercyjne) bez obowiązku podawania autora; szczegóły: [unsplash.com/license](https://unsplash.com/license).
+
+### Zdjęcie kościoła (Wikimedia Commons)
+
+Zdjęcie `location-church-*` (karta kościoła na stronie głównej i podstronie `/lokalizacje`) przedstawia rzeczywisty Kościół Świętego Kazimierza w Pruszkowie i pochodzi z Wikimedia Commons:
+
+- **Autor:** Marcin Ziółkowski,
+- **Źródło:** [File:Parafia św. Kazimierza w Pruszkowie.jpg](https://commons.wikimedia.org/wiki/File:Parafia_%C5%9Bw._Kazimierza_w_Pruszkowie.jpg),
+- **Licencja:** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.pl),
+- **Zmiany:** kadr przycięty do proporcji 4:3, przeskalowany do szerokości 520, 840 i 1100 px oraz zapisany w formacie WebP.
+
+Pliki `location-church-*` są utworami zależnymi i również podlegają licencji CC BY-SA 4.0. Atrybucja jest widoczna na karcie lokalizacji — plakietka `photoNote` („Fot. Marcin Ziółkowski · CC BY-SA 4.0”) linkuje do źródła (`photoNoteUrl`). Jeśli podmienisz zdjęcie na własne, ustaw `photoNote: null` i `photoNoteUrl: null`.
 
 Ikony SVG (w `src/app/shared/components/icon/icon.ts`), favicony, ikony PWA oraz dekoracyjne gałązki oliwne zostały narysowane specjalnie na potrzeby tego projektu.
 

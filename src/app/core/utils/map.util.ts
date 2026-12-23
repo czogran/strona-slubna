@@ -1,11 +1,45 @@
-import { WeddingLocation } from '../../models/wedding.models';
+import {
+  ResolvedWeddingRoute,
+  WeddingLocation,
+  WeddingRoute,
+} from '../../models/wedding.models';
 
 export function buildGoogleMapsEmbedUrl(query: string): string {
   return `https://www.google.com/maps?q=${encodeURIComponent(query)}&z=14&hl=pl&output=embed`;
 }
 
-export function buildGoogleMapsDirectionsUrl(destination: string): string {
-  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}`;
+export function buildGoogleMapsDirectionsUrl(destination: string, origin?: string): string {
+  const originParam = origin?.trim() ? `&origin=${encodeURIComponent(origin.trim())}` : '';
+  return `https://www.google.com/maps/dir/?api=1${originParam}&destination=${encodeURIComponent(destination)}`;
+}
+
+/** Zamienia konfigurację tras na nazwy lokalizacji i gotowe linki do Google Maps. */
+export function resolveWeddingRoutes(
+  routes: WeddingRoute[],
+  locations: WeddingLocation[],
+): ResolvedWeddingRoute[] {
+  return routes.flatMap((route) => {
+    const origin = locations.find((loc) => loc.id === route.originId);
+    const destination = locations.find((loc) => loc.id === route.destinationId);
+
+    if (!origin || !destination) {
+      return [];
+    }
+
+    return [
+      {
+        ...route,
+        originName: origin.name,
+        originShortName: origin.shortName,
+        destinationName: destination.name,
+        destinationShortName: destination.shortName,
+        url: buildGoogleMapsDirectionsUrl(
+          getLocationMapQuery(destination),
+          getLocationMapQuery(origin),
+        ),
+      },
+    ];
+  });
 }
 
 /** Zwraca zapytanie do mapy: pełny adres, jeśli podany, w przeciwnym razie mapQuery. */

@@ -1,0 +1,38 @@
+@if (routes.length) {
+  <ul class="route-list" aria-label="Proponowane trasy dojazdu">
+    @for (route of routes; track route.id) {
+      <li class="route-card">
+        <span class="route-card__icon" aria-hidden="true">
+          <app-icon name="navigation" [size]="18" />
+        </span>
+
+        <div class="route-card__body">
+          <span class="route-card__label">{{ route.label }}</span>
+          <p class="route-card__path">
+            <span>{{ route.originShortName }}</span>
+            <app-icon name="arrow-right" [size]="16" />
+            <span>{{ route.destinationShortName }}</span>
+          </p>
+        </div>
+
+        <a
+          class="btn btn--ghost btn--sm route-card__link"
+          [href]="route.url"
+          target="_blank"
+          rel="noopener noreferrer"
+          [attr.aria-label]="
+            'Wyznacz trasę: ' +
+            route.originName +
+            ' → ' +
+            route.destinationName +
+            ' (otworzy się w nowej karcie w Google Maps)'
+          "
+        >
+          <app-icon name="map" [size]="15" />
+          Wyznacz trasę
+          <app-icon name="external" [size]="13" />
+        </a>
+      </li>
+    }
+  </ul>
+}
