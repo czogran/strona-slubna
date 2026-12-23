@@ -187,10 +187,11 @@ export const WEDDING_CONFIG: WeddingConfig = {
       eyebrow: 'Lokalizacja',
       name: 'Stary Młyn',
       shortName: 'Stary Młyn',
-      address: null,
+      // Ten sam adres co Hotel Boss — Stary Młyn jest po drugiej stronie ulicy.
+      address: 'ul. Żwanowiecka 20, 04-849 Warszawa',
       timeLabel: null,
       time: null,
-      details: null,
+      details: 'Stary Młyn znajduje się po drugiej stronie ulicy od Hotelu Boss.',
       image: buildImage(
         'location-mill',
         [520, 840, 1100],

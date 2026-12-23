@@ -232,11 +232,11 @@ Każda lokalizacja to obiekt w tablicy `locations`:
 },
 ```
 
-- **Adres** (`address`): gdy `null`, w karcie i na mapie pojawia się „Adres podamy wkrótce”. Gdy go uzupełnisz, stanie się on także zapytaniem do mapy (ma pierwszeństwo przed `mapQuery`) i zniknie oznaczenie „wkrótce”. Dla Hotelu Boss ustawiono `ul. Żwanowiecka 20, 04-849 Warszawa` — ten sam adres obowiązuje dla sali przyjęć.
+- **Adres** (`address`): gdy `null`, w karcie i na mapie pojawia się „Adres podamy wkrótce”. Gdy go uzupełnisz, stanie się on także zapytaniem do mapy (ma pierwszeństwo przed `mapQuery`) i zniknie oznaczenie „wkrótce”. Dla Hotelu Boss oraz Starego Młyna ustawiono `ul. Żwanowiecka 20, 04-849 Warszawa` — Stary Młyn znajduje się po drugiej stronie ulicy od Hotelu Boss (adres obowiązuje więc salę przyjęć i Stary Młyn). Kościół nadal ma `null`.
 - **Godzina** (`time`): dla kościoła ustawiono `15:00` (ceremonia). Gdy wartość to `null`, pojawia się „godzina wkrótce” (dla lokalizacji z ustawionym `timeLabel`).
 - **Strona miejsca** (`websiteUrl`, `websiteLabel`): opcjonalny link otwierany w nowej karcie, widoczny pod przyciskami na karcie lokalizacji oraz w panelu dużej mapy. Hotel Boss ma ustawione `https://www.hotelboss.pl/` z etykietą „Strona Hotelu Boss”. Dla pozostałych lokalizacji wartość to `null`, więc link się nie pojawia.
 - **Zdjęcie i podpis** (`photoNote`): plakietka w rogu zdjęcia. Kościół ma atrybucję zdjęcia z Wikimedia Commons („Fot. Marcin Ziółkowski · CC BY-SA 4.0”), a Hotel Boss i Stary Młyn mają zdjęcia bez podpisu (`null`) — szczegóły w sekcji [Zdjęcia, fonty i licencje](#zdjęcia-fonty-i-licencje). Po podmianie zdjęcia na własne ustaw pole na `null`.
-- **Informacje** (`details`): dla Hotelu Boss i Starego Młyna `null` pokazuje neutralny placeholder („Informacje o przyjęciu pojawią się wkrótce.” / „Informacje o tym miejscu pojawią się wkrótce.”). Dla kościoła (`kind: 'church'`) wiersz opisu jest ukryty, dopóki go nie ustawisz.
+- **Informacje** (`details`): dla Starego Młyna ustawiono „Stary Młyn znajduje się po drugiej stronie ulicy od Hotelu Boss.”. Dla Hotelu Boss `null` pokazuje neutralny placeholder („Informacje o przyjęciu pojawią się wkrótce.”). Dla kościoła (`kind: 'church'`) wiersz opisu jest ukryty, dopóki go nie ustawisz.
 - **Mapa**: nie używamy ręcznie wpisanych współrzędnych. Mapa i przycisk nawigacji korzystają z zapytania tekstowego kierowanego do Google Maps (`mapQuery` lub pełny adres, jeśli podany). Dzięki temu nic nie trzeba liczyć — wystarczy poprawna nazwa/adres. Po uzupełnieniu adresu mapa będzie wskazywać dokładny punkt.
 - Trzy karty lokalizacji wyświetlają się na stronie głównej (sekcja `homeLocations` + `locations`) i na podstronie `/lokalizacje` (szerszy, naprzemienny układ).
 
@@ -351,9 +351,9 @@ Część danych jest już uzupełniona (data i godzina ślubu, godzina ceremonii
 
 - [ ] **Data ślubu** — ustawiona: 17 kwietnia 2027, godzina 15:00 (`wedding.date: '2027-04-17T15:00:00'`). Zmień, jeśli termin się przesunie.
 - [ ] **Link do albumu Google Drive** — `photoAlbum.url` (obecnie `.../TWOJ_ID_FOLDERU`); upewnij się, że uprawnienia to „Każdy z linkiem może edytować”.
-- [ ] **Adresy lokalizacji** — Hotel Boss ma ustawiony `ul. Żwanowiecka 20, 04-849 Warszawa`; uzupełnij `address` dla kościoła i Starego Młyna (obecnie `null` → „Adres podamy wkrótce”).
+- [ ] **Adresy lokalizacji** — Hotel Boss i Stary Młyn mają ustawiony `ul. Żwanowiecka 20, 04-849 Warszawa` (Stary Młyn jest po drugiej stronie ulicy); uzupełnij `address` dla kościoła (obecnie `null` → „Adres podamy wkrótce”).
 - [ ] **Godziny** — ceremonia ma ustawione `15:00`; uzupełnij godzinę przyjęcia (`locations` dla Hotelu Boss) oraz godziny pozostałych punktów `schedule` (obecnie `null` → „Godzina wkrótce” / „godzina wkrótce”).
-- [ ] **Informacje o przyjęciu i Starym Młynie** — `details` w obu lokalizacjach (obecnie placeholdery).
+- [ ] **Informacje o przyjęciu** — `details` dla Hotelu Boss (obecnie placeholder); Stary Młyn ma już krótką notkę o położeniu po drugiej stronie ulicy.
 - [ ] **Opisy punktów planu** — przykładowe, krótkie opisy w `schedule`; dostosuj do rzeczywistego przebiegu dnia.
 - [ ] **Dania w menu** — dodaj pozycje do `items` w `menuCategories` (obecnie puste tablice).
 - [ ] **Alkohole** — dodaj pozycje do `items` w `alcoholCategories` (obecnie puste tablice).
