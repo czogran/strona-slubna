@@ -124,9 +124,9 @@ export const WEDDING_CONFIG: WeddingConfig = {
    * - time: godzina, np. '15:00', lub null.
    * - mapQuery: zapytanie do Google Maps. Po uzupełnieniu adresu możesz
    *   wpisać tutaj pełny adres, aby mapa wskazywała dokładny punkt.
-   * - photoNote / photoNoteUrl: podpis na zdjęciu i opcjonalny link do jego źródła.
-   *   Ustaw null po podmianie zdjęcia na własne (dla zdjęcia z licencją CC trzeba
-   *   zachować atrybucję albo zastąpić je własną fotografią).
+   * - photoNote: podpis na zdjęciu (np. atrybucja). Ustaw null po podmianie zdjęcia
+   *   na własne. Przy zdjęciu z licencją CC trzeba zachować atrybucję albo zastąpić
+   *   je własną fotografią.
    */
   locations: [
     {
@@ -151,8 +151,6 @@ export const WEDDING_CONFIG: WeddingConfig = {
       mapQuery: 'Kościół Świętego Kazimierza w Pruszkowie',
       ctaLabel: 'Nawiguj do kościoła',
       photoNote: 'Fot. Marcin Ziółkowski · CC BY-SA 4.0',
-      photoNoteUrl:
-        'https://commons.wikimedia.org/wiki/File:Parafia_%C5%9Bw._Kazimierza_w_Pruszkowie.jpg',
     },
     {
       id: 'hotel-boss',
@@ -176,7 +174,6 @@ export const WEDDING_CONFIG: WeddingConfig = {
       mapQuery: 'Hotel Boss',
       ctaLabel: 'Nawiguj do Hotelu Boss',
       photoNote: 'Zdjęcie poglądowe',
-      photoNoteUrl: null,
     },
     {
       id: 'stary-mlyn',
@@ -200,7 +197,6 @@ export const WEDDING_CONFIG: WeddingConfig = {
       mapQuery: 'Stary Młyn',
       ctaLabel: 'Nawiguj do Starego Młyna',
       photoNote: 'Zdjęcie poglądowe',
-      photoNoteUrl: null,
     },
   ],
 

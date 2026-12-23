@@ -227,14 +227,12 @@ Każda lokalizacja to obiekt w tablicy `locations`:
   mapQuery: 'Kościół Świętego Kazimierza w Pruszkowie', // zapytanie do Google Maps
   ctaLabel: 'Nawiguj do kościoła',
   photoNote: 'Fot. Marcin Ziółkowski · CC BY-SA 4.0', // podpis na zdjęciu; null go ukrywa
-  photoNoteUrl:
-    'https://commons.wikimedia.org/wiki/File:Parafia_%C5%9Bw._Kazimierza_w_Pruszkowie.jpg', // link do źródła; null = zwykły tekst
 },
 ```
 
 - **Adres** (`address`): gdy `null`, w karcie i na mapie pojawia się „Adres podamy wkrótce”. Gdy go uzupełnisz, stanie się on także zapytaniem do mapy (ma pierwszeństwo przed `mapQuery`) i zniknie oznaczenie „wkrótce”.
 - **Godzina** (`time`): dla kościoła ustawiono `15:00` (ceremonia). Gdy wartość to `null`, pojawia się „godzina wkrótce” (dla lokalizacji z ustawionym `timeLabel`).
-- **Zdjęcie i podpis** (`photoNote`, `photoNoteUrl`): plakietka w rogu zdjęcia. Dla Hotelu Boss i Starego Młyna to „Zdjęcie poglądowe” (bez linku). Kościół ma zdjęcie z Wikimedia Commons z atrybucją i linkiem do źródła — szczegóły w sekcji [Zdjęcia, fonty i licencje](#zdjęcia-fonty-i-licencje). Po podmianie zdjęcia na własne ustaw oba pola na `null`.
+- **Zdjęcie i podpis** (`photoNote`): plakietka w rogu zdjęcia. Dla Hotelu Boss i Starego Młyna to „Zdjęcie poglądowe”, a dla kościoła atrybucja zdjęcia z Wikimedia Commons — szczegóły w sekcji [Zdjęcia, fonty i licencje](#zdjęcia-fonty-i-licencje). Po podmianie zdjęcia na własne ustaw pole na `null`.
 - **Informacje** (`details`): dla Hotelu Boss i Starego Młyna `null` pokazuje neutralny placeholder („Informacje o przyjęciu pojawią się wkrótce.” / „Informacje o tym miejscu pojawią się wkrótce.”). Dla kościoła (`kind: 'church'`) wiersz opisu jest ukryty, dopóki go nie ustawisz.
 - **Mapa**: nie używamy ręcznie wpisanych współrzędnych. Mapa i przycisk nawigacji korzystają z zapytania tekstowego kierowanego do Google Maps (`mapQuery` lub pełny adres, jeśli podany). Dzięki temu nic nie trzeba liczyć — wystarczy poprawna nazwa/adres. Po uzupełnieniu adresu mapa będzie wskazywać dokładny punkt.
 - Trzy karty lokalizacji wyświetlają się na stronie głównej (sekcja `homeLocations` + `locations`) i na podstronie `/lokalizacje` (szerszy, naprzemienny układ).
@@ -332,7 +330,7 @@ buildImage(
 );
 ```
 
-Aby podmienić zdjęcie: przygotuj pliki WebP w kilku szerokościach, wrzuć do `public/images/` i zaktualizuj odpowiednie pole w `wedding.config.ts` (nazwę, szerokości, wymiary, `alt`). Dla lokalizacji ustaw też `photoNote: null` i `photoNoteUrl: null`, aby ukryć plakietkę z podpisem lub atrybucją. Wyjątek: zdjęcie kościoła z Wikimedia Commons ma licencję CC BY-SA 4.0 — dopóki go nie podmienisz, zachowaj atrybucję (albo zastąp je własną fotografią i wtedy usuń podpis).
+Aby podmienić zdjęcie: przygotuj pliki WebP w kilku szerokościach, wrzuć do `public/images/` i zaktualizuj odpowiednie pole w `wedding.config.ts` (nazwę, szerokości, wymiary, `alt`). Dla lokalizacji ustaw też `photoNote: null`, aby ukryć plakietkę z podpisem lub atrybucją. Wyjątek: zdjęcie kościoła z Wikimedia Commons ma licencję CC BY-SA 4.0 — dopóki go nie podmienisz, zachowaj atrybucję (albo zastąp je własną fotografią i wtedy usuń podpis).
 
 Obrazek `public/images/og-cover.jpg` (1200×630) to podgląd strony w mediach społecznościowych. Możesz go podmienić na własną grafikę (zachowaj proporcje 1200×630).
 
@@ -354,7 +352,7 @@ Część danych jest już uzupełniona (data i godzina ślubu, godzina ceremonii
 - [ ] **Opisy punktów planu** — przykładowe, krótkie opisy w `schedule`; dostosuj do rzeczywistego przebiegu dnia.
 - [ ] **Dania w menu** — dodaj pozycje do `items` w `menuCategories` (obecnie puste tablice).
 - [ ] **Alkohole** — dodaj pozycje do `items` w `alcoholCategories` (obecnie puste tablice).
-- [ ] **Własne zdjęcia** — zdjęcie kościoła pochodzi z Wikimedia Commons (Marcin Ziółkowski, CC BY-SA 4.0) i ma widoczną atrybucję; pozostałe zdjęcia to materiały poglądowe z Unsplash. Podmień je na własne (zwłaszcza zdjęcia sali i Starego Młyna), a przy kościele usuń `photoNote` i `photoNoteUrl` dopiero po podmianie.
+- [ ] **Własne zdjęcia** — zdjęcie kościoła pochodzi z Wikimedia Commons (Marcin Ziółkowski, CC BY-SA 4.0) i ma widoczną atrybucję; pozostałe zdjęcia to materiały poglądowe z Unsplash. Podmień je na własne (zwłaszcza zdjęcia sali i Starego Młyna), a przy kościele usuń `photoNote` dopiero po podmianie.
 - [ ] **Domena** — jeśli publikujesz pod innym adresem niż `https://slub-ani-i-pawla.pl`, zaktualizuj `site.siteUrl`, `src/index.html`, `public/robots.txt`, `public/sitemap.xml` i `public/images/og-cover.jpg` (jeśli chcesz własny podgląd).
 - [ ] **Teksty** — przejrzyj `welcome`, `photoAlbum`, `pages.*`, `homeLocations`, opis hero, SEO i stopkę, czy odpowiadają Waszemu stylowi.
 
@@ -511,7 +509,7 @@ Zdjęcie `location-church-*` (karta kościoła na stronie głównej i podstronie
 - **Licencja:** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.pl),
 - **Zmiany:** kadr przycięty do proporcji 4:3, przeskalowany do szerokości 520, 840 i 1100 px oraz zapisany w formacie WebP.
 
-Pliki `location-church-*` są utworami zależnymi i również podlegają licencji CC BY-SA 4.0. Atrybucja jest widoczna na karcie lokalizacji — plakietka `photoNote` („Fot. Marcin Ziółkowski · CC BY-SA 4.0”) linkuje do źródła (`photoNoteUrl`). Jeśli podmienisz zdjęcie na własne, ustaw `photoNote: null` i `photoNoteUrl: null`.
+Pliki `location-church-*` są utworami zależnymi i również podlegają licencji CC BY-SA 4.0. Atrybucja jest widoczna na karcie lokalizacji jako plakietka `photoNote` („Fot. Marcin Ziółkowski · CC BY-SA 4.0”). Jeśli podmienisz zdjęcie na własne, ustaw `photoNote: null`.
 
 Ikony SVG (w `src/app/shared/components/icon/icon.ts`), favicony, ikony PWA oraz dekoracyjne gałązki oliwne zostały narysowane specjalnie na potrzeby tego projektu.
 

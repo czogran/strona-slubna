@@ -61,28 +61,6 @@
   text-transform: uppercase;
 }
 
-.loc-card__photo-note a {
-  display: inline-block;
-  padding: 3px 0;
-  color: inherit;
-  text-decoration: underline;
-  text-decoration-color: rgba(216, 189, 146, 0.6);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-  transition: color 0.3s var(--ease);
-}
-
-.loc-card__photo-note a:hover,
-.loc-card__photo-note a:focus-visible {
-  color: var(--gold-soft);
-}
-
-.loc-card__photo-note a:focus-visible {
-  outline: 2px solid var(--gold-soft);
-  outline-offset: 3px;
-  border-radius: 3px;
-}
-
 .loc-card__body {
   display: flex;
   flex: 1;

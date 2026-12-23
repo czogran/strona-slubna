@@ -95,8 +95,6 @@ export interface WeddingLocation {
   ctaLabel: string;
   /** Np. "Zdjęcie poglądowe" lub atrybucja zdjęcia — usuń po podmianie zdjęcia na własne. */
   photoNote: string | null;
-  /** Opcjonalny link do źródła zdjęcia (np. Wikimedia Commons); null renderuje samą etykietę. */
-  photoNoteUrl: string | null;
 }
 
 /** Proponowana trasa między dwiema lokalizacjami (np. z kościoła na salę). */

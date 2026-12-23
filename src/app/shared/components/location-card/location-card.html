@@ -12,22 +12,7 @@
       decoding="async"
     />
     @if (location().photoNote) {
-      <figcaption class="loc-card__photo-note">
-        @if (location().photoNoteUrl) {
-          <a
-            [href]="location().photoNoteUrl"
-            target="_blank"
-            rel="noopener noreferrer license"
-            [attr.aria-label]="
-              location().photoNote + ' — źródło zdjęcia (otworzy się w nowej karcie)'
-            "
-          >
-            {{ location().photoNote }}
-          </a>
-        } @else {
-          {{ location().photoNote }}
-        }
-      </figcaption>
+      <figcaption class="loc-card__photo-note">{{ location().photoNote }}</figcaption>
     }
   </figure>
 
