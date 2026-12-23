@@ -357,7 +357,7 @@ Część danych jest już uzupełniona (data i godzina ślubu, godzina ceremonii
 - [ ] **Opisy punktów planu** — przykładowe, krótkie opisy w `schedule`; dostosuj do rzeczywistego przebiegu dnia.
 - [ ] **Dania w menu** — dodaj pozycje do `items` w `menuCategories` (obecnie puste tablice).
 - [ ] **Alkohole** — dodaj pozycje do `items` w `alcoholCategories` (obecnie puste tablice).
-- [ ] **Zdjęcia** — kościół: Wikimedia Commons (Marcin Ziółkowski, CC BY-SA 4.0, z widoczną atrybucją); Hotel Boss i Stary Młyn: zdjęcia z materiałów hotelu (szczegóły i źródła w sekcji [Zdjęcia, fonty i licencje](#zdjęcia-fonty-i-licencje)); pozostałe zdjęcia to materiały poglądowe z Unsplash. Przed publikacją warto podmienić zdjęcia poglądowe i ustalić prawa do zdjęć hotelu (albo zastąpić je własnymi). Przy kościele usuń `photoNote` dopiero po podmianie zdjęcia.
+- [ ] **Zdjęcia** — powitanie i sekcja wspólnego albumu: prywatne zdjęcia Ani i Pawła; kościół: Wikimedia Commons (Marcin Ziółkowski, CC BY-SA 4.0, z widoczną atrybucją); Hotel Boss i Stary Młyn: zdjęcia z materiałów hotelu (szczegóły i źródła w sekcji [Zdjęcia, fonty i licencje](#zdjęcia-fonty-i-licencje)); pozostałe (hero, obrączki, zimne ognie, nagłówki podstron, `og-cover.jpg`) to materiały poglądowe z Unsplash. Przed publikacją warto podmienić pozostałe zdjęcia poglądowe i ustalić prawa do zdjęć hotelu (albo zastąpić je własnymi). Przy kościele usuń `photoNote` dopiero po podmianie zdjęcia.
 - [ ] **Domena** — jeśli publikujesz pod innym adresem niż `https://slub-ani-i-pawla.pl`, zaktualizuj `site.siteUrl`, `src/index.html`, `public/robots.txt`, `public/sitemap.xml` i `public/images/og-cover.jpg` (jeśli chcesz własny podgląd).
 - [ ] **Teksty** — przejrzyj `welcome`, `photoAlbum`, `pages.*`, `homeLocations`, opis hero, SEO i stopkę, czy odpowiadają Waszemu stylowi.
 
@@ -485,18 +485,16 @@ GitHub Pages nie obsługuje przekierowań SPA w prosty sposób — skopiuj `inde
 
 ## Zdjęcia, fonty i licencje
 
-### Zdjęcia (Unsplash, Wikimedia Commons i materiały Hotelu Boss)
+### Zdjęcia (Ania i Paweł, Unsplash, Wikimedia Commons i materiały Hotelu Boss)
 
-Zdjęcia w `public/images/` pochodzą z trzech źródeł:
+Zdjęcia w `public/images/` pochodzą z kilku źródeł:
 
 1. **Materiały poglądowe z Unsplash** — pobrane i przekonwertowane do WebP. Nie przedstawiają Ani i Pawła ani rzeczywistych miejsc wesela — przed publikacją podmień je na własne (lub inne zdjęcia zgodne z licencją Unsplash).
 
 | Pliki w `public/images/`                          | Źródło (Unsplash, ID zdjęcia)      |
 | ------------------------------------------------- | ---------------------------------- |
 | `hero-desktop-*`, `hero-mobile-*`, `og-cover.jpg` | `photo-1519741497674-611481863552` |
-| `welcome-couple-*`                                | `photo-1591604466107-ec97de577aff` |
 | `welcome-rings-*`                                 | `photo-1606800052052-a08af7148866` |
-| `album-confetti-*`                                | `photo-1583939003579-730e3918a45a` |
 | `album-sparklers-*`                               | `photo-1768611873658-5f041a413341` |
 | `header-plan-*`                                   | `photo-1529636798458-92182e662485` |
 | `header-menu-*`                                   | `photo-1773005695304-97e7dbf5ff15` |
@@ -505,7 +503,16 @@ Zdjęcia w `public/images/` pochodzą z trzech źródeł:
 
 Pełny adres źródła każdego zdjęcia to `https://images.unsplash.com/photo-{ID}`. Licencja Unsplash pozwala na darmowe używanie zdjęć (również komercyjne) bez obowiązku podawania autora; szczegóły: [unsplash.com/license](https://unsplash.com/license).
 
-2. **Zdjęcia miejsc (Hotel Boss, Stary Młyn)** — rzeczywiste zdjęcia pobrane z materiałów promocyjnych hotelu:
+2. **Zdjęcia Ani i Pawła (prywatne)** — kadry z prywatnego archiwum Pary Młodej, przycięte do proporcji 4:5 i zapisane jako WebP:
+
+| Pliki w `public/images/` | Gdzie widać                                      | Szerokości        |
+| ------------------------ | ------------------------------------------------ | ----------------- |
+| `welcome-couple-*`       | sekcja powitania („Witajcie na naszej stronie!”) | 560, 900, 1200 px |
+| `album-confetti-*`       | sekcja wspólnego albumu (prośba o zdjęcia)       | 560, 900, 1100 px |
+
+Nazwy plików (`welcome-couple`, `album-confetti`) zostały z pierwotnych zdjęć poglądowych — można je podmienić w `wedding.config.ts` (wystarczy zmienić nazwę i wymiary w `buildImage`).
+
+3. **Zdjęcia miejsc (Hotel Boss, Stary Młyn)** — rzeczywiste zdjęcia pobrane z materiałów promocyjnych hotelu:
 
 | Pliki w `public/images/` | Skąd pobrano                                                                                                                                          |
 | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- |

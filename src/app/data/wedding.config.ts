@@ -69,8 +69,8 @@ export const WEDDING_CONFIG: WeddingConfig = {
       'welcome-couple',
       [560, 900, 1200],
       1200,
-      1501,
-      'Para młoda nad jeziorem w jesiennym słońcu (zdjęcie poglądowe)',
+      1500,
+      'Ania i Paweł podczas górskiej wycieczki — wspólne selfie na tle skał i błękitnego nieba',
       '(max-width: 991px) 86vw, 42vw',
     ),
     detailImage: buildImage(
@@ -98,7 +98,7 @@ export const WEDDING_CONFIG: WeddingConfig = {
       [560, 900, 1100],
       1100,
       1375,
-      'Para młoda całująca się w deszczu konfetti wśród gości (zdjęcie poglądowe)',
+      'Ania i Paweł z medalami po biegu — wspólne selfie',
       '(max-width: 991px) 78vw, 38vw',
     ),
     secondaryImage: buildImage(
