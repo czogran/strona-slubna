@@ -344,8 +344,8 @@ export const WEDDING_CONFIG: WeddingConfig = {
       },
       intro: {
         eyebrow: 'Lokalizacje',
-        title: 'Zaplanujcie',
-        accent: 'swoją drogę',
+        title: 'Gdzie',
+        accent: 'co jest',
         lead: '',
       },
     },
