@@ -14,10 +14,10 @@ import { buildImage } from './image-builder';
 export const WEDDING_CONFIG: WeddingConfig = {
   site: {
     name: 'Ania & Paweł',
-    // Adres publikacji (domena + domyślna ścieżka /slub-ani-i-pawla) — używany w SEO,
+    // Adres publikacji (domena) — używany w SEO,
     // canonical i Open Graph. Przy innej domenie/ścieżce zmień go tutaj oraz w src/index.html,
     // public/robots.txt i public/sitemap.xml.
-    siteUrl: 'https://pawel-rawicki.pl/slub-ani-i-pawla',
+    siteUrl: 'https://pawel-rawicki.pl',
     ogImage: '/images/og-cover.jpg',
   },
 

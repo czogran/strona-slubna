@@ -8,14 +8,13 @@ Human documentation lives in [`README.md`](README.md) (Polish) — update it whe
 
 ```bash
 npm install                 # install dependencies
-npm start                   # dev server → http://localhost:4200/slub-ani-i-pawla/
-npm start -- --port 4300    # when 4200 is taken → http://localhost:4300/slub-ani-i-pawla/
+npm start                   # dev server → http://localhost:4200/
+npm start -- --port 4300    # when 4200 is taken → http://localhost:4300/
 npm run build               # production build → dist/slub-ani-i-pawla/browser
 npx prettier --write <files> # format changed files (printWidth 100, singleQuote, Angular HTML parser)
 ```
 
 - No unit test runner, no linter. Verify changes with `npm run build` plus a quick browser check (Playwright/Chrome) when UI changed.
-- The site is served under the base path `/slub-ani-i-pawla/` (see "Base path" below) — always open URLs **with** that prefix.
 - Never commit `dist/`, `node_modules/`, `.angular/` or test artifacts/screenshots.
 
 ## Where things live
@@ -52,11 +51,12 @@ npx prettier --write <files> # format changed files (printWidth 100, singleQuote
 
 ## Base path, assets and fonts (easy to break)
 
-- The site is served under **`/slub-ani-i-pawla/`**:
-  - `angular.json` → build option `baseHref: "/slub-ani-i-pawla/"`,
-  - `src/index.html` → `<base href="/slub-ani-i-pawla/">` plus a tiny inline script redirecting any path outside the base (e.g. `/`, `/plan-wesela`) to `/slub-ani-i-pawla/…`, preserving query/hash,
-  - `public/site.webmanifest` → `start_url`/`scope`,
-  - `site.siteUrl`, `canonical`/OG/Twitter URLs, `public/robots.txt`, `public/sitemap.xml` currently use `https://pawel-rawicki.pl/slub-ani-i-pawla/…`.
+- The site is served from the **root of `https://pawel-rawicki.pl/`** (custom domain on GitHub Pages, `public/CNAME`):
+  - `angular.json` → build option `baseHref: "/"`,
+  - `src/index.html` → `<base href="/">`,
+  - `public/site.webmanifest` → `start_url`/`scope` `"/"`,
+  - `site.siteUrl`, `canonical`/OG/Twitter URLs, `public/robots.txt`, `public/sitemap.xml` use `https://pawel-rawicki.pl/…` (no subpath).
+  - If the site ever moves to a subdirectory, update all of the above (baseHref, base href, manifest, siteUrl, meta URLs, robots, sitemap) together with the publish path.
 - **`buildImage()` returns relative paths without a leading slash** (`images/…`). Do not add `/` — it breaks subpath hosting.
 - `@font-face` rules live **inline in `src/index.html`** with relative `url('fonts/…')`, so they resolve against base href. Do not move them back to `styles.scss`: relative URLs fail the Angular CSS resolver, absolute `/fonts/…` break under the subpath.
 - `ogImage` stays root-relative (`/images/og-cover.jpg`) because it is concatenated with `site.siteUrl` in `SeoService`.
@@ -83,7 +83,7 @@ npx prettier --write <files> # format changed files (printWidth 100, singleQuote
 
 1. `npx prettier --write` on changed files.
 2. `npm run build` succeeds without new warnings (budgets, unused imports).
-3. If UI/routes changed: start dev server (port 4300 if needed), open `http://localhost:<port>/slub-ani-i-pawla/…`, check desktop + mobile, console errors, horizontal overflow, and that changed texts/links are actually visible. You can drive Playwright (Chromium/Chrome) with external scripts, but keep test scripts/screenshots **outside the repo**.
+3. If UI/routes changed: start dev server (port 4300 if needed), open `http://localhost:<port>/…`, check desktop + mobile, console errors, horizontal overflow, and that changed texts/links are actually visible. You can drive Playwright (Chromium/Chrome) with external scripts, but keep test scripts/screenshots **outside the repo**.
 4. Stop any dev/static servers you started.
 5. `git status` — only intended files; commit with a concise English message, e.g. `feat: …`, `fix: …`, `content: …`, `chore: …`, `ci: …`.
 

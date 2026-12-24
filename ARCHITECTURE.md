@@ -42,7 +42,7 @@ Static assets (`public/`) are copied verbatim into `dist/slub-ani-i-pawla/browse
 
 - All routes are lazy (`loadComponent`), declared in `src/app/app.routes.ts`; titles live on route config, descriptions in `WEDDING_CONFIG.seo`. `SeoService` subscribes to `NavigationEnd` and updates title, meta description, Open Graph/Twitter tags and `<link rel="canonical">` (`siteUrl + path`).
 - `withInMemoryScrolling({ scrollPositionRestoration: 'enabled', anchorScrolling: 'enabled' })`.
-- **Base path `/slub-ani-i-pawla/`**: configured via `baseHref` in `angular.json`, `<base href>` in `src/index.html`, `start_url`/`scope` in `public/site.webmanifest`, and `site.siteUrl` (`https://pawel-rawicki.pl/slub-ani-i-pawla`). A tiny inline script in `index.html` redirects any URL outside the base (e.g. `/`, `/plan-wesela`) to the same path under `/slub-ani-i-pawla/` (query/hash preserved). All asset URLs are relative (`images/…`, `fonts/…`, `videos/…`) so the build works in any subdirectory.
+- **Root domain `https://pawel-rawicki.pl/`**: GitHub Pages custom domain (`public/CNAME`), `baseHref` `"/"` in `angular.json`, `<base href="/">` in `src/index.html`, `start_url`/`scope` `"/"` in `public/site.webmanifest`, `site.siteUrl` `https://pawel-rawicki.pl` (no subpath). All asset URLs are relative (`images/…`, `fonts/…`, `videos/…`); the build also works in a subdirectory if baseHref/base href and the absolute URLs are updated together.
 - `AppComponent` holds the shell: skip link, fixed `app-header` (transparent over home hero, solid after scroll / on subpages; mobile drawer with focus trap, Escape and body scroll lock), `<router-outlet>`, `app-footer`.
 
 ## 3. Configuration & data model
@@ -146,10 +146,10 @@ Page hero (composite image on blurred backdrop, zooms changed a few times — cu
 
 ## 9. Deployment & hosting
 
-- **GitHub Actions** (`.github/workflows/deploy.yml`): on push to `main` / manual dispatch → Node 24, `npm ci`, `npm run build`, copies `index.html` → `404.html` (SPA deep-link fallback on Pages), touches `.nojekyll`, uploads `dist/slub-ani-i-pawla/browser` via `actions/upload-pages-artifact@v3` and deploys with `actions/deploy-pages@v4` (concurrency group `pages`, `pages: write`, `id-token: write`). Enable once in GitHub: Settings → Pages → Source: GitHub Actions. Expected URL: `https://<user>.github.io/slub-ani-i-pawla/`.
-- **Netlify / Cloudflare Pages**: `public/_redirects` (`/* /index.html 200`) and `public/_headers` (security/cache headers) are copied into the build; publish directory `dist/slub-ani-i-pawla/browser` **inside a `slub-ani-i-pawla/` folder** (or change base path) — see README.
-- **Apache**: `.htaccess` with `RewriteBase /slub-ani-i-pawla/` and fallback to `index.html`. **Nginx**: `location /slub-ani-i-pawla/ { try_files $uri $uri/ /slub-ani-i-pawla/index.html; }`.
-- Custom domain/path changes require updating `site.siteUrl`, `src/index.html` (canonical/OG/Twitter), `public/robots.txt`, `public/sitemap.xml`, and for a different folder name `baseHref`/`<base href>`/`site.webmanifest` (see AGENTS.md).
+- **GitHub Actions** (`.github/workflows/deploy.yml`): on push to `main` / manual dispatch → Node 24, `npm ci`, `npm run build`, copies `index.html` → `404.html` (SPA deep-link fallback on Pages), touches `.nojekyll`, uploads `dist/slub-ani-i-pawla/browser` via `actions/upload-pages-artifact@v3` and deploys with `actions/deploy-pages@v4` (concurrency group `pages`, `pages: write`, `id-token: write`). Repository settings: Settings → Pages → Source: GitHub Actions, Custom domain `pawel-rawicki.pl` (from `public/CNAME`), Enforce HTTPS. DNS: A records for `@` → GitHub Pages IPs, CNAME `www` → `czogran.github.io`. Resulting URL: **https://pawel-rawicki.pl/**.
+- **Netlify / Cloudflare Pages**: `public/_redirects` (`/* /index.html 200`) and `public/_headers` (security/cache headers) are copied into the build; publish directory `dist/slub-ani-i-pawla/browser` at the site root.
+- **Apache**: `.htaccess` with `RewriteBase /` and fallback to `index.html` in the domain root. **Nginx**: `location / { try_files $uri $uri/ /index.html; }`.
+- Domain/path changes require updating `site.siteUrl`, `src/index.html` (canonical/OG/Twitter), `public/robots.txt`, `public/sitemap.xml` and `public/CNAME`; for a subdirectory also `baseHref`/`<base href>`/`site.webmanifest` (see AGENTS.md).
 
 ## 10. How to extend
 

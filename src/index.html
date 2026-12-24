@@ -3,20 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <base href="/slub-ani-i-pawla/" />
-    <script>
-      // Każdy adres spoza /slub-ani-i-pawla/ (np. / lub /plan-wesela) przekieruj na ścieżkę bazową.
-      (function () {
-        var base = '/slub-ani-i-pawla';
-        var path = window.location.pathname;
-        if (path !== base && path.indexOf(base + '/') !== 0) {
-          var rest = path.replace(/^\/+/, '');
-          window.location.replace(
-            base + '/' + rest + window.location.search + window.location.hash,
-          );
-        }
-      })();
-    </script>
+    <base href="/" />
     <title>Ania &amp; Paweł — bierzemy ślub</title>
     <meta
       name="description"
@@ -26,7 +13,7 @@
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#faf5ee" />
     <meta name="color-scheme" content="light" />
-    <link rel="canonical" href="https://pawel-rawicki.pl/slub-ani-i-pawla/" />
+    <link rel="canonical" href="https://pawel-rawicki.pl/" />
 
     <!-- Fonty (self-hosted). Reguły @font-face są tutaj, żeby ścieżki do plików
          działały względem base href (także przy publikacji w podkatalogu). -->
@@ -110,10 +97,10 @@
       property="og:description"
       content="Oficjalna strona ślubna Ani i Pawła. Plan dnia, menu, alkohole, lokalizacje, mapy dojazdu oraz wspólny album zdjęć z wesela."
     />
-    <meta property="og:url" content="https://pawel-rawicki.pl/slub-ani-i-pawla/" />
+    <meta property="og:url" content="https://pawel-rawicki.pl/" />
     <meta
       property="og:image"
-      content="https://pawel-rawicki.pl/slub-ani-i-pawla/images/og-cover.jpg"
+      content="https://pawel-rawicki.pl/images/og-cover.jpg"
     />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -126,7 +113,7 @@
     />
     <meta
       name="twitter:image"
-      content="https://pawel-rawicki.pl/slub-ani-i-pawla/images/og-cover.jpg"
+      content="https://pawel-rawicki.pl/images/og-cover.jpg"
     />
 
     <!-- Ikony -->
