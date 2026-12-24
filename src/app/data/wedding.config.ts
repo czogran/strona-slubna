@@ -310,8 +310,8 @@ export const WEDDING_CONFIG: WeddingConfig = {
       },
       intro: {
         eyebrow: 'Karta trunków',
-        title: 'Co będzie na',
-        accent: 'weselnym stole',
+        title: 'Co będzie w',
+        accent: 'weselnym barze',
         lead: '',
       },
       emptyMessage: 'Karta tej kategorii pojawi się wkrótce.',
