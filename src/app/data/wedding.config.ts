@@ -288,8 +288,7 @@ export const WEDDING_CONFIG: WeddingConfig = {
         eyebrow: 'Na dobry nastrój',
         title: 'Alkohole',
         accent: 'na weselu',
-        subtitle:
-          'Wódki, wódki smakowe, whisky, wina, piwo i Aperol — poznajcie trunki, które będą towarzyszyć nam podczas tego wyjątkowego wieczoru.',
+        subtitle: '',
         image: buildImage(
           'header-alcohols',
           [900, 1400, 2000],
