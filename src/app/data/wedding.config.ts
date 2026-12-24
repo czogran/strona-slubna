@@ -17,7 +17,7 @@ export const WEDDING_CONFIG: WeddingConfig = {
     // Adres publikacji (domena + domyślna ścieżka /slub-ani-i-pawla) — używany w SEO,
     // canonical i Open Graph. Przy innej domenie/ścieżce zmień go tutaj oraz w src/index.html,
     // public/robots.txt i public/sitemap.xml.
-    siteUrl: 'https://slub-ani-i-pawla.pl/slub-ani-i-pawla',
+    siteUrl: 'https://pawel-rawicki.pl/slub-ani-i-pawla',
     ogImage: '/images/og-cover.jpg',
   },
 

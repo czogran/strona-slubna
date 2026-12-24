@@ -159,7 +159,7 @@ Plik jest obszernie skomentowany. Poniżej najważniejsze pola.
 ```ts
 site: {
   name: 'Ania & Paweł',
-  siteUrl: 'https://slub-ani-i-pawla.pl',   // używane w canonical i Open Graph
+  siteUrl: 'https://pawel-rawicki.pl',   // używane w canonical i Open Graph
   ogImage: '/images/og-cover.jpg',
 },
 couple: { firstName: 'Ania', secondName: 'Paweł' },
@@ -373,7 +373,7 @@ Większość danych jest już uzupełniona (data i godzina ślubu, godziny mszy 
 - [ ] **Dania w menu** — dodaj pozycje do `items` w `menuCategories` (obecnie puste tablice).
 - [ ] **Alkohole** — lista uzupełniona (6 kategorii w formie tabeli: nazwy trunków, pojemności i liczba butelek ze zsumowanej listy zakupów, zdjęcia produktów). Sprawdź pozycje „Jasne” i „Mirosławiec” w kategorii Piwo — jeśli to konkretne marki, dopisz pełne nazwy i podmień zdjęcia.
 - [ ] **Zdjęcia** — hero (desktop i telefon), powitanie (duże i małe), sekcja wspólnego albumu (duże i małe), tła nagłówków `/menu`, `/alkohole` i `/lokalizacje`: prywatne zdjęcia Ani i Pawła (kompozycje z rozmytym tłem); kościół: Wikimedia Commons (Marcin Ziółkowski, CC BY-SA 4.0, z widoczną atrybucją); Hotel Boss i Stary Młyn: zdjęcia z materiałów hotelu; zdjęcia produktów alkoholowych: packshoty ze stron producentów i sklepów (szczegóły i źródła w sekcji [Zdjęcia, fonty i licencje](#zdjęcia-fonty-i-licencje)); pozostałe (nagłówek `/plan-wesela`, `og-cover.jpg`) to materiały poglądowe z Unsplash. Przed publikacją warto podmienić pozostałe zdjęcia poglądowe i ustalić prawa do zdjęć hotelu i produktów (albo zastąpić je własnymi). Przy kościele usuń `photoNote` dopiero po podmianie zdjęcia.
-- [ ] **Domena i ścieżka** — strona ma domyślną ścieżkę `/slub-ani-i-pawla/` i adresy `https://slub-ani-i-pawla.pl/slub-ani-i-pawla/...`. Jeśli publikujesz pod innym adresem, zaktualizuj `site.siteUrl`, `src/index.html`, `public/robots.txt`, `public/sitemap.xml` (szczegóły w sekcji [Wdrożenie](#wdrożenie-na-hosting-statyczny)), a jeśli chcesz własny podgląd — także `public/images/og-cover.jpg`.
+- [ ] **Domena i ścieżka** — strona ma domyślną ścieżkę `/slub-ani-i-pawla/` i adresy `https://pawel-rawicki.pl/slub-ani-i-pawla/...`. Jeśli publikujesz pod innym adresem, zaktualizuj `site.siteUrl`, `src/index.html`, `public/robots.txt`, `public/sitemap.xml` (szczegóły w sekcji [Wdrożenie](#wdrożenie-na-hosting-statyczny)), a jeśli chcesz własny podgląd — także `public/images/og-cover.jpg`.
 - [ ] **Teksty** — przejrzyj `welcome`, `photoAlbum`, `pages.*`, opis hero, SEO i stopkę, czy odpowiadają Waszemu stylowi.
 
 > Wskazówka: pola `null` są celowe. Interfejs sam wyświetla wtedy eleganckie komunikaty („Adres podamy wkrótce” itd.) — nie trzeba nic dopisywać „na sztywno” w komponentach.
@@ -449,20 +449,23 @@ GitHub Pages nie obsługuje przekierowań SPA w prosty sposób, dlatego w repo j
 
 1. W repozytorium na GitHubie wejdź w **Settings → Pages → Build and deployment → Source** i wybierz **GitHub Actions**.
 2. Wypchnij kod na `main` (`git push -u origin main`) — workflow „Deploy to GitHub Pages” zbuduje projekt (`npm ci`, `npm run build`), skopiuje `index.html` jako `404.html` (obsługa odświeżania podstron), doda `.nojekyll` (żeby pliki `_headers`/`_redirects` nie były pomijane) i opublikuje katalog `dist/slub-ani-i-pawla/browser`.
-3. Strona będzie pod `https://<użytkownik>.github.io/slub-ani-i-pawla/` (domyślna ścieżka `/slub-ani-i-pawla/` jest już ustawiona). Jeśli chcesz własną domenę, dodaj ją w Settings → Pages → Custom domain, a wtedy zaktualizuj `site.siteUrl`, `src/index.html`, `public/robots.txt` i `public/sitemap.xml` (patrz niżej).
+3. **Własna domena `pawel-rawicki.pl`** — w repo jest już plik `public/CNAME` z wpisem `pawel-rawicki.pl` (trafia do artefaktu Pages), a wszystkie adresy kanoniczne/SEO wskazują na `https://pawel-rawicki.pl/slub-ani-i-pawla/…`. Wykonaj jeszcze:
+   - w GitHubie: **Settings → Pages → Custom domain** → wpisz `pawel-rawicki.pl` → **Save**; po zweryfikowaniu DNS zaznacz **Enforce HTTPS**,
+   - w panelu DNS domeny `pawel-rawicki.pl` ustaw rekordy **A** dla `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` (opcjonalnie **AAAA** dla `@`: `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`) oraz **CNAME** dla `www`: `czogran.github.io` (jeśli domena ma już inne rekordy A/CNAME, usuń je).
+   - Strona będzie pod **https://pawel-rawicki.pl/slub-ani-i-pawla/**; wejście na `https://pawel-rawicki.pl/` automatycznie przekieruje na tę ścieżkę (skrypt w `index.html`).
 
-Ręcznie (bez Actions) to samo uzyskasz, kopiując `index.html` jako `404.html` w katalogu publikacji (`cp dist/slub-ani-i-pawla/browser/index.html dist/slub-ani-i-pawla/browser/404.html`).
+Ręcznie (bez Actions) to samo uzyskasz, kopiując `index.html` jako `404.html` w katalogu publikacji (`cp dist/slub-ani-i-pawla/browser/index.html dist/slub-ani-i-pawla/browser/404.html`). Jeśli nie chcesz własnej domeny, usuń `public/CNAME` — strona będzie pod `https://czogran.github.io/strona-slubna/` (wymaga wtedy bazy `/strona-slubna/` albo zmiany nazwy repozytorium).
 
 ### 3. Domena, HTTPS i domyślna ścieżka `/slub-ani-i-pawla/`
 
-- Strona ma domyślną ścieżkę **`/slub-ani-i-pawla/`**: `baseHref` w `angular.json`, `<base href="/slub-ani-i-pawla/">` w `src/index.html`, `start_url`/`scope` w `public/site.webmanifest` oraz adresy w `site.siteUrl`, `src/index.html`, `public/robots.txt` i `public/sitemap.xml` (obecnie `https://slub-ani-i-pawla.pl/slub-ani-i-pawla/...`). Dzięki temu build działa w podkatalogu `slub-ani-i-pawla` na dowolnym hostingu (np. `https://example.com/slub-ani-i-pawla/`).
+- Strona ma domyślną ścieżkę **`/slub-ani-i-pawla/`**: `baseHref` w `angular.json`, `<base href="/slub-ani-i-pawla/">` w `src/index.html`, `start_url`/`scope` w `public/site.webmanifest` oraz adresy w `site.siteUrl`, `src/index.html`, `public/robots.txt` i `public/sitemap.xml` (obecnie `https://pawel-rawicki.pl/slub-ani-i-pawla/...`). Dzięki temu build działa w podkatalogu `slub-ani-i-pawla` na dowolnym hostingu (np. `https://example.com/slub-ani-i-pawla/`).
 - Wszystkie zdjęcia i fonty używają ścieżek względnych (`images/...`, `fonts/...`), więc działają względem `<base href>` — nie trzeba nic przebudowywać przy zmianie hostingu.
 - **Jeśli publikujesz pod inną domeną lub w innym podkatalogu**, zmień:
   - `site.siteUrl` w `wedding.config.ts` (pełny adres z ewentualnym podkatalogiem, bez ukośnika na końcu),
   - adresy `canonical`, `og:url`, `og:image`, `twitter:image` w `src/index.html`,
   - `public/robots.txt` i `public/sitemap.xml`,
   - a przy zmianie nazwy podkatalogu także `baseHref` w `angular.json`, `<base href>` w `src/index.html` oraz `start_url`/`scope` w `public/site.webmanifest`.
-- Po podpięciu domeny włącz darmowy certyfikat **HTTPS** (Let's Encrypt lub HTTPS oferowany przez Netlify/Cloudflare) i wymuś przekierowanie z `http://` oraz z `www` na wersję docelową.
+- Docelowa domena to **`https://pawel-rawicki.pl`**, a strona działa pod **`https://pawel-rawicki.pl/slub-ani-i-pawla/`** (taki adres jest w `site.siteUrl`, `src/index.html`, `public/robots.txt` i `public/sitemap.xml`). Po podpięciu domeny (GitHub Pages → Custom domain albo rekordy DNS hostingu) włącz darmowy certyfikat **HTTPS** i wymuś przekierowanie z `http://` oraz z `www` na wersję docelową.
 - Publikacja w katalogu głównym domeny (bez podkatalogu) wymaga ustawienia `baseHref` i `<base href>` na `/` oraz usunięcia `/slub-ani-i-pawla` z adresów w `siteUrl`, `index.html`, `robots.txt` i `sitemap.xml`.
 
 ### 4. Po wdrożeniu

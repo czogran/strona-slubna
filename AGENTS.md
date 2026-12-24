@@ -56,7 +56,7 @@ npx prettier --write <files> # format changed files (printWidth 100, singleQuote
   - `angular.json` → build option `baseHref: "/slub-ani-i-pawla/"`,
   - `src/index.html` → `<base href="/slub-ani-i-pawla/">` plus a tiny inline script redirecting any path outside the base (e.g. `/`, `/plan-wesela`) to `/slub-ani-i-pawla/…`, preserving query/hash,
   - `public/site.webmanifest` → `start_url`/`scope`,
-  - `site.siteUrl`, `canonical`/OG/Twitter URLs, `public/robots.txt`, `public/sitemap.xml` currently use `https://slub-ani-i-pawla.pl/slub-ani-i-pawla/…`.
+  - `site.siteUrl`, `canonical`/OG/Twitter URLs, `public/robots.txt`, `public/sitemap.xml` currently use `https://pawel-rawicki.pl/slub-ani-i-pawla/…`.
 - **`buildImage()` returns relative paths without a leading slash** (`images/…`). Do not add `/` — it breaks subpath hosting.
 - `@font-face` rules live **inline in `src/index.html`** with relative `url('fonts/…')`, so they resolve against base href. Do not move them back to `styles.scss`: relative URLs fail the Angular CSS resolver, absolute `/fonts/…` break under the subpath.
 - `ogImage` stays root-relative (`/images/og-cover.jpg`) because it is concatenated with `site.siteUrl` in `SeoService`.

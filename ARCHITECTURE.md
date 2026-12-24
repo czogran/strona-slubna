@@ -42,7 +42,7 @@ Static assets (`public/`) are copied verbatim into `dist/slub-ani-i-pawla/browse
 
 - All routes are lazy (`loadComponent`), declared in `src/app/app.routes.ts`; titles live on route config, descriptions in `WEDDING_CONFIG.seo`. `SeoService` subscribes to `NavigationEnd` and updates title, meta description, Open Graph/Twitter tags and `<link rel="canonical">` (`siteUrl + path`).
 - `withInMemoryScrolling({ scrollPositionRestoration: 'enabled', anchorScrolling: 'enabled' })`.
-- **Base path `/slub-ani-i-pawla/`**: configured via `baseHref` in `angular.json`, `<base href>` in `src/index.html`, `start_url`/`scope` in `public/site.webmanifest`, and `site.siteUrl` (`https://slub-ani-i-pawla.pl/slub-ani-i-pawla`). A tiny inline script in `index.html` redirects any URL outside the base (e.g. `/`, `/plan-wesela`) to the same path under `/slub-ani-i-pawla/` (query/hash preserved). All asset URLs are relative (`images/…`, `fonts/…`, `videos/…`) so the build works in any subdirectory.
+- **Base path `/slub-ani-i-pawla/`**: configured via `baseHref` in `angular.json`, `<base href>` in `src/index.html`, `start_url`/`scope` in `public/site.webmanifest`, and `site.siteUrl` (`https://pawel-rawicki.pl/slub-ani-i-pawla`). A tiny inline script in `index.html` redirects any URL outside the base (e.g. `/`, `/plan-wesela`) to the same path under `/slub-ani-i-pawla/` (query/hash preserved). All asset URLs are relative (`images/…`, `fonts/…`, `videos/…`) so the build works in any subdirectory.
 - `AppComponent` holds the shell: skip link, fixed `app-header` (transparent over home hero, solid after scroll / on subpages; mobile drawer with focus trap, Escape and body scroll lock), `<router-outlet>`, `app-footer`.
 
 ## 3. Configuration & data model
