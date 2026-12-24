@@ -68,7 +68,7 @@ jobs:
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist/slub-ani-i-pawla/browser/pages
+          path: dist/slub-ani-i-pawla/pages
 
   deploy:
     needs: build
