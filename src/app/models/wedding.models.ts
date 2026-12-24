@@ -200,6 +200,8 @@ export interface AlcoholItem {
   volume?: string | null;
   /** Liczba butelek, np. "2 butelki". */
   quantity?: string | null;
+  /** Krótki opis smaku / charakteru — pokazywany po najechaniu i po kliknięciu pozycji. */
+  info?: string | null;
   image?: ResponsiveImage | null;
 }
 

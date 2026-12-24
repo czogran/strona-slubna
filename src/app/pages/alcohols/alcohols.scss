@@ -89,12 +89,151 @@
   vertical-align: middle;
 }
 
-.alcohols-table__row:hover {
+.alcohols-table__row.has-info {
+  cursor: pointer;
+}
+
+.alcohols-table__row:hover,
+.alcohols-table__row.is-open {
   background: rgba(234, 225, 212, 0.22);
 }
 
 .alcohols-table__drink {
+  position: relative;
   font-weight: 400;
+}
+
+.alcohols-table__name-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.alcohols-table__name-btn:focus-visible {
+  outline: 2px solid var(--gold-ink);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.alcohols-table__chevron {
+  flex-shrink: 0;
+  color: var(--gold-ink);
+  opacity: 0.6;
+  transition:
+    transform 0.3s var(--ease),
+    opacity 0.3s var(--ease);
+}
+
+.alcohols-table__row:hover .alcohols-table__chevron,
+.alcohols-table__row.is-open .alcohols-table__chevron {
+  opacity: 1;
+}
+
+.alcohols-table__row.is-open .alcohols-table__chevron {
+  transform: rotate(180deg);
+}
+
+/* Dymek z opisem pokazywany po najechaniu (urządzenia z myszką / hover). */
+.alcohols-table__tip {
+  position: absolute;
+  top: calc(100% - 6px);
+  left: clamp(14px, 2.4vw, 28px);
+  z-index: 6;
+  width: max-content;
+  max-width: min(44ch, 60vw);
+  padding: 10px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--paper);
+  box-shadow: var(--shadow-card);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--espresso);
+  white-space: normal;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  transition:
+    opacity 0.25s var(--ease),
+    transform 0.25s var(--ease),
+    visibility 0.25s;
+  pointer-events: none;
+}
+
+.alcohols-table__row:hover .alcohols-table__tip,
+.alcohols-table__row:focus-within .alcohols-table__tip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.alcohols-table__row.is-open .alcohols-table__tip {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.alcohols-table__detail td {
+  padding: 0 clamp(14px, 2.4vw, 28px);
+  border-top: 0;
+  background: rgba(234, 225, 212, 0.3);
+}
+
+.alcohols-table__detail-text {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 2px 0 16px;
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: var(--espresso);
+  animation: detail-in 0.3s var(--ease-out) both;
+}
+
+.alcohols-table__detail-text app-icon {
+  flex-shrink: 0;
+  margin-top: 3px;
+  color: var(--gold-ink);
+}
+
+@keyframes detail-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (hover: none), (max-width: 767px) {
+  .alcohols-table__tip {
+    display: none;
+  }
+}
+
+.alcohols-table thead th:first-child {
+  border-top-left-radius: var(--radius-lg);
+}
+
+.alcohols-table thead th:last-child {
+  border-top-right-radius: var(--radius-lg);
+}
+
+@media (min-width: 768px) {
+  /* Na szerszych ekranach dymki mogą wystawać poza krawędź tabeli. */
+  .alcohols-table-wrap {
+    overflow: visible;
+  }
 }
 
 .alcohols-table__drink-inner {

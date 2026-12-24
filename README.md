@@ -332,6 +332,7 @@ Tablica `alcoholCategories` zawiera 6 kategorii z polem `icon` (`bottle`, `wine`
 
 - **Kategorie:** Wódki (Stock, Bocian, Pan Tadeusz), Wódki smakowe (Soplica malinowa, orzech laskowy, wiśniowa), Whisky (Ballantine's, Jack Daniel's, Jim Beam, Grant's), Wina (Chardonnay Vino D'Italia, Appassimento, Prosecco), Piwo (Jasne, Mirosławiec) oraz Inne (Aperol). Ilości zsumowano z listy zakupów (np. Bocian 3 + 12 + 9 = 24 butelki).
 - **Zdjęcia:** miniatury produktów leżą w `public/images/alcohols/` (kwadratowe WebP 144 i 288 px, wyświetlane przy pozycji w rozmiarze 48 px). Możesz je podmienić, zachowując nazwy plików, albo ustawić `image: null`.
+- **Opisy** (`info`): krótki opis smaku lub charakteru trunku. Pojawia się w dymku po najechaniu na pozycję (urządzenia z myszką), a po kliknięciu / dotknięciu rozwija wiersz szczegółów pod pozycją (ponowne kliknięcie zwija).
 - Pusta tablica `items` pokazuje placeholder `pages.alcohols.emptyMessage` („Karta tej kategorii pojawi się wkrótce.”).
 
 ### 8. Zdjęcia i obrazek do social media
@@ -538,19 +539,20 @@ Oba pliki zostały przycięte do proporcji 4:3, przeskalowane do szerokości 520
 
 4. **Zdjęcia produktów alkoholowych** — miniatury w `public/images/alcohols/` (kwadratowe WebP 144 i 288 px na białym tle, wyświetlane w rozmiarze 60 px). Przygotowano je na podstawie zdjęć produktowych ze stron producentów, sklepów oraz bazy Open Food Facts:
 
-| Pliki w `public/images/alcohols/`                           | Źródło zdjęcia                                                   |
-| ----------------------------------------------------------- | ---------------------------------------------------------------- |
-| `stock-*`                                                   | wina-mp.pl (Stock Vodka 0,5 l)                                   |
-| `bocian-*`, `pan-tadeusz-*`                                 | alkoholenajurze.pl (Wódka Bocian 0,5 l, Wódka Pan Tadeusz 0,5 l) |
-| `soplica-malinowa-*`, `soplica-orzech-*`                    | Open Food Facts (Soplica Malinowa, Soplica Orzech Laskowy)       |
-| `soplica-wisniowa-*`                                        | sklepimpuls.pl (Soplica Wiśniowa 0,5 l)                          |
-| `ballantines-*`, `jack-daniels-*`, `jim-beam-*`, `grants-*` | Open Food Facts (packshoty whisky)                               |
-| `chardonnay-*`                                              | marekkondrat.pl (Gufo Chardonnay Vino Varietale d'Italia)        |
-| `appassimento-*`                                            | Open Food Facts (Appassimento Giordano)                          |
-| `prosecco-*`                                                | Open Food Facts (Riccadonna Prosecco)                            |
-| `jasne-*`                                                   | taniahurtownia.pl (Łomża Jasne 0,5 l)                            |
-| `miroslawiec-*`                                             | allepiwo.pl (Miłosław Jasne Pełne 0,5 l)                         |
-| `aperol-*`                                                  | Open Food Facts (Aperol 0,7 l)                                   |
+| Pliki w `public/images/alcohols/`                              | Źródło zdjęcia                                                     |
+| -------------------------------------------------------------- | ------------------------------------------------------------------ |
+| `stock-*`                                                      | wina-mp.pl (Stock Vodka 0,5 l)                                     |
+| `bocian-*`                                                     | wodkabocian.pl (oficjalny packshot butelki)                        |
+| `pan-tadeusz-*`                                                | alkoholenajurze.pl (Wódka Pan Tadeusz 0,5 l)                       |
+| `soplica-malinowa-*`, `soplica-orzech-*`, `soplica-wisniowa-*` | soplica.pl (oficjalne grafiki: Malinowa, Orzech Laskowy, Wiśniowa) |
+| `ballantines-*`, `jack-daniels-*`, `jim-beam-*`                | Open Food Facts (packshoty whisky)                                 |
+| `grants-*`                                                     | Open Food Facts (Grant's)                                          |
+| `chardonnay-*`                                                 | marekkondrat.pl (Gufo Chardonnay Vino Varietale d'Italia)          |
+| `appassimento-*`                                               | Open Food Facts (Appassimento Puglia IGT — Bastioni)               |
+| `prosecco-*`                                                   | Open Food Facts (Riccadonna Prosecco)                              |
+| `jasne-*`                                                      | taniahurtownia.pl (Łomża Jasne 0,5 l)                              |
+| `miroslawiec-*`                                                | allepiwo.pl (Miłosław Jasne Pełne 0,5 l)                           |
+| `aperol-*`                                                     | Open Food Facts (Aperol 0,7 l)                                     |
 
 Są to zdjęcia poglądowe produktów (prawa należą do ich autorów) — służą tylko do zidentyfikowania trunków na prywatnej stronie weselnej. Można je podmienić na własne, zachowując nazwy plików.
 

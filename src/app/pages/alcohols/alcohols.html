@@ -36,8 +36,14 @@
               </th>
             </tr>
 
-            @for (item of category.items; track item.name) {
-              <tr class="alcohols-table__row">
+            @for (item of category.items; track item.name; let itemIndex = $index) {
+              @let isOpen = opened() === itemKey(category.id, item.name);
+              <tr
+                class="alcohols-table__row"
+                [class.is-open]="isOpen"
+                [class.has-info]="!!item.info"
+                (click)="toggle(category.id, item.name)"
+              >
                 <th scope="row" class="alcohols-table__drink">
                   <div class="alcohols-table__drink-inner">
                     @if (item.image) {
@@ -54,16 +60,46 @@
                       />
                     }
                     <span class="alcohols-table__drink-text">
-                      <span class="alcohols-table__name">{{ item.name }}</span>
+                      <button
+                        type="button"
+                        class="alcohols-table__name-btn"
+                        [attr.aria-expanded]="isOpen"
+                        [attr.aria-controls]="detailId(category.id, itemIndex)"
+                        (click)="toggle(category.id, item.name, $event)"
+                      >
+                        <span class="alcohols-table__name">{{ item.name }}</span>
+                        @if (item.info) {
+                          <app-icon
+                            class="alcohols-table__chevron"
+                            name="chevron-down"
+                            [size]="14"
+                          />
+                        }
+                      </button>
                       @if (item.description) {
                         <span class="alcohols-table__desc">{{ item.description }}</span>
                       }
                     </span>
                   </div>
+
+                  @if (item.info) {
+                    <span class="alcohols-table__tip" aria-hidden="true">{{ item.info }}</span>
+                  }
                 </th>
                 <td class="alcohols-table__volume">{{ item.volume || '—' }}</td>
                 <td class="alcohols-table__qty">{{ item.quantity || '—' }}</td>
               </tr>
+
+              @if (isOpen && item.info) {
+                <tr class="alcohols-table__detail" [id]="detailId(category.id, itemIndex)">
+                  <td colspan="3">
+                    <p class="alcohols-table__detail-text">
+                      <app-icon name="sparkles" [size]="15" />
+                      <span>{{ item.info }}</span>
+                    </p>
+                  </td>
+                </tr>
+              }
             }
 
             @if (category.items.length === 0) {

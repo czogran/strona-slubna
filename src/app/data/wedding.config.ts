@@ -504,12 +504,14 @@ export const WEDDING_CONFIG: WeddingConfig = {
           name: 'Stock',
           volume: '0,5 l',
           quantity: '2 butelki',
+          info: 'Czysta wódka zbożowa — łagodna i delikatna w smaku.',
           image: buildImage('alcohols/stock', [144, 288], 288, 288, 'Butelka wódki Stock', '60px'),
         },
         {
           name: 'Bocian',
           volume: '0,5 l',
           quantity: '24 butelki',
+          info: 'Polska wódka czysta o lekkim, zbożowym profilu.',
           image: buildImage(
             'alcohols/bocian',
             [144, 288],
@@ -523,6 +525,7 @@ export const WEDDING_CONFIG: WeddingConfig = {
           name: 'Pan Tadeusz',
           volume: '0,5 l',
           quantity: '22 butelki',
+          info: 'Klasyczna wódka z żyta i pszenicy, z subtelną słodyczą.',
           image: buildImage(
             'alcohols/pan-tadeusz',
             [144, 288],
@@ -543,6 +546,7 @@ export const WEDDING_CONFIG: WeddingConfig = {
           name: 'Soplica malinowa',
           volume: '0,5 l',
           quantity: '2 butelki',
+          info: 'Nalewka na dojrzałych malinach — owocowa i przyjemnie słodka.',
           image: buildImage(
             'alcohols/soplica-malinowa',
             [144, 288],
@@ -556,6 +560,7 @@ export const WEDDING_CONFIG: WeddingConfig = {
           name: 'Soplica orzech laskowy',
           volume: '0,5 l',
           quantity: '3 butelki',
+          info: 'Nalewka o smaku orzecha laskowego — kremowa i łagodna.',
           image: buildImage(
             'alcohols/soplica-orzech',
             [144, 288],
@@ -569,6 +574,7 @@ export const WEDDING_CONFIG: WeddingConfig = {
           name: 'Soplica wiśniowa',
           volume: '0,5 l',
           quantity: '3 butelki',
+          info: 'Nalewka z polskich wiśni, z wyraźną nutą pestki.',
           image: buildImage(
             'alcohols/soplica-wisniowa',
             [144, 288],
@@ -589,6 +595,7 @@ export const WEDDING_CONFIG: WeddingConfig = {
           name: "Ballantine's",
           volume: '1 l',
           quantity: '1 butelka',
+          info: 'Szkocka whisky blend — łagodna, z nutami miodu i wanilii.',
           image: buildImage(
             'alcohols/ballantines',
             [144, 288],
@@ -602,6 +609,7 @@ export const WEDDING_CONFIG: WeddingConfig = {
           name: "Jack Daniel's",
           volume: '0,7 l',
           quantity: '1 butelka',
+          info: 'Tennessee whiskey filtrowana przez klonowy węgiel, z nutą wanilii i karmelu.',
           image: buildImage(
             'alcohols/jack-daniels',
             [144, 288],
@@ -615,6 +623,7 @@ export const WEDDING_CONFIG: WeddingConfig = {
           name: 'Jim Beam',
           volume: '0,7 l',
           quantity: '1 butelka',
+          info: 'Kentucky straight bourbon o słodko-dębowym, waniliowym charakterze.',
           image: buildImage(
             'alcohols/jim-beam',
             [144, 288],
@@ -628,6 +637,7 @@ export const WEDDING_CONFIG: WeddingConfig = {
           name: "Grant's",
           volume: '0,7 l',
           quantity: '2 butelki',
+          info: 'Szkocka whisky blend o lekkim, zbożowo-owocowym profilu.',
           image: buildImage(
             'alcohols/grants',
             [144, 288],
@@ -649,6 +659,7 @@ export const WEDDING_CONFIG: WeddingConfig = {
           description: 'Białe półwytrawne',
           volume: '0,75 l',
           quantity: '1 butelka',
+          info: 'Włoskie białe półwytrawne — świeże, owocowe, z nutą jabłka i cytrusów.',
           image: buildImage(
             'alcohols/chardonnay',
             [144, 288],
@@ -663,6 +674,7 @@ export const WEDDING_CONFIG: WeddingConfig = {
           description: 'Czerwone półwytrawne',
           volume: '0,75 l',
           quantity: '1 butelka',
+          info: 'Włoskie czerwone półwytrawne z podsuszanych winogron — pełne, z nutą śliwki i czekolady.',
           image: buildImage(
             'alcohols/appassimento',
             [144, 288],
@@ -677,6 +689,7 @@ export const WEDDING_CONFIG: WeddingConfig = {
           description: 'Musujące',
           volume: '0,75 l',
           quantity: '4 butelki',
+          info: 'Włoskie wino musujące — lekkie, bąbelkowe, z nutami zielonego jabłka.',
           image: buildImage('alcohols/prosecco', [144, 288], 288, 288, 'Butelka Prosecco', '60px'),
         },
       ],
@@ -689,11 +702,13 @@ export const WEDDING_CONFIG: WeddingConfig = {
         {
           name: 'Jasne',
           quantity: '6 butelek',
+          info: 'Klasyczny jasny lager — orzeźwiający, z delikatną chmielową goryczką.',
           image: buildImage('alcohols/jasne', [144, 288], 288, 288, 'Butelka piwa jasnego', '60px'),
         },
         {
           name: 'Mirosławiec',
           quantity: '20 butelek',
+          info: 'Jasne piwo o zbalansowanym, słodowo-chmielowym smaku.',
           image: buildImage(
             'alcohols/miroslawiec',
             [144, 288],
@@ -714,6 +729,7 @@ export const WEDDING_CONFIG: WeddingConfig = {
           name: 'Aperol',
           volume: '0,7 l',
           quantity: '2 butelki',
+          info: 'Włoski aperitif o gorzko-słodkim, pomarańczowym smaku.',
           image: buildImage('alcohols/aperol', [144, 288], 288, 288, 'Butelka Aperolu', '60px'),
         },
       ],
