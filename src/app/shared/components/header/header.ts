@@ -11,11 +11,12 @@ import {
   viewChild,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { filter } from 'rxjs';
-import { NAV_ITEMS } from '../../../data/navigation.data';
+import { isNavItemActive, NAV_ITEMS } from '../../../data/navigation.data';
 import { WEDDING_CONFIG } from '../../../data/wedding.config';
 import { formatWeddingDate } from '../../../core/utils/date.util';
+import { NavItem } from '../../../models/wedding.models';
 import { IconComponent } from '../icon/icon';
 
 const FOCUSABLE_SELECTOR =
@@ -23,7 +24,7 @@ const FOCUSABLE_SELECTOR =
 
 @Component({
   selector: 'app-header',
-  imports: [RouterLink, RouterLinkActive, IconComponent],
+  imports: [RouterLink, IconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './header.html',
   styleUrl: './header.scss',
@@ -44,6 +45,7 @@ export class HeaderComponent {
   );
 
   protected readonly isHome = signal(this.checkIsHome(this.router.url));
+  private readonly currentUrl = signal(this.router.url);
   protected readonly scrolled = signal(false);
   protected readonly menuOpen = signal(false);
 
@@ -58,11 +60,16 @@ export class HeaderComponent {
       )
       .subscribe((event) => {
         this.isHome.set(this.checkIsHome(event.urlAfterRedirects));
+        this.currentUrl.set(event.urlAfterRedirects);
         this.scrolled.set(this.isTopScrolled());
         this.closeMenu(false);
       });
 
     this.scrolled.set(this.isTopScrolled());
+  }
+
+  protected isActive(item: NavItem): boolean {
+    return isNavItemActive(item, this.currentUrl());
   }
 
   protected toggleMenu(): void {
