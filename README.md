@@ -180,7 +180,7 @@ wedding: {
 - `pages.*.hero.image` / `pages.*.hero.imageMobile` — zdjęcie w tle nagłówka podstrony (`imageMobile` jest opcjonalne — używane do 767 px, np. w `/menu`, `/alkohole` i `/lokalizacje`).
 - `welcome` — nagłówek, lead, akapity, podpis (`signature`). Domyślny tekst powitalny:
 
-  > Witajcie na naszej weselnej stronie! Cieszymy się, że będziecie z nami w tym wyjątkowym dniu. Przygotowaliśmy tutaj wszystkie najważniejsze informacje, które pomogą Wam wspólnie z nami celebrować ten piękny moment. Nie możemy się doczekać, aż się spotkamy z Wami! Ania i Paweł
+  > Witajcie na naszej weselnej stronie! Bardzo się cieszymy, że spędzicie ten dzień razem z nami. Na tej stronie znajdziecie najważniejsze informacje o naszym ślubie i weselu — plan dnia, menu, alkohole, lokalizacje i wspólny album zdjęć. Nie możemy się doczekać, aż się spotkamy z Wami! Ania i Paweł
 
   (w konfiguracji jest podzielony na nagłówek `title` + `accent`, `lead`, `paragraphs` i `signature`).
 
