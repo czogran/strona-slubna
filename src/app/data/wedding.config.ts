@@ -323,8 +323,7 @@ export const WEDDING_CONFIG: WeddingConfig = {
         eyebrow: 'Jak do nas trafić',
         title: 'Lokalizacje',
         accent: 'naszego dnia',
-        subtitle:
-          'Miejsca, w których spotkamy się tego wyjątkowego dnia. Sprawdźcie mapy i zaplanujcie z nami dojazd.',
+        subtitle: '',
         image: buildImage(
           'header-locations',
           [900, 1400, 2000],

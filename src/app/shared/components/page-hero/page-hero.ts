@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { PageHeroConfig } from '../../../models/wedding.models';
-import { BotanicalSprigComponent } from '../botanical-sprig/botanical-sprig';
 
 /**
  * Panoramiczny nagłówek podstron: zdjęcie w tle, przyciemnienie, eyebrow,
@@ -8,7 +7,6 @@ import { BotanicalSprigComponent } from '../botanical-sprig/botanical-sprig';
  */
 @Component({
   selector: 'app-page-hero',
-  imports: [BotanicalSprigComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="page-hero" [attr.aria-labelledby]="headingId">
@@ -37,15 +35,14 @@ import { BotanicalSprigComponent } from '../botanical-sprig/botanical-sprig';
       <div class="page-hero__veil" aria-hidden="true"></div>
 
       <div class="container page-hero__inner">
-        <div class="page-hero__decor" aria-hidden="true">
-          <app-botanical-sprig variant="arch" [size]="170" />
-        </div>
         <span class="eyebrow eyebrow--center page-hero__eyebrow">{{ config().eyebrow }}</span>
         <h1 class="page-hero__title" [id]="headingId">
           {{ config().title }}
           <span class="page-hero__accent">{{ config().accent }}</span>
         </h1>
-        <p class="page-hero__subtitle">{{ config().subtitle }}</p>
+        @if (config().subtitle) {
+          <p class="page-hero__subtitle">{{ config().subtitle }}</p>
+        }
       </div>
     </section>
   `,
@@ -115,12 +112,6 @@ import { BotanicalSprigComponent } from '../botanical-sprig/botanical-sprig';
       align-items: center;
       gap: 18px;
       text-align: center;
-    }
-
-    .page-hero__decor {
-      margin-bottom: -6px;
-      color: var(--gold-soft);
-      opacity: 0.9;
     }
 
     .page-hero__eyebrow {
