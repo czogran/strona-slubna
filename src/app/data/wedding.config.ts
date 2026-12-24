@@ -92,8 +92,8 @@ export const WEDDING_CONFIG: WeddingConfig = {
     lead: 'Uwieczniliście jakieś wyjątkowe chwile? Podzielcie się nimi z nami!',
     body: 'Stworzyliśmy wspólny album, do którego możecie dodawać zdjęcia i filmiki z naszego wesela.',
     buttonLabel: 'Dodaj zdjęcia z wesela',
-    // WAŻNE: wklej tutaj link do swojego folderu Google Drive.
-    url: 'https://drive.google.com/drive/folders/TWOJ_ID_FOLDERU',
+    // Wspólny folder Google Drive (uprawnienia: każdy z linkiem może edytować).
+    url: 'https://drive.google.com/drive/folders/1o5hrLHBOAOGQVumWHOeSPFWMly6IicAm?usp=sharing',
     note: 'Otworzy się wspólny folder Google Drive w nowej karcie',
     image: buildImage(
       'album-confetti',

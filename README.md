@@ -196,7 +196,7 @@ photoAlbum: {
   lead: 'Uwieczniliście jakieś wyjątkowe chwile? Podzielcie się nimi z nami!',
   body: 'Stworzyliśmy wspólny album, do którego możecie dodawać zdjęcia i filmiki z naszego wesela.',
   buttonLabel: 'Dodaj zdjęcia z wesela',
-  url: 'https://drive.google.com/drive/folders/TWOJ_ID_FOLDERU', // ← podmień!
+  url: 'https://drive.google.com/drive/folders/1o5hrLHBOAOGQVumWHOeSPFWMly6IicAm?usp=sharing', // ← podmień!
   note: 'Otworzy się wspólny folder Google Drive w nowej karcie',
   image: ...,
   secondaryImage: ...,
