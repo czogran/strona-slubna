@@ -347,7 +347,7 @@ export const WEDDING_CONFIG: WeddingConfig = {
         eyebrow: 'Lokalizacje',
         title: 'Zaplanujcie',
         accent: 'swoją drogę',
-        lead: 'Msza, przyjęcie oraz parking i nocleg czekają na Was w trzech miejscach.',
+        lead: '',
       },
     },
 
