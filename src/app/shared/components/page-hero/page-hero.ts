@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { PageHeroConfig } from '../../../models/wedding.models';
 
 /**
@@ -31,6 +31,20 @@ import { PageHeroConfig } from '../../../models/wedding.models';
             decoding="async"
           />
         </picture>
+        @if (videoSrc(); as src) {
+          <video
+            class="page-hero__video"
+            [src]="src"
+            [attr.poster]="videoPoster()"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            tabindex="-1"
+            aria-hidden="true"
+          ></video>
+        }
       </div>
       <div class="page-hero__veil" aria-hidden="true"></div>
 
@@ -81,6 +95,15 @@ import { PageHeroConfig } from '../../../models/wedding.models';
       height: 100%;
       object-fit: cover;
       animation: hero-drift 18s var(--ease) both;
+    }
+
+    .page-hero__video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 45%;
     }
 
     @keyframes hero-drift {
@@ -155,10 +178,34 @@ import { PageHeroConfig } from '../../../models/wedding.models';
       .page-hero__media img {
         animation: none;
       }
+
+      .page-hero__video {
+        display: none;
+      }
     }
   `,
 })
 export class PageHeroComponent {
   readonly config = input.required<PageHeroConfig>();
   protected readonly headingId = `page-title-${Math.random().toString(36).slice(2, 8)}`;
+
+  protected readonly videoSrc = computed(() => {
+    const video = this.config().video;
+    if (!video) {
+      return null;
+    }
+    return this.isMobile() && video.srcMobile ? video.srcMobile : video.src;
+  });
+
+  protected readonly videoPoster = computed(() => {
+    const video = this.config().video;
+    if (!video) {
+      return null;
+    }
+    return this.isMobile() && video.posterMobile ? video.posterMobile : video.poster;
+  });
+
+  private isMobile(): boolean {
+    return globalThis.matchMedia?.('(max-width: 767px)').matches ?? false;
+  }
 }

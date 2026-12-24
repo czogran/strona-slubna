@@ -67,6 +67,18 @@ export interface SectionIntro {
   lead: string;
 }
 
+/** Opcjonalne wideo w tle nagłówka podstrony (wyciszone, zapętlone). */
+export interface PageHeroVideo {
+  /** Ścieżka do pliku MP4 (desktop/tablet). */
+  src: string;
+  /** Opcjonalny kadr pionowy na telefon (do 767 px). */
+  srcMobile?: string | null;
+  /** Obrazek poster wyświetlany przed załadowaniem wideo. */
+  poster: string;
+  /** Opcjonalny poster na telefon. */
+  posterMobile?: string | null;
+}
+
 export interface PageHeroConfig {
   eyebrow: string;
   title: string;
@@ -75,6 +87,8 @@ export interface PageHeroConfig {
   image: ResponsiveImage;
   /** Opcjonalny kadr na telefon (do 767 px); null → używany jest `image`. */
   imageMobile?: ResponsiveImage | null;
+  /** Opcjonalne tło wideo zamiast zdjęcia (zdjęcie zostaje jako fallback). */
+  video?: PageHeroVideo | null;
 }
 
 export interface WeddingLocation {

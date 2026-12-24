@@ -237,6 +237,14 @@ export const WEDDING_CONFIG: WeddingConfig = {
           '100vw',
           '50% 48%',
         ),
+        // Tło wideo nagłówka planu (wyciszone, zapętlone). Zdjęcie powyżej zostaje
+        // jako fallback, gdy użytkownik ma włączone „ograniczone animacje”.
+        video: {
+          src: 'videos/plan-bg.mp4',
+          srcMobile: 'videos/plan-bg-mobile.mp4',
+          poster: 'videos/plan-video-poster.jpg',
+          posterMobile: 'videos/plan-video-poster-mobile.jpg',
+        },
       },
       intro: {
         eyebrow: 'Harmonogram',
