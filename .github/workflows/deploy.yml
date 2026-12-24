@@ -33,15 +33,42 @@ jobs:
       - name: Build (production)
         run: npm run build
 
-      - name: Prepare GitHub Pages (SPA fallback + .nojekyll)
+      - name: Prepare GitHub Pages (app under /slub-ani-i-pawla/ + root redirects)
         run: |
-          cp dist/slub-ani-i-pawla/browser/index.html dist/slub-ani-i-pawla/browser/404.html
-          touch dist/slub-ani-i-pawla/browser/.nojekyll
+          cd dist/slub-ani-i-pawla/browser
+          mkdir -p ../pages/slub-ani-i-pawla
+          for item in * .[!.]*; do
+            [ -e "$item" ] || continue
+            mv "$item" ../pages/slub-ani-i-pawla/
+          done
+          cd ../pages
+          # GitHub Pages serves this file for every unknown path (e.g. /slub-ani-i-pawla/plan-wesela):
+          # app index with <base href="/slub-ani-i-pawla/"> and inline redirect for paths outside the prefix.
+          cp slub-ani-i-pawla/index.html 404.html
+          cp slub-ani-i-pawla/CNAME CNAME
+          # Root request → redirect to /slub-ani-i-pawla/
+          cat > index.html <<'EOF'
+          <!doctype html>
+          <html lang="pl">
+            <head>
+              <meta charset="utf-8" />
+              <meta name="robots" content="noindex" />
+              <title>Ania &amp; Paweł — bierzemy ślub</title>
+              <script>
+                window.location.replace(
+                  '/slub-ani-i-pawla/' + window.location.search + window.location.hash,
+                );
+              </script>
+            </head>
+            <body></body>
+          </html>
+          EOF
+          touch .nojekyll
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist/slub-ani-i-pawla/browser
+          path: dist/slub-ani-i-pawla/browser/pages
 
   deploy:
     needs: build

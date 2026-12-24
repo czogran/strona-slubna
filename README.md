@@ -57,13 +57,13 @@ npm install
 npm start
 ```
 
-Otwórz `http://localhost:4200/`. Strona jest publikowana w katalogu głównym domeny (`baseHref: "/"` w `angular.json` oraz `<base href="/">` w `src/index.html`). Zmiany w plikach są przeładowywane automatycznie.
+Otwórz `http://localhost:4200/slub-ani-i-pawla/`. Strona ma domyślną ścieżkę `/slub-ani-i-pawla/` jako pierwszy człon adresu (`baseHref` w `angular.json` oraz `<base href>` w `src/index.html`). Zmiany w plikach są przeładowywane automatycznie.
 
 Jeśli port 4200 jest zajęty:
 
 ```bash
 npm start -- --port 4300
-# adres: http://localhost:4300/
+# adres: http://localhost:4300/slub-ani-i-pawla/
 ```
 
 ### Build produkcyjny
@@ -373,7 +373,7 @@ Większość danych jest już uzupełniona (data i godzina ślubu, godziny mszy 
 - [ ] **Dania w menu** — dodaj pozycje do `items` w `menuCategories` (obecnie puste tablice).
 - [ ] **Alkohole** — lista uzupełniona (6 kategorii w formie tabeli: nazwy trunków, pojemności i liczba butelek ze zsumowanej listy zakupów, zdjęcia produktów). Sprawdź pozycje „Jasne” i „Mirosławiec” w kategorii Piwo — jeśli to konkretne marki, dopisz pełne nazwy i podmień zdjęcia.
 - [ ] **Zdjęcia** — hero (desktop i telefon), powitanie (duże i małe), sekcja wspólnego albumu (duże i małe), tła nagłówków `/menu`, `/alkohole` i `/lokalizacje`: prywatne zdjęcia Ani i Pawła (kompozycje z rozmytym tłem); kościół: Wikimedia Commons (Marcin Ziółkowski, CC BY-SA 4.0, z widoczną atrybucją); Hotel Boss i Stary Młyn: zdjęcia z materiałów hotelu; zdjęcia produktów alkoholowych: packshoty ze stron producentów i sklepów (szczegóły i źródła w sekcji [Zdjęcia, fonty i licencje](#zdjęcia-fonty-i-licencje)); pozostałe (nagłówek `/plan-wesela`, `og-cover.jpg`) to materiały poglądowe z Unsplash. Przed publikacją warto podmienić pozostałe zdjęcia poglądowe i ustalić prawa do zdjęć hotelu i produktów (albo zastąpić je własnymi). Przy kościele usuń `photoNote` dopiero po podmianie zdjęcia.
-- [ ] **Domena** — strona działa pod **`https://pawel-rawicki.pl/`** (GitHub Pages + `public/CNAME`). Jeśli zmienisz domenę, zaktualizuj `site.siteUrl`, `src/index.html`, `public/robots.txt`, `public/sitemap.xml` i `public/CNAME` (szczegóły w sekcji [Wdrożenie](#wdrożenie-na-hosting-statyczny)), a jeśli chcesz własny podgląd — także `public/images/og-cover.jpg`.
+- [ ] **Domena i ścieżka** — strona działa pod **`https://pawel-rawicki.pl/slub-ani-i-pawla/`** (GitHub Pages + `public/CNAME`). Jeśli zmienisz domenę, zaktualizuj `site.siteUrl`, `src/index.html`, `public/robots.txt`, `public/sitemap.xml` i `public/CNAME` (szczegóły w sekcji [Wdrożenie](#wdrożenie-na-hosting-statyczny)), a jeśli chcesz własny podgląd — także `public/images/og-cover.jpg`.
 - [ ] **Teksty** — przejrzyj `welcome`, `photoAlbum`, `pages.*`, opis hero, SEO i stopkę, czy odpowiadają Waszemu stylowi.
 
 > Wskazówka: pola `null` są celowe. Interfejs sam wyświetla wtedy eleganckie komunikaty („Adres podamy wkrótce” itd.) — nie trzeba nic dopisywać „na sztywno” w komponentach.
@@ -393,7 +393,7 @@ Do publikacji trafia zawartość `dist/slub-ani-i-pawla/browser/`.
 
 ### 2. Routing SPA (ważne!)
 
-Strona używa routingu po stronie klienta i „czystych” adresów (`/plan-wesela`, `/menu`, `/alkohole`, `/lokalizacje`). Hosting musi dla nieistniejących plików zwracać `index.html` (kod 200; na GitHub Pages rolę tę pełni kopia `404.html`), inaczej odświeżenie podstrony da 404.
+Strona używa routingu po stronie klienta i „czystych” adresów pod ścieżką `/slub-ani-i-pawla/` (`/slub-ani-i-pawla/plan-wesela`, `/slub-ani-i-pawla/menu`, `/slub-ani-i-pawla/alkohole`, `/slub-ani-i-pawla/lokalizacje`). Hosting musi dla nieistniejących plików zwracać `index.html` (kod 200; na GitHub Pages rolę tę pełni `404.html`), inaczej odświeżenie podstrony da 404. Wejście na adres spoza prefiksu (np. `/` lub `/plan-wesela`) jest automatycznie przekierowywane na `/slub-ani-i-pawla/…` — odpowiada za to mały skrypt na początku `index.html` (działa, gdy hosting dla każdej ścieżki zwraca `index.html`).
 
 #### Netlify / Cloudflare Pages
 
@@ -402,16 +402,16 @@ W katalogu `public/` są już gotowe pliki:
 - `_redirects` → `/*  /index.html  200`
 - `_headers` → nagłówki bezpieczeństwa i cache
 
-Podczas builda są kopiowane do `dist/slub-ani-i-pawla/browser/` i działają od razu, gdy opublikujesz całą zawartość tego katalogu w katalogu głównym strony (publish/output directory: `dist/slub-ani-i-pawla/browser`).
+Podczas builda są kopiowane do `dist/slub-ani-i-pawla/browser/`. Ponieważ strona ma bazę `/slub-ani-i-pawla/`, opublikuj pliki w podkatalogu `slub-ani-i-pawla/` w katalogu publikacji (np. `publish/slub-ani-i-pawla/index.html`), a w katalogu głównym dodaj przekierowanie `/` → `/slub-ani-i-pawla/` (wzór jak w workflow GitHub Pages poniżej).
 
 #### Apache (np. klasyczny hosting współdzielony)
 
-Wgraj zawartość `dist/slub-ani-i-pawla/browser/` do katalogu głównego domeny (np. `public_html`) i dodaj plik `.htaccess`:
+Wgraj zawartość `dist/slub-ani-i-pawla/browser/` do katalogu `slub-ani-i-pawla/` w katalogu głównym domeny (adres: `https://pawel-rawicki.pl/slub-ani-i-pawla/`) i dodaj plik `.htaccess` w tym katalogu:
 
 ```apache
 Options -MultiViews
 RewriteEngine On
-RewriteBase /
+RewriteBase /slub-ani-i-pawla/
 
 # Istniejące pliki i katalogi serwuj bezpośrednio
 RewriteCond %{REQUEST_FILENAME} -f [OR]
@@ -428,11 +428,12 @@ RewriteRule ^ index.html [L]
 server {
   listen 80;
   server_name pawel-rawicki.pl;
-  root /var/www/pawel-rawicki.pl/browser;
+  root /var/www/pawel-rawicki.pl;
   index index.html;
 
-  location / {
-    try_files $uri $uri/ /index.html;
+  # Zawartość dist/slub-ani-i-pawla/browser/ wgrywasz do /var/www/pawel-rawicki.pl/slub-ani-i-pawla/
+  location /slub-ani-i-pawla/ {
+    try_files $uri $uri/ /slub-ani-i-pawla/index.html;
   }
 
   location ~* \.(?:js|css|woff2|webp|jpg|png|svg|ico)$ {
@@ -444,23 +445,32 @@ server {
 
 #### GitHub Pages (domyślny deploy)
 
-W repo jest workflow **`.github/workflows/deploy.yml`**, który przy każdym pushu do `main` (oraz ręcznie z zakładki Actions) buduje stronę i publikuje ją na GitHub Pages:
+W repo jest workflow **`.github/workflows/deploy.yml`**, który przy każdym pushu do `main` (oraz ręcznie z zakładki Actions) buduje stronę i publikuje ją na GitHub Pages. Ponieważ strona ma działać pod `/slub-ani-i-pawla/`, workflow po zbudowaniu układa artefakt tak:
+
+```text
+pages/                         ← publikowany artefakt (katalog główny domeny)
+  index.html                   ← przekierowanie / → /slub-ani-i-pawla/
+  404.html                     ← kopia index.html aplikacji (fallback dla podstron, np. /slub-ani-i-pawla/plan-wesela)
+  CNAME                        ← pawel-rawicki.pl
+  .nojekyll
+  slub-ani-i-pawla/            ← cała aplikacja (index.html, JS/CSS, images/, fonts/, videos/, …)
+```
 
 1. W repozytorium na GitHubie wejdź w **Settings → Pages → Build and deployment → Source** i wybierz **GitHub Actions**.
-2. Wypchnij kod na `main` (`git push -u origin main`) — workflow „Deploy to GitHub Pages” zbuduje projekt (`npm ci`, `npm run build`), skopiuje `index.html` jako `404.html` (obsługa odświeżania podstron), doda `.nojekyll` (żeby pliki `_headers`/`_redirects` nie były pomijane) i opublikuje katalog `dist/slub-ani-i-pawla/browser`.
-3. **Własna domena `pawel-rawicki.pl`** — w repo jest plik `public/CNAME` z wpisem `pawel-rawicki.pl` (trafia do artefaktu Pages), a wszystkie adresy kanoniczne/SEO wskazują na `https://pawel-rawicki.pl/…`. Wykonaj jeszcze:
+2. Wypchnij kod na `main` (`git push -u origin main`) — workflow „Deploy to GitHub Pages” zbuduje projekt (`npm ci`, `npm run build`), przygotuje powyższy układ artefaktu i opublikuje katalog `dist/slub-ani-i-pawla/browser/pages`.
+3. **Własna domena `pawel-rawicki.pl`** — w repo jest plik `public/CNAME` z wpisem `pawel-rawicki.pl`. Wykonaj jeszcze:
    - w GitHubie: **Settings → Pages → Custom domain** → wpisz `pawel-rawicki.pl` → **Save**; po zweryfikowaniu DNS zaznacz **Enforce HTTPS**,
    - w panelu DNS domeny `pawel-rawicki.pl` ustaw rekordy **A** dla `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` (opcjonalnie **AAAA** dla `@`: `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`) oraz **CNAME** dla `www`: `czogran.github.io` (jeśli domena ma już inne rekordy A/CNAME, usuń je).
-   - Strona działa pod **https://pawel-rawicki.pl/** (katalog główny domeny).
+   - Strona działa pod **https://pawel-rawicki.pl/slub-ani-i-pawla/**; wejście na `https://pawel-rawicki.pl/` przekieruje na tę ścieżkę.
 
-Ręcznie (bez Actions) to samo uzyskasz, kopiując `index.html` jako `404.html` w katalogu publikacji (`cp dist/slub-ani-i-pawla/browser/index.html dist/slub-ani-i-pawla/browser/404.html`).
+Ręcznie (bez Actions) to samo uzyskasz, przygotowując katalog publikacji według powyższego schematu.
 
-### 3. Domena i HTTPS
+### 3. Domena, HTTPS i ścieżka `/slub-ani-i-pawla/`
 
-- Docelowa domena to **`https://pawel-rawicki.pl`**, a strona działa w katalogu głównym: `baseHref: "/"` w `angular.json`, `<base href="/">` w `src/index.html`, `start_url`/`scope` `"/"` w `public/site.webmanifest` oraz adresy `https://pawel-rawicki.pl/...` w `site.siteUrl`, `src/index.html`, `public/robots.txt` i `public/sitemap.xml`. Domena jest też wpisana w `public/CNAME` (dla GitHub Pages).
+- Strona ma bazę **`/slub-ani-i-pawla/`** jako pierwszy człon adresu: `baseHref` w `angular.json`, `<base href="/slub-ani-i-pawla/">` + skrypt przekierowujący w `src/index.html`, `start_url`/`scope` w `public/site.webmanifest` oraz adresy `https://pawel-rawicki.pl/slub-ani-i-pawla/...` w `site.siteUrl`, `src/index.html`, `public/robots.txt` i `public/sitemap.xml`. Domena jest też wpisana w `public/CNAME` (dla GitHub Pages).
 - Wszystkie zdjęcia, fonty i wideo używają ścieżek względnych (`images/...`, `fonts/...`, `videos/...`), więc działają względem `<base href>`.
 - **Jeśli zmienisz domenę**, zaktualizuj: `site.siteUrl` w `wedding.config.ts`, adresy `canonical`, `og:url`, `og:image`, `twitter:image` w `src/index.html`, `public/robots.txt`, `public/sitemap.xml` oraz `public/CNAME`.
-- **Jeśli chcesz publikować stronę w podkatalogu** (np. `https://pawel-rawicki.pl/slub-ani-i-pawla/`), ustaw `baseHref` w `angular.json` i `<base href>` w `src/index.html` na `/slub-ani-i-pawla/`, `start_url`/`scope` w manifeście, a adresy w `siteUrl`, `index.html`, `robots.txt`, `sitemap.xml` uzupełnij o ten podkatalog (pamiętaj też o katalogu `slub-ani-i-pawla/` w publikacji lub przepisaniu ścieżek).
+- **Jeśli zmienisz nazwę podkatalogu / chcesz stronę w katalogu głównym**, zmień razem: `baseHref` (`angular.json`), `<base href>` + skrypt przekierowania (`src/index.html`), `start_url`/`scope` (manifest), adresy w `siteUrl`, `index.html`, `robots.txt`, `sitemap.xml`, układ artefaktu w `.github/workflows/deploy.yml` (folder z aplikacją i przekierowanie w root `index.html`).
 - Po podpięciu domeny włącz darmowy certyfikat **HTTPS** i wymuś przekierowanie z `http://` oraz z `www` na wersję docelową.
 
 ### 4. Po wdrożeniu
@@ -605,7 +615,7 @@ Mapy są osadzane przez `iframe` z `https://www.google.com/maps?...&output=embed
 Zapytanie do mapy pochodzi z `address` (jeśli podany) lub `mapQuery`. Użyj pełnej, jednoznacznej nazwy i adresu (np. z Google Maps), aby uniknąć np. wielu miejsc o nazwie „Stary Młyn”.
 
 **Port 4200 jest zajęty.**
-Uruchom `npm start -- --port 4300` i otwórz `http://localhost:4300/`.
+Uruchom `npm start -- --port 4300` i otwórz `http://localhost:4300/slub-ani-i-pawla/`.
 
 **Odświeżenie podstrony daje 404 po wdrożeniu.**
 Brakuje przekierowania SPA na hostingu — wróć do sekcji [Routing SPA](#2-routing-spa-ważne).

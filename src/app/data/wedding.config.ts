@@ -17,7 +17,7 @@ export const WEDDING_CONFIG: WeddingConfig = {
     // Adres publikacji (domena) — używany w SEO,
     // canonical i Open Graph. Przy innej domenie/ścieżce zmień go tutaj oraz w src/index.html,
     // public/robots.txt i public/sitemap.xml.
-    siteUrl: 'https://pawel-rawicki.pl',
+    siteUrl: 'https://pawel-rawicki.pl/slub-ani-i-pawla',
     ogImage: '/images/og-cover.jpg',
   },
 
@@ -87,8 +87,8 @@ export const WEDDING_CONFIG: WeddingConfig = {
 
   photoAlbum: {
     eyebrow: 'Nasz wspólny album',
-    title: 'Ten dzień widziany',
-    accent: 'Waszymi oczami',
+    title: 'Ten dzień w',
+    accent: 'Waszych zdjęciach',
     lead: 'Uwieczniliście jakieś wyjątkowe chwile? Podzielcie się nimi z nami!',
     body: 'Stworzyliśmy wspólny album, do którego możecie dodawać zdjęcia i filmiki z naszego wesela.',
     buttonLabel: 'Dodaj zdjęcia z wesela',

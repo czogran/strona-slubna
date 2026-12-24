@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pawel-rawicki.pl/sitemap.xml
+Sitemap: https://pawel-rawicki.pl/slub-ani-i-pawla/sitemap.xml

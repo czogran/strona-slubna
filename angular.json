@@ -47,7 +47,7 @@
           "options": {
             "browser": "src/main.ts",
             "tsConfig": "tsconfig.app.json",
-            "baseHref": "/",
+            "baseHref": "/slub-ani-i-pawla/",
             "inlineStyleLanguage": "scss",
             "assets": [
               {
