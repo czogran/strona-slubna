@@ -46,6 +46,12 @@ jobs:
           # app index with <base href="/slub-ani-i-pawla/"> and inline redirect for paths outside the prefix.
           cp slub-ani-i-pawla/index.html 404.html
           cp slub-ani-i-pawla/CNAME CNAME
+          # Favicon/icon files at the domain root too (browsers/crawlers request /favicon.ico).
+          cp slub-ani-i-pawla/favicon.ico favicon.ico
+          cp slub-ani-i-pawla/favicon.svg favicon.svg
+          cp slub-ani-i-pawla/apple-touch-icon.png apple-touch-icon.png
+          cp slub-ani-i-pawla/icon-192.png icon-192.png
+          cp slub-ani-i-pawla/icon-512.png icon-512.png
           # Root request → redirect to /slub-ani-i-pawla/
           cat > index.html <<'EOF'
           <!doctype html>
@@ -53,7 +59,13 @@ jobs:
             <head>
               <meta charset="utf-8" />
               <meta name="robots" content="noindex" />
+              <meta name="theme-color" content="#faf5ee" />
               <title>Ania &amp; Paweł — bierzemy ślub</title>
+              <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
+              <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+              <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
+              <link rel="manifest" href="/slub-ani-i-pawla/site.webmanifest" />
+              <link rel="canonical" href="https://pawel-rawicki.pl/slub-ani-i-pawla/" />
               <script>
                 window.location.replace(
                   '/slub-ani-i-pawla/' + window.location.search + window.location.hash,

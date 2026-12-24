@@ -450,7 +450,8 @@ W repo jest workflow **`.github/workflows/deploy.yml`**, który przy każdym pus
 
 ```text
 pages/                         ← publikowany artefakt (katalog główny domeny)
-  index.html                   ← przekierowanie / → /slub-ani-i-pawla/
+  index.html                   ← przekierowanie / → /slub-ani-i-pawla/ (z linkami do favicon)
+  favicon.ico, favicon.svg, apple-touch-icon.png, icon-*.png  ← ikony domeny (root)
   404.html                     ← kopia index.html aplikacji (fallback dla podstron, np. /slub-ani-i-pawla/plan-wesela)
   CNAME                        ← pawel-rawicki.pl
   .nojekyll
