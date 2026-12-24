@@ -58,9 +58,9 @@ export const WEDDING_CONFIG: WeddingConfig = {
   },
 
   welcome: {
-    eyebrow: 'Witajcie',
-    title: 'Witajcie na naszej',
-    accent: 'weselnej stronie!',
+    eyebrow: 'Powitanie',
+    title: 'Cześć, miło Was',
+    accent: 'tutaj widzieć!',
     lead: 'Bardzo się cieszymy, że spędzicie ten dzień razem z nami.',
     paragraphs: [
       'Na tej stronie znajdziecie najważniejsze informacje o naszym ślubie i weselu — plan dnia, menu, alkohole, lokalizacje i wspólny album zdjęć.',

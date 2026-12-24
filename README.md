@@ -180,7 +180,7 @@ wedding: {
 - `pages.*.hero.image` / `pages.*.hero.imageMobile` — zdjęcie w tle nagłówka podstrony (`imageMobile` jest opcjonalne — używane do 767 px, np. w `/menu`, `/alkohole` i `/lokalizacje`).
 - `welcome` — nagłówek, lead, akapity, podpis (`signature`). Domyślny tekst powitalny:
 
-  > Witajcie na naszej weselnej stronie! Bardzo się cieszymy, że spędzicie ten dzień razem z nami. Na tej stronie znajdziecie najważniejsze informacje o naszym ślubie i weselu — plan dnia, menu, alkohole, lokalizacje i wspólny album zdjęć. Nie możemy się doczekać, aż się spotkamy z Wami! Ania i Paweł
+  > Cześć, miło Was tutaj widzieć! Bardzo się cieszymy, że spędzicie ten dzień razem z nami. Na tej stronie znajdziecie najważniejsze informacje o naszym ślubie i weselu — plan dnia, menu, alkohole, lokalizacje i wspólny album zdjęć. Nie możemy się doczekać, aż się spotkamy z Wami! Ania i Paweł
 
   (w konfiguracji jest podzielony na nagłówek `title` + `accent`, `lead`, `paragraphs` i `signature`).
 
@@ -510,18 +510,18 @@ Pełny adres źródła każdego zdjęcia to `https://images.unsplash.com/photo-{
 
 2. **Zdjęcia Ani i Pawła (prywatne)** — kadry z prywatnego archiwum Pary Młodej, przycięte i zapisane jako WebP:
 
-| Pliki w `public/images/`    | Gdzie widać                                      | Proporcje | Szerokości         |
-| --------------------------- | ------------------------------------------------ | --------- | ------------------ |
-| `welcome-couple-*`          | sekcja powitania („Witajcie na naszej stronie!”) | 4:5       | 560, 900, 1200 px  |
-| `welcome-rings-*`           | małe zdjęcie w sekcji powitania                  | 4:3       | 420, 720, 900 px   |
-| `album-confetti-*`          | sekcja wspólnego albumu (prośba o zdjęcia)       | 4:5       | 560, 900, 1100 px  |
-| `album-sparklers-*`         | małe zdjęcie w sekcji wspólnego albumu           | 16:11     | 480, 800, 1120 px  |
-| `header-menu-*`             | tło nagłówka `/menu` (desktop/tablet)            | 2:1       | 900, 1400, 2000 px |
-| `header-menu-mobile-*`      | tło nagłówka `/menu` (telefon)                   | 3:4       | 480, 800, 1080 px  |
-| `header-alcohols-*`         | tło nagłówka `/alkohole` (desktop/tablet)        | 2:1       | 900, 1400, 2000 px |
-| `header-alcohols-mobile-*`  | tło nagłówka `/alkohole` (telefon)               | 3:4       | 480, 800, 1080 px  |
-| `header-locations-*`        | tło nagłówka `/lokalizacje` (desktop/tablet)     | 2:1       | 900, 1400, 2000 px |
-| `header-locations-mobile-*` | tło nagłówka `/lokalizacje` (telefon)            | 3:4       | 480, 800, 1080 px  |
+| Pliki w `public/images/`    | Gdzie widać                                         | Proporcje | Szerokości         |
+| --------------------------- | --------------------------------------------------- | --------- | ------------------ |
+| `welcome-couple-*`          | sekcja powitania („Cześć, miło Was tutaj widzieć!”) | 4:5       | 560, 900, 1200 px  |
+| `welcome-rings-*`           | małe zdjęcie w sekcji powitania                     | 4:3       | 420, 720, 900 px   |
+| `album-confetti-*`          | sekcja wspólnego albumu (prośba o zdjęcia)          | 4:5       | 560, 900, 1100 px  |
+| `album-sparklers-*`         | małe zdjęcie w sekcji wspólnego albumu              | 16:11     | 480, 800, 1120 px  |
+| `header-menu-*`             | tło nagłówka `/menu` (desktop/tablet)               | 2:1       | 900, 1400, 2000 px |
+| `header-menu-mobile-*`      | tło nagłówka `/menu` (telefon)                      | 3:4       | 480, 800, 1080 px  |
+| `header-alcohols-*`         | tło nagłówka `/alkohole` (desktop/tablet)           | 2:1       | 900, 1400, 2000 px |
+| `header-alcohols-mobile-*`  | tło nagłówka `/alkohole` (telefon)                  | 3:4       | 480, 800, 1080 px  |
+| `header-locations-*`        | tło nagłówka `/lokalizacje` (desktop/tablet)        | 2:1       | 900, 1400, 2000 px |
+| `header-locations-mobile-*` | tło nagłówka `/lokalizacje` (telefon)               | 3:4       | 480, 800, 1080 px  |
 
 Nazwy plików (`welcome-couple`, `welcome-rings`, `album-confetti`, `album-sparklers`, `header-*`) zostały z pierwotnych zdjęć poglądowych — można je podmienić w `wedding.config.ts` (wystarczy zmienić nazwę i wymiary w `buildImage`).
 
