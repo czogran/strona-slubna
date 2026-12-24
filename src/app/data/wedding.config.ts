@@ -259,8 +259,7 @@ export const WEDDING_CONFIG: WeddingConfig = {
         eyebrow: 'Smaki wieczoru',
         title: 'Menu',
         accent: 'weselne',
-        subtitle:
-          'To, co znajdzie się na naszych stołach, wciąż się dopracowuje. Poniżej zebraliśmy kategorie — pełne menu pojawi się tutaj wkrótce.',
+        subtitle: '',
         image: buildImage(
           'header-menu',
           [900, 1400, 2000],
