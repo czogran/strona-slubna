@@ -445,7 +445,13 @@ server {
 
 #### GitHub Pages
 
-GitHub Pages nie obsługuje przekierowań SPA w prosty sposób — skopiuj `index.html` jako `404.html` w katalogu publikacji (`cp dist/slub-ani-i-pawla/browser/index.html dist/slub-ani-i-pawla/browser/404.html`). Projekt jest domyślnie budowany pod ścieżkę `/slub-ani-i-pawla/`, więc na GitHub Pages działa od razu pod `https://użytkownik.github.io/slub-ani-i-pawla/` (ustaw tylko `siteUrl` i adresy w `index.html`, `robots.txt`, `sitemap.xml` na ten adres).
+GitHub Pages nie obsługuje przekierowań SPA w prosty sposób, dlatego w repo jest gotowy workflow **`.github/workflows/deploy.yml`**, który przy każdym pushu do `main` (oraz ręcznie z zakładki Actions) buduje stronę i publikuje ją na GitHub Pages:
+
+1. W repozytorium na GitHubie wejdź w **Settings → Pages → Build and deployment → Source** i wybierz **GitHub Actions**.
+2. Wypchnij kod na `main` (`git push -u origin main`) — workflow „Deploy to GitHub Pages” zbuduje projekt (`npm ci`, `npm run build`), skopiuje `index.html` jako `404.html` (obsługa odświeżania podstron), doda `.nojekyll` (żeby pliki `_headers`/`_redirects` nie były pomijane) i opublikuje katalog `dist/slub-ani-i-pawla/browser`.
+3. Strona będzie pod `https://<użytkownik>.github.io/slub-ani-i-pawla/` (domyślna ścieżka `/slub-ani-i-pawla/` jest już ustawiona). Jeśli chcesz własną domenę, dodaj ją w Settings → Pages → Custom domain, a wtedy zaktualizuj `site.siteUrl`, `src/index.html`, `public/robots.txt` i `public/sitemap.xml` (patrz niżej).
+
+Ręcznie (bez Actions) to samo uzyskasz, kopiując `index.html` jako `404.html` w katalogu publikacji (`cp dist/slub-ani-i-pawla/browser/index.html dist/slub-ani-i-pawla/browser/404.html`).
 
 ### 3. Domena, HTTPS i domyślna ścieżka `/slub-ani-i-pawla/`
 
