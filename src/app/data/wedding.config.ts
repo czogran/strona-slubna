@@ -277,7 +277,7 @@ export const WEDDING_CONFIG: WeddingConfig = {
         eyebrow: 'Karta dań',
         title: 'Smaki, które',
         accent: 'poznamy razem',
-        lead: 'Każda część menu będzie mieć swoje miejsce przy naszym stole. Poniżej znajdziecie kategorie — konkretne dania i opisy dodamy, gdy ustalimy finalny wybór.',
+        lead: '',
       },
       emptyMessage: 'Szczegóły tej części menu pojawią się wkrótce.',
       footNote: 'Menu będziemy aktualizować na bieżąco, gdy tylko ustalimy ostatnie szczegóły.',
