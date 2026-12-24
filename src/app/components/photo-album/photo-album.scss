@@ -2,6 +2,15 @@
   display: block;
 }
 
+.album__anchor {
+  position: absolute;
+  top: calc(-1 * var(--header-offset) - 8px);
+  left: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
 .album {
   position: relative;
   padding: calc(var(--section) * 1.05) 0;

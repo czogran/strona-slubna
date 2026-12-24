@@ -31,14 +31,15 @@ Static assets (`public/`) are copied verbatim into `dist/slub-ani-i-pawla/browse
 
 ## 2. Routes, layout and base path
 
-| Path (under base) | Component         | `data.seo`  | Notes                                                              |
-| ----------------- | ----------------- | ----------- | ------------------------------------------------------------------ |
-| `/`               | `HomePage`        | `home`      | `hero`, `welcome`, `photo-album`, `locations` sections             |
-| `/plan-wesela`    | `WeddingPlanPage` | `plan`      | page hero with video background + `timeline`                       |
-| `/menu`           | `MenuPage`        | `menu`      | page hero + 7 menu category cards (empty state per category)       |
-| `/alkohole`       | `AlcoholsPage`    | `alcohols`  | page hero + interactive alcohols table                             |
-| `/lokalizacje`    | `LocationsPage`   | `locations` | page hero + "Dojazd" block on top, wide alternating location cards |
-| `**`              | `NotFoundPage`    | `notFound`  | friendly 404 page with link home                                   |
+| Path (under base) | Component         | `data.seo`   | Notes                                                              |
+| ----------------- | ----------------- | ------------ | ------------------------------------------------------------------ |
+| `/`               | `HomePage`        | `home`       | `hero`, `welcome`, `photo-album`, `locations` sections             |
+| `/plan-wesela`    | `WeddingPlanPage` | `plan`       | page hero with video background + `timeline`                       |
+| `/menu`           | `MenuPage`        | `menu`       | page hero + 7 menu category cards (empty state per category)       |
+| `/alkohole`       | `AlcoholsPage`    | `alcohols`   | page hero + interactive alcohols table                             |
+| `/fotobudka`      | `PhotoboothPage`  | `photobooth` | placeholder page (title + short text, no hero)                     |
+| `/lokalizacje`    | `LocationsPage`   | `locations`  | page hero + "Dojazd" block on top, wide alternating location cards |
+| `**`              | `NotFoundPage`    | `notFound`   | friendly 404 page with link home                                   |
 
 - All routes are lazy (`loadComponent`), declared in `src/app/app.routes.ts`; titles live on route config, descriptions in `WEDDING_CONFIG.seo`. `SeoService` subscribes to `NavigationEnd` and updates title, meta description, Open Graph/Twitter tags and `<link rel="canonical">` (`siteUrl + path`).
 - `withInMemoryScrolling({ scrollPositionRestoration: 'enabled', anchorScrolling: 'enabled' })`.
@@ -107,6 +108,10 @@ Inputs `location`, `index`, `wide`, `flip`; output `showOnMap`. Renders image (`
 `PageHeroComponent` renders `<section class="page-hero">` with `.page-hero__media`: `<picture>` (image + optional mobile source) as base layer, plus optional `<video class="page-hero__video">` when `config.video` is set (`autoplay muted loop playsinline preload="metadata"`, `poster`; mobile variant chosen via `matchMedia('(max-width: 767px)')` computed signals). A gradient veil sits above the media (z-index -1) and the centered content (eyebrow, optional subtitle, `h1` with accent span) above it. Under `prefers-reduced-motion: reduce` the video is hidden and the still image remains. No sprig decoration (removed).
 
 `WeddingPlanPage`: page hero (video background `public/videos/plan-bg.mp4` / `plan-bg-mobile.mp4`, posters, `header-plan` / `header-plan-mobile` image fallback — frames from the same video) + `app-timeline` (alternating timeline of `schedule`; first item `Msza ślubna` 15:00).
+
+### `/fotobudka`
+
+`PhotoboothPage`: placeholder only — centered `app-section-title` (`pages.photobooth`: `eyebrow`, `title`, `accent`, `text`) on ivory background, no hero image, no backend. Replace with real content when ready.
 
 ### `/menu`
 

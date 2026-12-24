@@ -365,6 +365,13 @@ export const WEDDING_CONFIG: WeddingConfig = {
       },
     },
 
+    photobooth: {
+      eyebrow: 'Fotobudka',
+      title: 'Fotobudka',
+      accent: 'wkrótce',
+      text: 'Ta część strony jest jeszcze w przygotowaniu.',
+    },
+
     notFound: {
       eyebrow: 'Błąd 404',
       title: 'Ta ścieżka prowadzi',
@@ -769,6 +776,10 @@ export const WEDDING_CONFIG: WeddingConfig = {
       title: 'Lokalizacje i dojazd — Ania & Paweł',
       description:
         'Kościół Świętego Kazimierza w Pruszkowie, Hotel Boss i Stary Młyn — adresy, mapy i nawigacja na wesele Ani i Pawła 17 kwietnia 2027.',
+    },
+    photobooth: {
+      title: 'Fotobudka — Ania & Paweł',
+      description: 'Fotobudka na weselu Ani i Pawła — szczegóły wkrótce.',
     },
     notFound: {
       title: 'Nie znaleziono strony — Ania & Paweł',

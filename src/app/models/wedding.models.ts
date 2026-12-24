@@ -1,4 +1,5 @@
-export type SeoKey = 'home' | 'plan' | 'menu' | 'alcohols' | 'locations' | 'notFound';
+export type SeoKey =
+  'home' | 'plan' | 'menu' | 'alcohols' | 'locations' | 'photobooth' | 'notFound';
 
 export type LocationKind = 'church' | 'reception' | 'venue';
 
@@ -58,6 +59,8 @@ export interface NavItem {
   index: string;
   label: string;
   path: string;
+  /** Opcjonalny fragment adresu (np. "album" → /#album). */
+  fragment?: string;
 }
 
 export interface SectionIntro {
@@ -265,6 +268,13 @@ export interface WeddingConfig {
     locations: {
       hero: PageHeroConfig;
       intro: SectionIntro;
+    };
+    photobooth: {
+      eyebrow: string;
+      title: string;
+      accent: string;
+      /** Krótki tekst placeholdera pod tytułem. */
+      text: string;
     };
     notFound: {
       eyebrow: string;

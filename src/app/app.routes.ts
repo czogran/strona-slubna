@@ -32,6 +32,12 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/locations/locations').then((m) => m.LocationsPage),
   },
   {
+    path: 'fotobudka',
+    title: 'Fotobudka — Ania & Paweł',
+    data: { seo: 'photobooth' },
+    loadComponent: () => import('./pages/photobooth/photobooth').then((m) => m.PhotoboothPage),
+  },
+  {
     path: '**',
     title: 'Nie znaleziono strony — Ania & Paweł',
     data: { seo: 'notFound' },

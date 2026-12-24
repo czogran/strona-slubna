@@ -28,6 +28,7 @@ Strona jest w pełni statyczna (brak backendu, bazy danych, logowania i formular
 | `/plan-wesela`     | Plan wesela   | Elegancka, naprzemienna oś czasu z 8 punktami programu (godzina ceremonii 15:00, pozostałe do uzupełnienia)                                                                           |
 | `/menu`            | Menu          | 7 kategorii (Przystawki, Obiad, Dania gorące, Zimna płyta, Desery, Tort, Napoje) z eleganckimi miejscami na dania                                                                     |
 | `/alkohole`        | Alkohole      | Tabela alkoholi w 6 kategoriach (Wódki, Wódki smakowe, Whisky, Wina, Piwo, Inne) — zdjęcie, nazwa, pojemność i liczba butelek                                                         |
+| `/fotobudka`       | Fotobudka     | Prosta strona-placeholder („Fotobudka wkrótce”) — treść do uzupełnienia w konfiguracji                                                                                                |
 | `/lokalizacje`     | Lokalizacje   | Najpierw blok „Dojazd” — mapa z trasą z kościoła do Hotelu Boss i zakładkami miejsc, a poniżej rozbudowane karty: Kościół Świętego Kazimierza w Pruszkowie, Hotel Boss, Stary Młyn    |
 | dowolny inny adres | 404           | Przyjazna strona „Ta ścieżka prowadzi donikąd” z powrotem na stronę główną                                                                                                            |
 
@@ -109,7 +110,7 @@ src/
   app/
     app.ts               szkielet: skip-link, nagłówek, router-outlet, stopka
     app.config.ts        routing + przywracanie pozycji przewinięcia
-    app.routes.ts        trasy: /, /plan-wesela, /menu, /alkohole, /lokalizacje, **
+    app.routes.ts        trasy: /, /plan-wesela, /menu, /alkohole, /fotobudka, /lokalizacje, **
 
     data/
       wedding.config.ts  ⭐ JEDNO MIEJSCE DO EDYCJI TREŚCI
@@ -518,23 +519,25 @@ W `public/images/` nie ma już żadnych zdjęć poglądowych z banków — wszys
 
 1. **Zdjęcia Ani i Pawła (prywatne)** — kadry z prywatnego archiwum Pary Młodej (zdjęcia z telefonu), przycięte i zapisane jako WebP. Zdjęcia hero i nagłówków podstron to kompozycje: rozmyte, przyciemnione tło + mniejsze całe zdjęcie na środku (żeby cała scena była widoczna). `og-cover.jpg` (podgląd linku) i `header-plan-*` to klatki z prywatnego nagrania wideo (to samo, z którego zrobiono tło wideo `/plan-wesela`):
 
-| Pliki w `public/images/`    | Gdzie widać                                                       | Proporcje | Szerokości         |
-| --------------------------- | ----------------------------------------------------------------- | --------- | ------------------ |
-| `hero-desktop-*`            | tło hero na stronie głównej (desktop/tablet)                      | 2:1       | 960, 1600, 2400 px |
-| `hero-mobile-*`             | tło hero na stronie głównej (telefon)                             | 9:16      | 480, 800, 1080 px  |
-| `welcome-couple-*`          | sekcja powitania („Cześć, miło Was tutaj widzieć!”)               | 4:5       | 560, 900, 1200 px  |
-| `welcome-rings-*`           | małe zdjęcie w sekcji powitania                                   | 4:3       | 420, 720, 900 px   |
-| `album-confetti-*`          | sekcja wspólnego albumu (prośba o zdjęcia)                        | 4:5       | 560, 900, 1100 px  |
-| `album-sparklers-*`         | małe zdjęcie w sekcji wspólnego albumu                            | 16:11     | 480, 800, 1120 px  |
-| `header-menu-*`             | tło nagłówka `/menu` (desktop/tablet)                             | 2:1       | 900, 1400, 2000 px |
-| `header-menu-mobile-*`      | tło nagłówka `/menu` (telefon)                                    | 3:4       | 480, 800, 1080 px  |
-| `header-alcohols-*`         | tło nagłówka `/alkohole` (desktop/tablet)                         | 2:1       | 900, 1400, 2000 px |
-| `header-alcohols-mobile-*`  | tło nagłówka `/alkohole` (telefon)                                | 3:4       | 480, 800, 1080 px  |
-| `header-locations-*`        | tło nagłówka `/lokalizacje` (desktop/tablet)                      | 2:1       | 900, 1400, 2000 px |
-| `header-locations-mobile-*` | tło nagłówka `/lokalizacje` (telefon)                             | 3:4       | 480, 800, 1080 px  |
-| `header-plan-*`             | zapasowe tło nagłówka `/plan-wesela` (kadr z wideo)               | 2:1       | 900, 1400, 2000 px |
-| `header-plan-mobile-*`      | zapasowe tło nagłówka `/plan-wesela` na telefon (kadr z wideo)    | 3:4       | 480, 800, 1080 px  |
-| `og-cover.jpg`              | podgląd linku w mediach społecznościowych (kadr z wideo + napisy) | 1200×630  | —                  |
+| Pliki w `public/images/`     | Gdzie widać                                                       | Proporcje | Szerokości         |
+| ---------------------------- | ----------------------------------------------------------------- | --------- | ------------------ |
+| `hero-desktop-*`             | tło hero na stronie głównej (desktop/tablet)                      | 2:1       | 960, 1600, 2400 px |
+| `hero-mobile-*`              | tło hero na stronie głównej (telefon)                             | 9:16      | 480, 800, 1080 px  |
+| `welcome-couple-*`           | sekcja powitania („Cześć, miło Was tutaj widzieć!”)               | 4:5       | 560, 900, 1200 px  |
+| `welcome-rings-*`            | małe zdjęcie w sekcji powitania                                   | 4:3       | 420, 720, 900 px   |
+| `album-confetti-*`           | sekcja wspólnego albumu (prośba o zdjęcia)                        | 4:5       | 560, 900, 1100 px  |
+| `album-sparklers-*`          | małe zdjęcie w sekcji wspólnego albumu                            | 16:11     | 480, 800, 1120 px  |
+| `header-menu-*`              | tło nagłówka `/menu` (desktop/tablet)                             | 2:1       | 900, 1400, 2000 px |
+| `header-menu-mobile-*`       | tło nagłówka `/menu` (telefon)                                    | 3:4       | 480, 800, 1080 px  |
+| `header-photobooth-*`        | tło nagłówka `/fotobudka` (desktop/tablet)                        | 2:1       | 900, 1400, 2000 px |
+| `header-photobooth-mobile-*` | tło nagłówka `/fotobudka` (telefon)                               | 3:4       | 480, 800, 1080 px  |
+| `header-alcohols-*`          | tło nagłówka `/alkohole` (desktop/tablet)                         | 2:1       | 900, 1400, 2000 px |
+| `header-alcohols-mobile-*`   | tło nagłówka `/alkohole` (telefon)                                | 3:4       | 480, 800, 1080 px  |
+| `header-locations-*`         | tło nagłówka `/lokalizacje` (desktop/tablet)                      | 2:1       | 900, 1400, 2000 px |
+| `header-locations-mobile-*`  | tło nagłówka `/lokalizacje` (telefon)                             | 3:4       | 480, 800, 1080 px  |
+| `header-plan-*`              | zapasowe tło nagłówka `/plan-wesela` (kadr z wideo)               | 2:1       | 900, 1400, 2000 px |
+| `header-plan-mobile-*`       | zapasowe tło nagłówka `/plan-wesela` na telefon (kadr z wideo)    | 3:4       | 480, 800, 1080 px  |
+| `og-cover.jpg`               | podgląd linku w mediach społecznościowych (kadr z wideo + napisy) | 1200×630  | —                  |
 
 Nazwy plików (`welcome-couple`, `welcome-rings`, `album-confetti`, `album-sparklers`, `hero-*`, `header-*`) można podmienić w `wedding.config.ts` (wystarczy zmienić nazwę i wymiary w `buildImage`). Źródłowe zdjęcia z telefonu są w prywatnym archiwum Ani i Pawła (poza repozytorium).
 

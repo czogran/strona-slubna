@@ -1,0 +1,16 @@
+<section class="photobooth-page grain" aria-label="Fotobudka">
+  <div class="container photobooth-page__inner" appReveal>
+    @if (page.eyebrow) {
+      <span class="eyebrow eyebrow--center">{{ page.eyebrow }}</span>
+    }
+    <h1 class="title photobooth-page__title">
+      {{ page.title }}
+      @if (page.accent) {
+        <span class="accent">{{ page.accent }}</span>
+      }
+    </h1>
+    @if (page.text) {
+      <p class="lead photobooth-page__text">{{ page.text }}</p>
+    }
+  </div>
+</section>

@@ -21,10 +21,11 @@
       <nav class="site-footer__nav" aria-label="Nawigacja w stopce">
         <span class="site-footer__heading">Na stronie</span>
         <ul>
-          @for (item of navItems; track item.path) {
+          @for (item of navItems; track item.label) {
             <li>
               <a
                 [routerLink]="item.path"
+                [fragment]="item.fragment"
                 routerLinkActive="is-active"
                 [routerLinkActiveOptions]="{ exact: item.path === '/' }"
               >

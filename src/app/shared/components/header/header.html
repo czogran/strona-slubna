@@ -20,10 +20,11 @@
     </a>
 
     <nav class="site-nav" aria-label="Nawigacja główna">
-      @for (item of navItems; track item.path) {
+      @for (item of navItems; track item.label) {
         <a
           class="site-nav__link"
           [routerLink]="item.path"
+          [fragment]="item.fragment"
           routerLinkActive="is-active"
           [routerLinkActiveOptions]="{ exact: item.path === '/' }"
           ariaCurrentWhenActive="page"
@@ -79,10 +80,11 @@
       </div>
 
       <nav class="mobile-nav" aria-label="Nawigacja mobilna">
-        @for (item of navItems; track item.path; let i = $index) {
+        @for (item of navItems; track item.label; let i = $index) {
           <a
             class="mobile-nav__link"
             [routerLink]="item.path"
+            [fragment]="item.fragment"
             routerLinkActive="is-active"
             [routerLinkActiveOptions]="{ exact: item.path === '/' }"
             ariaCurrentWhenActive="page"

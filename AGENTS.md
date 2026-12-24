@@ -25,7 +25,7 @@ npx prettier --write <files> # format changed files (printWidth 100, singleQuote
 - `src/app/core/utils/` — `date.util.ts` (Polish date + optional time), `map.util.ts` (Google Maps embed/directions URLs, route resolution, address/time/website helpers).
 - `src/app/shared/components/` — reusable UI: `header`, `footer`, `location-card`, `route-links`, `wedding-map` (in `components/`), `page-hero`, `section-title`, `icon`, `botanical-sprig`.
 - `src/app/components/` — home page sections: `hero`, `welcome`, `photo-album`, `locations`, `timeline`, `wedding-map`.
-- `src/app/pages/` — lazy-loaded route pages: `home`, `wedding-plan`, `menu`, `alcohols`, `locations`, `not-found`.
+- `src/app/pages/` — lazy-loaded route pages: `home`, `wedding-plan`, `menu`, `alcohols`, `photobooth`, `locations`, `not-found`.
 - `public/` — images (`public/images`, `public/images/alcohols`), videos (`public/videos`), self-hosted fonts (`public/fonts`), favicons, `site.webmanifest`, `robots.txt`, `sitemap.xml`, `_redirects`, `_headers`.
 - `src/index.html` — `<base href>`, inline `@font-face` rules, meta/canonical/OG, favicon + font preloads, inline redirect script → base path.
 - `src/styles.scss` — CSS custom properties (`:root` theme tokens), reset, typography, buttons, utilities, animations.
@@ -49,6 +49,7 @@ npx prettier --write <files> # format changed files (printWidth 100, singleQuote
 - Alcohols (`/alkohole`): a **table** (not cards) with 6 categories — Wódki, Wódki smakowe, Whisky, Wina, Piwo, Inne — columns Trunek / Pojemność / Ilość. Each item has `name`, optional `description` (subtype), `volume`, `quantity`, `info` (short tasting note: CSS tooltip on hover, expandable detail row on click/tap, `aria-expanded` button) and a 288 px tile image in `public/images/alcohols/`.
 - Plan (`/plan-wesela`): timeline of 8 points, first is "Msza ślubna" at 15:00, others `time: null`. Page hero has a **muted looping video background** with poster, separate mobile crop and the image as `prefers-reduced-motion` fallback.
 - Photo album URL: real shared Google Drive folder is configured in `photoAlbum.url`.
+- Navigation (`navigation.data.ts`): Start, Plan wesela, Menu, Alkohole, Fotobudka (`/fotobudka`, intentionally only a **placeholder** — `pages.photobooth`: eyebrow/title/accent/text; do not build full content or generate images unless asked), Nasz wspólny album (`/` + fragment `album` → homepage `#album`), Lokalizacje.
 
 ## Base path, assets and fonts (easy to break)
 
