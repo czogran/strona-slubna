@@ -313,7 +313,7 @@ export const WEDDING_CONFIG: WeddingConfig = {
         eyebrow: 'Karta trunków',
         title: 'Wybrane z myślą o',
         accent: 'wspólnym toaście',
-        lead: 'Poniżej znajdziecie alkohole, które pojawią się na naszym weselu — wraz z pojemnościami i liczbą butelek.',
+        lead: '',
       },
       emptyMessage: 'Karta tej kategorii pojawi się wkrótce.',
     },
