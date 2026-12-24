@@ -95,6 +95,7 @@ npm run ng -- ... # dostęp do Angular CLI
 public/
   fonts/                 fonty WOFF2 (Cormorant Garamond, Manrope) + licencje OFL
   images/                zoptymalizowane zdjęcia WebP (kilka szerokości) + og-cover.jpg
+  videos/                tło wideo nagłówka /plan-wesela (MP4 + postery; wersja na telefon)
   favicon.ico, favicon.svg, apple-touch-icon.png, icon-192.png, icon-512.png
   site.webmanifest       manifest PWA
   robots.txt, sitemap.xml
@@ -178,6 +179,7 @@ wedding: {
 - `hero.eyebrow`, `hero.ctaLabel`, `hero.scrollLabel` — teksty na ekranie powitalnym.
 - `hero.image` / `hero.imageMobile` — zdjęcie na desktop/tablet i osobny kadr na telefon.
 - `pages.*.hero.image` / `pages.*.hero.imageMobile` — zdjęcie w tle nagłówka podstrony (`imageMobile` jest opcjonalne — używane do 767 px, np. w `/menu`, `/alkohole` i `/lokalizacje`).
+- `pages.plan.hero.video` — opcjonalne tło wideo nagłówka (wyciszone MP4 w pętli, `poster`, osobny kadr pionowy `srcMobile` na telefon). Zdjęcie `image` zostaje jako fallback przy `prefers-reduced-motion`. Pliki leżą w `public/videos/`.
 - `welcome` — nagłówek, lead, akapity, podpis (`signature`). Domyślny tekst powitalny:
 
   > Cześć, miło Was tutaj widzieć! Bardzo się cieszymy, że spędzicie ten dzień razem z nami. Na tej stronie znajdziecie najważniejsze informacje o naszym ślubie i weselu — plan dnia, menu, alkohole, lokalizacje i wspólny album zdjęć. Nie możemy się doczekać, aż się spotkamy z Wami! Ania i Paweł
@@ -562,6 +564,16 @@ Zdjęcie `location-church-*` (karta kościoła na stronie głównej i podstronie
 - **Zmiany:** kadr przycięty do proporcji 4:3, przeskalowany do szerokości 520, 840 i 1100 px oraz zapisany w formacie WebP.
 
 Pliki `location-church-*` są utworami zależnymi i również podlegają licencji CC BY-SA 4.0. Atrybucja jest widoczna na karcie lokalizacji jako plakietka `photoNote` („Fot. Marcin Ziółkowski · CC BY-SA 4.0”). Jeśli podmienisz zdjęcie na własne, ustaw `photoNote: null`.
+
+### Wideo (tło planu wesela)
+
+Nagłówek `/plan-wesela` ma w tle wyciszone, zapętlone wideo z prywatnego nagrania Ani i Pawła (skonwertowane z HEVC 10-bit do uniwersalnego H.264 / yuv420p):
+
+- `public/videos/plan-bg.mp4` — 1280×720 (desktop/tablet), bez ścieżki dźwiękowej, `faststart`,
+- `public/videos/plan-bg-mobile.mp4` — 576×720 (pionowy kadr na telefon, do 767 px),
+- `public/videos/plan-video-poster.jpg`, `plan-video-poster-mobile.jpg` — klatki-posterki.
+
+Przy włączonym „ograniczeniu animacji” (`prefers-reduced-motion`) wideo się nie wyświetla — zostaje zdjęcie `header-plan-*`.
 
 Ikony SVG (w `src/app/shared/components/icon/icon.ts`), favicony, ikony PWA oraz dekoracyjne gałązki oliwne zostały narysowane specjalnie na potrzeby tego projektu.
 

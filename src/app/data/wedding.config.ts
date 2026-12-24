@@ -226,8 +226,7 @@ export const WEDDING_CONFIG: WeddingConfig = {
         eyebrow: 'Dzień ślubu',
         title: 'Plan',
         accent: 'wesela',
-        subtitle:
-          'Wszystko, co wydarzy się tego dnia — od pierwszych chwil w kościele po wspólną zabawę na parkiecie.',
+        subtitle: '',
         image: buildImage(
           'header-plan',
           [900, 1400, 2000],
@@ -267,7 +266,7 @@ export const WEDDING_CONFIG: WeddingConfig = {
           [900, 1400, 2000],
           2000,
           1000,
-          'Ania i Paweł przy stoliku w pizzerii — wspólne selfie',
+          'Ania i Paweł przy stoliku w restauracji — wspólne selfie z jedzeniem',
           '100vw',
           '50% 45%',
         ),
@@ -276,7 +275,7 @@ export const WEDDING_CONFIG: WeddingConfig = {
           [480, 800, 1080],
           1080,
           1440,
-          'Ania i Paweł przy stoliku w pizzerii — wspólne selfie',
+          'Ania i Paweł przy stoliku w restauracji — wspólne selfie z jedzeniem',
           '100vw',
           '50% 45%',
         ),
