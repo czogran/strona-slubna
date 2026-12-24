@@ -106,7 +106,7 @@ Inputs `location`, `index`, `wide`, `flip`; output `showOnMap`. Renders image (`
 
 `PageHeroComponent` renders `<section class="page-hero">` with `.page-hero__media`: `<picture>` (image + optional mobile source) as base layer, plus optional `<video class="page-hero__video">` when `config.video` is set (`autoplay muted loop playsinline preload="metadata"`, `poster`; mobile variant chosen via `matchMedia('(max-width: 767px)')` computed signals). A gradient veil sits above the media (z-index -1) and the centered content (eyebrow, optional subtitle, `h1` with accent span) above it. Under `prefers-reduced-motion: reduce` the video is hidden and the still image remains. No sprig decoration (removed).
 
-`WeddingPlanPage`: page hero (video background `public/videos/plan-bg.mp4` / `plan-bg-mobile.mp4`, posters, `header-plan` image fallback) + `app-timeline` (alternating timeline of `schedule`; first item `Msza ślubna` 15:00).
+`WeddingPlanPage`: page hero (video background `public/videos/plan-bg.mp4` / `plan-bg-mobile.mp4`, posters, `header-plan` / `header-plan-mobile` image fallback — frames from the same video) + `app-timeline` (alternating timeline of `schedule`; first item `Msza ślubna` 15:00).
 
 ### `/menu`
 
@@ -132,7 +132,7 @@ Page hero (composite image on blurred backdrop, zooms changed a few times — cu
 - **Images**: optimised WebP variants generated offline with Python/Pillow (LANCZOS, quality ~76–84, `method=6`). Location cards: 4:3, widths 520/840/1100. Album/welcome: 4:5 (or 4:3 for the small welcome detail, 16:11 for the small album tile). Heroes: home 2400×1543 desktop + 1080×1920 mobile; page heroes 2:1 (900/1400/2000) + 3:4 mobile (480/800/1080). Several hero/photo backgrounds are **composites** (blurred, darkened cover background + smaller whole photo with a feathered alpha mask) to keep the full picture visible ("zoom out").
 - **Alcohol tiles**: `public/images/alcohols/<id>-144.webp` and `-288.webp`, square white canvas 288×288, source scaled to fit 264 px box, centred. Displayed 48×48 px in the table.
 - **Video**: source HEVC 10-bit phone clip → H.264 yuv420p without audio, `+faststart`: `public/videos/plan-bg.mp4` (1280×720) and `plan-bg-mobile.mp4` (576×720, cropped to portrait around the couple) plus JPG posters (`plan-video-poster*.jpg`). Referenced from `pages.plan.hero.video`.
-- **Brand assets**: favicon set, PWA icons, `og-cover.jpg` (1200×630) generated with Pillow (`og-cover` still shows "DATA ŚLUBU WKRÓTCE" from an earlier design — harmless, replace if desired).
+- **Brand assets**: favicon set and PWA icons; `og-cover.jpg` (1200×630) is generated with Pillow from a frame of the couple's private video (names, section list, "17 KWIETNIA 2027 · PRUSZKÓW"). No stock/Unsplash photos remain — all photos are the couple's own or selected by them (church, hotel, products).
 - **Fonts**: static OFL files from Google Fonts, stored in `public/fonts` with license text files.
 
 ## 8. Performance, SEO, accessibility

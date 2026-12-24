@@ -372,7 +372,7 @@ Większość danych jest już uzupełniona (data i godzina ślubu, godziny mszy 
 - [ ] **Opisy punktów planu** — przykładowe, krótkie opisy w `schedule`; dostosuj do rzeczywistego przebiegu dnia.
 - [ ] **Dania w menu** — dodaj pozycje do `items` w `menuCategories` (obecnie puste tablice).
 - [ ] **Alkohole** — lista uzupełniona (6 kategorii w formie tabeli: nazwy trunków, pojemności i liczba butelek ze zsumowanej listy zakupów, zdjęcia produktów). Sprawdź pozycje „Jasne” i „Mirosławiec” w kategorii Piwo — jeśli to konkretne marki, dopisz pełne nazwy i podmień zdjęcia.
-- [ ] **Zdjęcia** — hero (desktop i telefon), powitanie (duże i małe), sekcja wspólnego albumu (duże i małe), tła nagłówków `/menu`, `/alkohole` i `/lokalizacje`: prywatne zdjęcia Ani i Pawła (kompozycje z rozmytym tłem); kościół: Wikimedia Commons (Marcin Ziółkowski, CC BY-SA 4.0, z widoczną atrybucją); Hotel Boss i Stary Młyn: zdjęcia z materiałów hotelu; zdjęcia produktów alkoholowych: packshoty ze stron producentów i sklepów (szczegóły i źródła w sekcji [Zdjęcia, fonty i licencje](#zdjęcia-fonty-i-licencje)); pozostałe (nagłówek `/plan-wesela`, `og-cover.jpg`) to materiały poglądowe z Unsplash. Przed publikacją warto podmienić pozostałe zdjęcia poglądowe i ustalić prawa do zdjęć hotelu i produktów (albo zastąpić je własnymi). Przy kościele usuń `photoNote` dopiero po podmianie zdjęcia.
+- [ ] **Zdjęcia** — hero (desktop i telefon), powitanie (duże i małe), sekcja wspólnego albumu (duże i małe), tła nagłówków `/menu`, `/alkohole`, `/lokalizacje` i `/plan-wesela` (kadr z wideo) oraz `og-cover.jpg` (kadr z wideo): prywatne zdjęcia/nagranie Ani i Pawła; kościół: Wikimedia Commons (Marcin Ziółkowski, CC BY-SA 4.0, z widoczną atrybucją); Hotel Boss i Stary Młyn: zdjęcia z materiałów hotelu; zdjęcia produktów alkoholowych: packshoty ze stron producentów i sklepów (szczegóły i źródła w sekcji [Zdjęcia, fonty i licencje](#zdjęcia-fonty-i-licencje)). Przed publikacją warto ustalić prawa do zdjęć hotelu i produktów (albo zastąpić je własnymi). Przy kościele usuń `photoNote` dopiero po podmianie zdjęcia.
 - [ ] **Domena i ścieżka** — strona działa pod **`https://pawel-rawicki.pl/slub-ani-i-pawla/`** (GitHub Pages + `public/CNAME`). Jeśli zmienisz domenę, zaktualizuj `site.siteUrl`, `src/index.html`, `public/robots.txt`, `public/sitemap.xml` i `public/CNAME` (szczegóły w sekcji [Wdrożenie](#wdrożenie-na-hosting-statyczny)), a jeśli chcesz własny podgląd — także `public/images/og-cover.jpg`.
 - [ ] **Teksty** — przejrzyj `welcome`, `photoAlbum`, `pages.*`, opis hero, SEO i stopkę, czy odpowiadają Waszemu stylowi.
 
@@ -512,37 +512,33 @@ Ręcznie (bez Actions) to samo uzyskasz, przygotowując katalog publikacji wedł
 
 ## Zdjęcia, fonty i licencje
 
-### Zdjęcia (Ania i Paweł, Unsplash, Wikimedia Commons, materiały Hotelu Boss i zdjęcia produktów)
+### Zdjęcia (Ania i Paweł, Wikimedia Commons, materiały Hotelu Boss i zdjęcia produktów)
 
-Zdjęcia w `public/images/` pochodzą z kilku źródeł:
+W `public/images/` nie ma już żadnych zdjęć poglądowych z banków — wszystkie zdjęcia pochodzą z materiałów Ani i Pawła albo z miejsc/produktów wskazanych przez nich.
 
-1. **Materiały poglądowe z Unsplash** — pobrane i przekonwertowane do WebP. Nie przedstawiają Ani i Pawła ani rzeczywistych miejsc wesela — przed publikacją podmień je na własne (lub inne zdjęcia zgodne z licencją Unsplash).
+1. **Zdjęcia Ani i Pawła (prywatne)** — kadry z prywatnego archiwum Pary Młodej (zdjęcia z telefonu), przycięte i zapisane jako WebP. Zdjęcia hero i nagłówków podstron to kompozycje: rozmyte, przyciemnione tło + mniejsze całe zdjęcie na środku (żeby cała scena była widoczna). `og-cover.jpg` (podgląd linku) i `header-plan-*` to klatki z prywatnego nagrania wideo (to samo, z którego zrobiono tło wideo `/plan-wesela`):
 
-| Pliki w `public/images/`                          | Źródło (Unsplash, ID zdjęcia)      |
-| ------------------------------------------------- | ---------------------------------- |
-| `hero-desktop-*`, `hero-mobile-*`, `og-cover.jpg` | `photo-1519741497674-611481863552` |
-| `header-plan-*`                                   | `photo-1529636798458-92182e662485` |
+| Pliki w `public/images/`    | Gdzie widać                                                       | Proporcje | Szerokości         |
+| --------------------------- | ----------------------------------------------------------------- | --------- | ------------------ |
+| `hero-desktop-*`            | tło hero na stronie głównej (desktop/tablet)                      | 2:1       | 960, 1600, 2400 px |
+| `hero-mobile-*`             | tło hero na stronie głównej (telefon)                             | 9:16      | 480, 800, 1080 px  |
+| `welcome-couple-*`          | sekcja powitania („Cześć, miło Was tutaj widzieć!”)               | 4:5       | 560, 900, 1200 px  |
+| `welcome-rings-*`           | małe zdjęcie w sekcji powitania                                   | 4:3       | 420, 720, 900 px   |
+| `album-confetti-*`          | sekcja wspólnego albumu (prośba o zdjęcia)                        | 4:5       | 560, 900, 1100 px  |
+| `album-sparklers-*`         | małe zdjęcie w sekcji wspólnego albumu                            | 16:11     | 480, 800, 1120 px  |
+| `header-menu-*`             | tło nagłówka `/menu` (desktop/tablet)                             | 2:1       | 900, 1400, 2000 px |
+| `header-menu-mobile-*`      | tło nagłówka `/menu` (telefon)                                    | 3:4       | 480, 800, 1080 px  |
+| `header-alcohols-*`         | tło nagłówka `/alkohole` (desktop/tablet)                         | 2:1       | 900, 1400, 2000 px |
+| `header-alcohols-mobile-*`  | tło nagłówka `/alkohole` (telefon)                                | 3:4       | 480, 800, 1080 px  |
+| `header-locations-*`        | tło nagłówka `/lokalizacje` (desktop/tablet)                      | 2:1       | 900, 1400, 2000 px |
+| `header-locations-mobile-*` | tło nagłówka `/lokalizacje` (telefon)                             | 3:4       | 480, 800, 1080 px  |
+| `header-plan-*`             | zapasowe tło nagłówka `/plan-wesela` (kadr z wideo)               | 2:1       | 900, 1400, 2000 px |
+| `header-plan-mobile-*`      | zapasowe tło nagłówka `/plan-wesela` na telefon (kadr z wideo)    | 3:4       | 480, 800, 1080 px  |
+| `og-cover.jpg`              | podgląd linku w mediach społecznościowych (kadr z wideo + napisy) | 1200×630  | —                  |
 
-Pełny adres źródła każdego zdjęcia to `https://images.unsplash.com/photo-{ID}`. Licencja Unsplash pozwala na darmowe używanie zdjęć (również komercyjne) bez obowiązku podawania autora; szczegóły: [unsplash.com/license](https://unsplash.com/license).
+Nazwy plików (`welcome-couple`, `welcome-rings`, `album-confetti`, `album-sparklers`, `hero-*`, `header-*`) można podmienić w `wedding.config.ts` (wystarczy zmienić nazwę i wymiary w `buildImage`). Źródłowe zdjęcia z telefonu są w prywatnym archiwum Ani i Pawła (poza repozytorium).
 
-2. **Zdjęcia Ani i Pawła (prywatne)** — kadry z prywatnego archiwum Pary Młodej, przycięte i zapisane jako WebP:
-
-| Pliki w `public/images/`    | Gdzie widać                                         | Proporcje | Szerokości         |
-| --------------------------- | --------------------------------------------------- | --------- | ------------------ |
-| `welcome-couple-*`          | sekcja powitania („Cześć, miło Was tutaj widzieć!”) | 4:5       | 560, 900, 1200 px  |
-| `welcome-rings-*`           | małe zdjęcie w sekcji powitania                     | 4:3       | 420, 720, 900 px   |
-| `album-confetti-*`          | sekcja wspólnego albumu (prośba o zdjęcia)          | 4:5       | 560, 900, 1100 px  |
-| `album-sparklers-*`         | małe zdjęcie w sekcji wspólnego albumu              | 16:11     | 480, 800, 1120 px  |
-| `header-menu-*`             | tło nagłówka `/menu` (desktop/tablet)               | 2:1       | 900, 1400, 2000 px |
-| `header-menu-mobile-*`      | tło nagłówka `/menu` (telefon)                      | 3:4       | 480, 800, 1080 px  |
-| `header-alcohols-*`         | tło nagłówka `/alkohole` (desktop/tablet)           | 2:1       | 900, 1400, 2000 px |
-| `header-alcohols-mobile-*`  | tło nagłówka `/alkohole` (telefon)                  | 3:4       | 480, 800, 1080 px  |
-| `header-locations-*`        | tło nagłówka `/lokalizacje` (desktop/tablet)        | 2:1       | 900, 1400, 2000 px |
-| `header-locations-mobile-*` | tło nagłówka `/lokalizacje` (telefon)               | 3:4       | 480, 800, 1080 px  |
-
-Nazwy plików (`welcome-couple`, `welcome-rings`, `album-confetti`, `album-sparklers`, `header-*`) zostały z pierwotnych zdjęć poglądowych — można je podmienić w `wedding.config.ts` (wystarczy zmienić nazwę i wymiary w `buildImage`).
-
-3. **Zdjęcia miejsc (Hotel Boss, Stary Młyn)** — rzeczywiste zdjęcia pobrane z materiałów promocyjnych hotelu:
+2. **Zdjęcia miejsc (Hotel Boss, Stary Młyn)** — rzeczywiste zdjęcia pobrane z materiałów promocyjnych hotelu:
 
 | Pliki w `public/images/` | Skąd pobrano                                                                                                                                          |
 | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -551,7 +547,7 @@ Nazwy plików (`welcome-couple`, `welcome-rings`, `album-confetti`, `album-spark
 
 Oba pliki zostały przycięte do proporcji 4:3, przeskalowane do szerokości 520, 840 i 1100 px oraz zapisane w formacie WebP. Są to zdjęcia promocyjne hotelu, a nie materiały na wolnej licencji — przed publikacją warto potwierdzić zgodę hotelu na ich użycie albo zastąpić je własnymi fotografiami (wtedy `photoNote` pozostaje `null`).
 
-4. **Zdjęcia produktów alkoholowych** — miniatury w `public/images/alcohols/` (kwadratowe WebP 144 i 288 px na białym tle, wyświetlane w rozmiarze 60 px). Przygotowano je na podstawie zdjęć produktowych ze stron producentów, sklepów oraz bazy Open Food Facts:
+3. **Zdjęcia produktów alkoholowych** — miniatury w `public/images/alcohols/` (kwadratowe WebP 144 i 288 px na białym tle, wyświetlane w rozmiarze 48 px). Przygotowano je na podstawie zdjęć produktowych ze stron producentów, sklepów oraz bazy Open Food Facts:
 
 | Pliki w `public/images/alcohols/`                              | Źródło zdjęcia                                                     |
 | -------------------------------------------------------------- | ------------------------------------------------------------------ |
@@ -589,7 +585,7 @@ Nagłówek `/plan-wesela` ma w tle wyciszone, zapętlone wideo z prywatnego nagr
 - `public/videos/plan-bg-mobile.mp4` — 576×720 (pionowy kadr na telefon, do 767 px),
 - `public/videos/plan-video-poster.jpg`, `plan-video-poster-mobile.jpg` — klatki-posterki.
 
-Przy włączonym „ograniczeniu animacji” (`prefers-reduced-motion`) wideo się nie wyświetla — zostaje zdjęcie `header-plan-*`.
+Przy włączonym „ograniczeniu animacji” (`prefers-reduced-motion`) wideo się nie wyświetla — zostaje zdjęcie `header-plan-*` / `header-plan-mobile-*` (kadr z tego samego nagrania, czyli również zdjęcie Ani i Pawła).
 
 Ikony SVG (w `src/app/shared/components/icon/icon.ts`), favicony, ikony PWA oraz dekoracyjne gałązki oliwne zostały narysowane specjalnie na potrzeby tego projektu.
 

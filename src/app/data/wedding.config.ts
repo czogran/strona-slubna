@@ -232,12 +232,21 @@ export const WEDDING_CONFIG: WeddingConfig = {
           [900, 1400, 2000],
           2000,
           1000,
-          'Ślubna altana z bukietem kwiatów i zwiewną tkaniną',
+          'Ania i Paweł nad górskim jeziorem — kadr z nagrania wideo',
           '100vw',
-          '50% 48%',
+          '50% 45%',
         ),
-        // Tło wideo nagłówka planu (wyciszone, zapętlone). Zdjęcie powyżej zostaje
-        // jako fallback, gdy użytkownik ma włączone „ograniczone animacje”.
+        imageMobile: buildImage(
+          'header-plan-mobile',
+          [480, 800, 1080],
+          1080,
+          1440,
+          'Ania i Paweł nad górskim jeziorem — kadr z nagrania wideo',
+          '100vw',
+          '50% 45%',
+        ),
+        // Tło wideo nagłówka planu (wyciszone, zapętlone). Zdjęcie powyżej (kadr z tego
+        // samego nagrania) zostaje jako fallback przy „ograniczonych animacjach”.
         video: {
           src: 'videos/plan-bg.mp4',
           srcMobile: 'videos/plan-bg-mobile.mp4',
