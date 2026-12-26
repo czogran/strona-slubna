@@ -22,15 +22,15 @@ Strona jest w pełni statyczna (brak backendu, bazy danych, logowania i formular
 
 ## Co zawiera strona
 
-| Adres              | Widok         | Zawartość                                                                                                                                                                             |
-| ------------------ | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/`                | Strona główna | Hero z dużym zdjęciem i imionami, data ślubu, powitanie, sekcja wspólnego albumu Google Drive, blok „Dojazd” (mapa z trasą z kościoła do Hotelu Boss) oraz trzy lokalizacje z kartami |
-| `/plan-wesela`     | Plan wesela   | Elegancka, naprzemienna oś czasu z 8 punktami programu (godzina ceremonii 15:00, pozostałe do uzupełnienia)                                                                           |
-| `/menu`            | Menu          | 7 kategorii (Przystawki, Obiad, Dania gorące, Zimna płyta, Desery, Tort, Napoje) z eleganckimi miejscami na dania                                                                     |
-| `/alkohole`        | Alkohole      | Tabela alkoholi w 6 kategoriach (Wódki, Wódki smakowe, Whisky, Wina, Piwo, Inne) — zdjęcie, nazwa, pojemność i liczba butelek                                                         |
-| `/fotobudka`       | Fotobudka     | Prosta strona-placeholder („Fotobudka wkrótce”) — treść do uzupełnienia w konfiguracji                                                                                                |
-| `/lokalizacje`     | Lokalizacje   | Najpierw blok „Dojazd” — mapa z trasą z kościoła do Hotelu Boss i zakładkami miejsc, a poniżej rozbudowane karty: Kościół Świętego Kazimierza w Pruszkowie, Hotel Boss, Stary Młyn    |
-| dowolny inny adres | 404           | Przyjazna strona „Ta ścieżka prowadzi donikąd” z powrotem na stronę główną                                                                                                            |
+| Adres              | Widok         | Zawartość                                                                                                                                                                                                       |
+| ------------------ | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/`                | Strona główna | Hero z dużym zdjęciem i imionami, data ślubu, powitanie, sekcja wspólnego albumu zdjęć (na razie placeholder bez linku), blok „Dojazd” (mapa z trasą z kościoła do Hotelu Boss) oraz trzy lokalizacje z kartami |
+| `/plan-wesela`     | Plan wesela   | Elegancka, naprzemienna oś czasu z 8 punktami programu (godzina ceremonii 15:00, pozostałe do uzupełnienia)                                                                                                     |
+| `/menu`            | Menu          | 7 kategorii (Przystawki, Obiad, Dania gorące, Zimna płyta, Desery, Tort, Napoje) z eleganckimi miejscami na dania                                                                                               |
+| `/alkohole`        | Alkohole      | Tabela alkoholi w 6 kategoriach (Wódki, Wódki smakowe, Whisky, Wina, Piwo, Inne) — zdjęcie, nazwa i liczba butelek                                                                                              |
+| `/fotobudka`       | Fotobudka     | Prosta strona-placeholder („Fotobudka wkrótce”) — treść do uzupełnienia w konfiguracji                                                                                                                          |
+| `/lokalizacje`     | Lokalizacje   | Najpierw blok „Dojazd” — mapa z trasą z kościoła do Hotelu Boss i zakładkami miejsc, a poniżej rozbudowane karty: Kościół Świętego Kazimierza w Pruszkowie, Hotel Boss, Stary Młyn                              |
+| dowolny inny adres | 404           | Przyjazna strona „Ta ścieżka prowadzi donikąd” z powrotem na stronę główną                                                                                                                                      |
 
 Wspólne elementy:
 
@@ -40,7 +40,7 @@ Wspólne elementy:
 - delikatne animacje pojawiania się sekcji (`IntersectionObserver`) respektujące `prefers-reduced-motion`,
 - pełne wsparcie klawiatury, widoczny focus, link „Przejdź do treści”.
 
-Czego **nie ma** (zgodnie z założeniami): logowania, bazy danych, panelu administracyjnego, RSVP, formularzy, FAQ, rezerwacji ani własnego uploadu zdjęć. Album zdjęć to link do zewnętrznego folderu Google Drive.
+Czego **nie ma** (zgodnie z założeniami): logowania, bazy danych, panelu administracyjnego, RSVP, formularzy, FAQ, rezerwacji ani własnego uploadu zdjęć. Album zdjęć jest na razie placeholderem; po ustawieniu `photoAlbum.url` pokazuje link do zewnętrznego folderu Google Drive.
 
 ---
 
@@ -192,19 +192,20 @@ wedding: {
 ```ts
 photoAlbum: {
   eyebrow: 'Nasz wspólny album',
-  title: 'Zobaczmy ten dzień',
-  accent: 'Waszymi oczami',
+  title: 'Ten dzień w',
+  accent: 'Waszych zdjęciach',
   lead: 'Uwieczniliście jakieś wyjątkowe chwile? Podzielcie się nimi z nami!',
   body: 'Stworzyliśmy wspólny album, do którego możecie dodawać zdjęcia i filmiki z naszego wesela.',
   buttonLabel: 'Dodaj zdjęcia z wesela',
-  url: 'https://drive.google.com/drive/folders/1o5hrLHBOAOGQVumWHOeSPFWMly6IicAm?usp=sharing', // ← podmień!
+  url: null, // na razie placeholder — wklej tu link, aby pokazać przycisk
+  placeholder: 'Link do albumu pojawi się wkrótce',
   note: 'Otworzy się wspólny folder Google Drive w nowej karcie',
   image: ...,
   secondaryImage: ...,
 },
 ```
 
-Przycisk „Dodaj zdjęcia z wesela” to zwykły link `<a target="_blank" rel="noopener noreferrer">` prowadzący do `url`. Strona nie przyjmuje plików ani nie łączy się z Google API.
+Gdy `url` ma wartość `null`, zamiast przycisku wyświetla się placeholder z tekstem `placeholder`. Po ustawieniu linku pojawia się przycisk „Dodaj zdjęcia z wesela” jako zwykły link `<a target="_blank" rel="noopener noreferrer">` prowadzący do `url`. Strona nie przyjmuje plików ani nie łączy się z Google API.
 
 Jak zdobyć właściwy link:
 
@@ -305,7 +306,7 @@ Gdy `items` jest puste, wyświetla się elegancki placeholder z tekstem `pages.m
 
 ### 7. Alkohole
 
-Tablica `alcoholCategories` zawiera 6 kategorii z polem `icon` (`bottle`, `wine`, `red-wine`, `sparkling`, `whisky`, `beer`, `cocktail`). Na podstronie `/alkohole` wyświetlają się one jako **tabela** z kolumnami: Trunek (zdjęcie + nazwa), Pojemność i Ilość. Każda pozycja ma nazwę, `volume` (pojemność), `quantity` (liczba butelek), opcjonalny `description` (np. rodzaj wina) oraz zdjęcie:
+Tablica `alcoholCategories` zawiera 6 kategorii z polem `icon` (`bottle`, `wine`, `red-wine`, `sparkling`, `whisky`, `beer`, `cocktail`). Na podstronie `/alkohole` wyświetlają się one jako **tabela** z kolumnami: Trunek (zdjęcie + nazwa) i Liczba butelek. Każda pozycja ma nazwę, `quantity` (liczba butelek), opcjonalny `description` (np. rodzaj wina) oraz zdjęcie:
 
 ```ts
 {
@@ -316,8 +317,7 @@ Tablica `alcoholCategories` zawiera 6 kategorii z polem `icon` (`bottle`, `wine`
     {
       name: "Chardonnay Vino D'Italia",
       description: 'Białe półwytrawne',
-      volume: '0,75 l',
-      quantity: '1 butelka',
+      quantity: 1,
       image: buildImage(
         'alcohols/chardonnay',
         [144, 288],
@@ -367,12 +367,12 @@ Pozycje menu (etykiety, kolejność, numery `01`–`05`) znajdują się w `src/a
 Większość danych jest już uzupełniona (data i godzina ślubu, godziny mszy i przyjęcia, adresy wszystkich trzech miejsc, strona Hotelu Boss, trasa z kościoła do Hotelu Boss, alkohole, zdjęcia Ani i Pawła w hero, powitaniu, albumie i nagłówkach podstron, zdjęcia miejsc). Przed publikacją uzupełnij lub potwierdź:
 
 - [ ] **Data ślubu** — ustawiona: 17 kwietnia 2027, godzina 15:00 (`wedding.date: '2027-04-17T15:00:00'`). Zmień, jeśli termin się przesunie.
-- [ ] **Link do albumu Google Drive** — `photoAlbum.url` (obecnie `.../TWOJ_ID_FOLDERU`); upewnij się, że uprawnienia to „Każdy z linkiem może edytować”.
+- [ ] **Link do albumu Google Drive** — `photoAlbum.url` jest na razie `null` (sekcja pokazuje placeholder). Gdy album będzie gotowy, wklej link do folderu i upewnij się, że uprawnienia to „Każdy z linkiem może edytować”.
 - [ ] **Adresy lokalizacji** — ustawione: kościół `ul. Józefa Ignacego Kraszewskiego 23, Pruszków`, Hotel Boss i Stary Młyn `ul. Żwanowiecka 20, 04-849 Warszawa`.
 - [ ] **Godziny** — msza `15:00`, przyjęcie (Stary Młyn) `17:00`; uzupełnij godziny pozostałych punktów `schedule` (obecnie `null` → „Godzina wkrótce”).
 - [ ] **Opisy punktów planu** — przykładowe, krótkie opisy w `schedule`; dostosuj do rzeczywistego przebiegu dnia.
 - [ ] **Dania w menu** — dodaj pozycje do `items` w `menuCategories` (obecnie puste tablice).
-- [ ] **Alkohole** — lista uzupełniona (6 kategorii w formie tabeli: nazwy trunków, pojemności i liczba butelek ze zsumowanej listy zakupów, zdjęcia produktów). Sprawdź pozycje „Jasne” i „Mirosławiec” w kategorii Piwo — jeśli to konkretne marki, dopisz pełne nazwy i podmień zdjęcia.
+- [ ] **Alkohole** — lista uzupełniona (6 kategorii w formie tabeli: nazwy trunków i liczba butelek ze zsumowanej listy zakupów, zdjęcia produktów). Sprawdź pozycje „Jasne” i „Mirosławiec” w kategorii Piwo — jeśli to konkretne marki, dopisz pełne nazwy i podmień zdjęcia.
 - [ ] **Zdjęcia** — hero (desktop i telefon), powitanie (duże i małe), sekcja wspólnego albumu (duże i małe), tła nagłówków `/menu`, `/alkohole`, `/lokalizacje` i `/plan-wesela` (kadr z wideo) oraz `og-cover.jpg` (kadr z wideo): prywatne zdjęcia/nagranie Ani i Pawła; kościół: Wikimedia Commons (Marcin Ziółkowski, CC BY-SA 4.0, z widoczną atrybucją); Hotel Boss i Stary Młyn: zdjęcia z materiałów hotelu; zdjęcia produktów alkoholowych: packshoty ze stron producentów i sklepów (szczegóły i źródła w sekcji [Zdjęcia, fonty i licencje](#zdjęcia-fonty-i-licencje)). Przed publikacją warto ustalić prawa do zdjęć hotelu i produktów (albo zastąpić je własnymi). Przy kościele usuń `photoNote` dopiero po podmianie zdjęcia.
 - [ ] **Domena i ścieżka** — strona działa pod **`https://pawel-rawicki.pl/slub-ani-i-pawla/`** (GitHub Pages + `public/CNAME`). Jeśli zmienisz domenę, zaktualizuj `site.siteUrl`, `src/index.html`, `public/robots.txt`, `public/sitemap.xml` i `public/CNAME` (szczegóły w sekcji [Wdrożenie](#wdrożenie-na-hosting-statyczny)), a jeśli chcesz własny podgląd — także `public/images/og-cover.jpg`.
 - [ ] **Teksty** — przejrzyj `welcome`, `photoAlbum`, `pages.*`, opis hero, SEO i stopkę, czy odpowiadają Waszemu stylowi.
@@ -478,7 +478,7 @@ Ręcznie (bez Actions) to samo uzyskasz, przygotowując katalog publikacji wedł
 ### 4. Po wdrożeniu
 
 - Sprawdź w DevTools, czy wszystkie podstrony ładują się po odświeżeniu (F5).
-- Sprawdź, czy link do albumu Google Drive otwiera się w nowej karcie i pozwala dodać plik.
+- Sprawdź, czy po ustawieniu `photoAlbum.url` link do albumu Google Drive otwiera się w nowej karcie i pozwala dodać plik (przy `url: null` w sekcji albumu widoczny jest placeholder).
 - Przetestuj mapę i przyciski „Nawiguj…” na telefonie.
 - Wyślij sobie link w Messengerze/WhatsApp, aby zobaczyć podgląd Open Graph (`og-cover.jpg`). Pamiętaj, że serwisy społecznościowe cache'ują podgląd — po zmianie grafiki może minąć chwila lub użyj debugera Facebooka.
 - Opcjonalnie dodaj stronę do Google Search Console i zgłoś `sitemap.xml`.

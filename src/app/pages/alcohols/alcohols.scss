@@ -45,12 +45,9 @@
   white-space: nowrap;
 }
 
-.alcohols-table__th--volume {
-  width: 22%;
-}
-
 .alcohols-table__th--qty {
   width: 24%;
+  text-align: right;
 }
 
 .alcohols-table__group-row th {
@@ -274,16 +271,14 @@
   color: var(--stone);
 }
 
-.alcohols-table__volume,
 .alcohols-table__qty {
   font-size: 0.88rem;
   line-height: 1.5;
   color: var(--espresso);
   white-space: nowrap;
-}
-
-.alcohols-table__qty {
+  text-align: right;
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 .alcohols-table__empty {
@@ -324,7 +319,6 @@
     border-radius: 6px;
   }
 
-  .alcohols-table__volume,
   .alcohols-table__qty {
     font-size: 0.8rem;
   }

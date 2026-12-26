@@ -166,8 +166,10 @@ export interface PhotoAlbumConfig {
   lead: string;
   body: string;
   buttonLabel: string;
-  /** Link do wspólnego folderu Google Drive. */
-  url: string;
+  /** Link do wspólnego folderu Google Drive. Gdy null, wyświetla się placeholder. */
+  url: string | null;
+  /** Tekst placeholdera wyświetlany, gdy url jest pusty/null. */
+  placeholder: string;
   note: string;
   image: ResponsiveImage;
   secondaryImage: ResponsiveImage;
@@ -199,10 +201,8 @@ export interface AlcoholItem {
   name: string;
   /** Rodzaj / dodatkowy opis, np. "Białe półwytrawne". */
   description?: string | null;
-  /** Pojemność butelki, np. "0,5 l". */
-  volume?: string | null;
-  /** Liczba butelek, np. "2 butelki". */
-  quantity?: string | null;
+  /** Liczba butelek, np. 2. */
+  quantity?: number | null;
   /** Krótki opis smaku / charakteru — pokazywany po najechaniu i po kliknięciu pozycji. */
   info?: string | null;
   image?: ResponsiveImage | null;

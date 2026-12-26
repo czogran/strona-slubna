@@ -1,6 +1,6 @@
 # Architecture — Ania & Paweł wedding website
 
-Static single-page application built with **Angular 22** (standalone components, signals, SCSS). No backend, no database, no runtime API calls except Google Maps iframes/links and the external Google Drive album link. Everything visitors read comes from one typed config object.
+Static single-page application built with **Angular 22** (standalone components, signals, SCSS). No backend, no database, no runtime API calls except Google Maps iframes/links and an optional external Google Drive album link (when configured). Everything visitors read comes from one typed config object.
 
 Related documents: [`AGENTS.md`](AGENTS.md) (agent rules & gotchas), [`README.md`](README.md) (Polish user manual, deployment and licenses).
 
@@ -56,7 +56,7 @@ Static assets (`public/`) are copied verbatim into `dist/slub-ani-i-pawla/browse
 - `pages.*` — per-page hero (`eyebrow`, `title`, `accent`, `subtitle`, `image`, optional `imageMobile`, optional `video`) and intro/notes/empty-state messages. Empty string hides the element (`SectionTitleComponent` hides empty eyebrow/accent/lead; `PageHeroComponent` hides empty subtitle and switches to `image` when reduced motion).
 - `schedule: TimelineEvent[]` — 8 points, `time | null`, `title`, `description | null`, `icon` (`TimelineIcon`).
 - `menuCategories: MenuCategory[]` — `items: MenuItem[]` (currently empty → placeholder `pages.menu.emptyMessage`).
-- `alcoholCategories: AlcoholCategory[]` — `icon` (`AlcoholIcon`), `items: AlcoholItem[]` with `name`, `description | null` (subtype), `volume | null`, `quantity | null`, `info | null` (tasting note), `image | null`.
+- `alcoholCategories: AlcoholCategory[]` — `icon` (`AlcoholIcon`), `items: AlcoholItem[]` with `name`, `description | null` (subtype), `quantity | null` (bottle count), `info | null` (tasting note), `image | null`.
 - `seo: Record<SeoKey, { title, description }>`.
 - `navigation.data.ts` — `NAV_ITEMS` (`index`, `label`, `path`) used by header (desktop + mobile) and footer.
 
@@ -80,7 +80,7 @@ Static assets (`public/`) are copied verbatim into `dist/slub-ani-i-pawla/browse
 
 1. `app-hero` — full-viewport hero. Background: `<picture>` with `hero.image` (desktop, 2400×1543 composite) and `hero.imageMobile` (≤767 px, 1080×1920 composite); `object-fit: cover`. Content is a column split into `.hero__top` (eyebrow + `h1` names with `aria-label`, aria-hidden visual spans) and `.hero__bottom` (date + city pill, CTA buttons to `/plan-wesela` and `/lokalizacje`). Scroll cue anchors to `#powitanie`. No decorative sprig in the hero (removed).
 2. `app-welcome` (`#powitanie`) — `SectionTitleComponent` (eyebrow, two-part title, optional lead), paragraphs, signature lines (`signature: string[]`, rendered as italic emphasis) and a collage: arch-shaped main image (`welcome.image`, 4:5), small tilted detail photo (`welcome.detailImage`, 4:3), round `A&P` seal, branch sprig.
-3. `app-photo-album` (`#album`) — dark section; title/lead/body copy, gold/terracotta CTA `<a target="_blank" rel="noopener noreferrer">` to `photoAlbum.url` (Google Drive), hint list, collage of `image` (4:5) + `secondaryImage` (16:11) + heart badge.
+3. `app-photo-album` (`#album`) — dark section; title/lead/body copy, hint list, collage of `image` (4:5) + `secondaryImage` (16:11) + heart badge. When `photoAlbum.url` is set, shows gold/terracotta CTA `<a target="_blank" rel="noopener noreferrer">` (Google Drive) plus note; when `url` is `null`/empty, shows a dashed pill placeholder (`photoAlbum.placeholder`) instead.
 4. `app-locations` (`#lokalizacje`) — "Dojazd" block (header `TRASA / Dojazd`, `<app-route-links>` cards with "Wyznacz trasę", `<app-wedding-map [routes]>`), then three `<app-location-card>` items and a centered "Wszystkie lokalizacje" link to `/lokalizacje`. `showOnMap(id)` → `WeddingMapComponent.select(id)`.
 
 ### Locations page (`/lokalizacje`)
@@ -98,9 +98,9 @@ Inputs `location`, `index`, `wide`, `flip`; output `showOnMap`. Renders image (`
 ### `app-alcohols-page` (table)
 
 - State: `opened = signal<string | null>(null)` keyed as `${categoryId}|${itemName}`.
-- Table: `<thead>` (Trunek / Pojemność / Ilość), one `<tbody>` per category with a gradient group header row (icon + category name), then item rows: `<th scope="row">` with thumbnail (48 px, 288 px source) and a `<button class="alcohols-table__name-btn" [attr.aria-expanded] [attr.aria-controls]>` (name + chevron) plus optional subtype under it; volume and quantity cells.
+- Table: `<thead>` (Trunek / Liczba butelek), one `<tbody>` per category with a gradient group header row (icon + category name), then item rows: `<th scope="row">` with thumbnail (48 px, 288 px source) and a `<button class="alcohols-table__name-btn" [attr.aria-expanded] [attr.aria-controls]>` (name + chevron) plus optional subtype under it; right-aligned numeric quantity cell.
 - Hover tooltip: `.alcohols-table__tip` (absolutely positioned inside the name cell) fades in on `:hover` / `:focus-within`; hidden on `(hover: none)` and `≤767px`; hidden while the row is open.
-- Click / tap on the row (or button) toggles an extra detail row (`colspan=3`) with `item.info`, animated; chevron rotates. Above 768 px the table wrapper uses `overflow: visible` so tooltips are not clipped (corner radii applied to header cells).
+- Click / tap on the row (or button) toggles an extra detail row (`colspan=2`) with `item.info`, animated; chevron rotates. Above 768 px the table wrapper uses `overflow: visible` so tooltips are not clipped (corner radii applied to header cells).
 - Row hover/open tint uses the sand token.
 
 ### `/plan-wesela` and `app-page-hero`
@@ -162,4 +162,4 @@ Page hero (composite image on blurred backdrop, zooms changed a few times — cu
 - **New content field**: extend interface in `wedding.models.ts` → add to `wedding.config.ts` → consume in component → document in README.
 - **New image set**: generate WebP widths under `public/images/`, add `buildImage(...)` call, update README source table.
 - **New icon**: add name to `IconName` and `@case` in `icon.ts`.
-- **New alcohol / menu items**: edit `alcoholCategories` / `menuCategories`; alcohols accept `info`, `description`, `volume`, `quantity`, `image`.
+- **New alcohol / menu items**: edit `alcoholCategories` / `menuCategories`; alcohols accept `info`, `description`, `quantity` (number), `image`.

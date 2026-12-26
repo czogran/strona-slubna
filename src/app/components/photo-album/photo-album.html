@@ -20,21 +20,28 @@
       <p class="album__body">{{ album.body }}</p>
 
       <div class="album__cta">
-        <a
-          class="btn btn--gold album__button"
-          [href]="album.url"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <app-icon name="camera" [size]="17" />
-          {{ album.buttonLabel }}
-          <app-icon name="external" [size]="15" />
-          <span class="sr-only">(otworzy się w nowej karcie)</span>
-        </a>
-        <p class="album__note">
-          <app-icon name="arrow-up-right" [size]="14" />
-          {{ album.note }}
-        </p>
+        @if (album.url) {
+          <a
+            class="btn btn--gold album__button"
+            [href]="album.url"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <app-icon name="camera" [size]="17" />
+            {{ album.buttonLabel }}
+            <app-icon name="external" [size]="15" />
+            <span class="sr-only">(otworzy się w nowej karcie)</span>
+          </a>
+          <p class="album__note">
+            <app-icon name="arrow-up-right" [size]="14" />
+            {{ album.note }}
+          </p>
+        } @else {
+          <p class="album__placeholder">
+            <app-icon name="camera" [size]="17" />
+            {{ album.placeholder }}
+          </p>
+        }
       </div>
 
       <ul class="album__hints" aria-label="Co można dodać do albumu">

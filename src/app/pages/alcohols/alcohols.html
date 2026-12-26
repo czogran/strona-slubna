@@ -20,15 +20,14 @@
         <thead>
           <tr>
             <th scope="col" class="alcohols-table__th alcohols-table__th--drink">Trunek</th>
-            <th scope="col" class="alcohols-table__th alcohols-table__th--volume">Pojemność</th>
-            <th scope="col" class="alcohols-table__th alcohols-table__th--qty">Ilość</th>
+            <th scope="col" class="alcohols-table__th alcohols-table__th--qty">Liczba butelek</th>
           </tr>
         </thead>
 
         @for (category of categories; track category.id) {
           <tbody>
             <tr class="alcohols-table__group-row">
-              <th colspan="3" scope="colgroup">
+              <th colspan="2" scope="colgroup">
                 <span class="alcohols-table__group-icon" aria-hidden="true">
                   <app-icon [name]="category.icon" [size]="18" />
                 </span>
@@ -86,13 +85,12 @@
                     <span class="alcohols-table__tip" aria-hidden="true">{{ item.info }}</span>
                   }
                 </th>
-                <td class="alcohols-table__volume">{{ item.volume || '—' }}</td>
-                <td class="alcohols-table__qty">{{ item.quantity || '—' }}</td>
+                <td class="alcohols-table__qty">{{ item.quantity ?? '—' }}</td>
               </tr>
 
               @if (isOpen && item.info) {
                 <tr class="alcohols-table__detail" [id]="detailId(category.id, itemIndex)">
-                  <td colspan="3">
+                  <td colspan="2">
                     <p class="alcohols-table__detail-text">
                       <app-icon name="sparkles" [size]="15" />
                       <span>{{ item.info }}</span>
@@ -104,7 +102,7 @@
 
             @if (category.items.length === 0) {
               <tr class="alcohols-table__row">
-                <td colspan="3" class="alcohols-table__empty">
+                <td colspan="2" class="alcohols-table__empty">
                   <app-icon name="sparkles" [size]="16" />
                   <span>{{ page.emptyMessage }}</span>
                 </td>
